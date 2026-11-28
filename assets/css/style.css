@@ -2836,3 +2836,9 @@ h1, h2, h3 {
 .shelf-page .controls .close:hover {
     background: var(--sh-gold-light);
 }
+
+/* n8n certificate chip: n8n pink, not the Make purple */
+.chips .chip-cert.chip-cert-n8n {
+    color: #c42a55;
+    border-color: rgba(234, 75, 113, 0.4);
+}
