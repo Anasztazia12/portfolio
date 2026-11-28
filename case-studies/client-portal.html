@@ -63,7 +63,7 @@
         <ul class="facts">
             <li><span>My role</span>Design and development</li>
             <li><span>Type</span>Business software demo</li>
-            <li><span>Stack</span>Python, Django, SQLite, Render</li>
+            <li><span>Stack</span>Python, Django, SQLite, Docker, GitHub Actions, Render</li>
             <li class="fact-wide"><span>Highlights</span>Two user roles, versioned uploads with approve or reject notes, automatic reminder emails</li>
         </ul>
 
@@ -97,6 +97,7 @@
             <li>Custom management commands: <code>send_reminders</code> emails clients whose documents are 3 or more days overdue, and <code>seed_demo</code> creates a demo client with sample requests.</li>
             <li>Server-rendered Django templates, with no JavaScript framework and no build step.</li>
             <li>Deployed on Render from a <code>render.yaml</code> blueprint. The admin password is set as an environment variable, not stored in the repository.</li>
+            <li>Runs in a Docker container. A GitHub Actions workflow runs 12 automated tests, builds the Docker image and checks the app starts on every push.</li>
         </ul>
 
         <h2>Code sample</h2>
