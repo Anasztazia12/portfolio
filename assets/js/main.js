@@ -204,7 +204,7 @@ if (!calm && 'IntersectionObserver' in window && skillGroups.length) {
 // Számok sáv: a számok nulláról felpörögnek, amikor a sáv látszik
 const statNumbers = document.querySelectorAll('.intro-stats strong');
 statNumbers.forEach(function (el) {
-    const match = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+    const match = el.textContent.match(/^(Level |)(\d+)(\+?)$/);
     if (!match || calm) return;
     const before = match[1];
     const target = Number(match[2]);

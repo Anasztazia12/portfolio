@@ -57,6 +57,8 @@
             <div class="shelf">
                 <div class="books" id="books"></div>
                 <div class="board"></div>
+                <div class="books" id="books2"></div>
+                <div class="board base"></div>
                 <div class="shelf-foot">
                     <span>Click a book to take it down · ← → to turn the pages · Esc to put it back</span>
                 </div>
@@ -78,6 +80,7 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
     // Each project is one book. Text comes from the case study pages.
     // style = how the spine looks, bands = where the raised bands sit (% from the top)
@@ -135,7 +138,7 @@
             style: 'cracked',
             color: '#1d1916',
             width: 80,
-            height: 306,
+            height: 352,
             bands: [14, 30, 70, 86],
             image: 'pergola-responsive-devices-mockup.webp',
             lead: 'A 3D configurator for a construction company in Hungary: change the design and see the materials and the price straight away.',
@@ -176,12 +179,13 @@
         {
             title: 'Northline Gas & Heating',
             type: 'Website and automation',
-            tag: 'Make + AI',
-            style: 'labelled',
+            tag: 'Gas &amp; Heating',
+            spine: 'Northline',
+            style: 'gilded',
             color: '#8a4f22',
             width: 96,
             height: 318,
-            bands: [],
+            bands: [8, 18, 82, 92],
             image: 'plumber-responsive-devices-mockup.webp',
             lead: 'A website for a heating engineer, with a quote form that sorts every request in seconds and flags emergencies straight away.',
             chapters: [
@@ -217,23 +221,96 @@
             live: 'https://anne-hair-studio.web.app/',
             page: 'case-studies/anne-hair-studio.html'
         },
+        // Kisebb projektek: rövidebb könyvek (borító, kép, leírás, hátsó borító)
         {
-            title: 'Other Projects',
-            type: 'Smaller apps',
+            short: true,
+            title: 'FLEV Magyarország',
+            spine: 'FLEV',
+            type: 'Live client website',
+            tag: 'HU · EN',
+            style: 'gilded',
+            color: '#2f4a3a',
+            width: 92,
+            height: 318,
+            bands: [8, 18, 82, 92],
+            image: 'flev-thumb.webp',
+            lead: 'A live bilingual (Hungarian and English) website for a construction company, with a page for each service line, clear calls to action and a simple enquiry flow.',
+            stack: ['Live website', 'Hungarian / English', 'Enquiry flow'],
+            live: 'https://flev.hu',
+            caseLink: 'https://www.amethyst-nexalune.co.uk/case-studies/flev-magyarorszag'
+        },
+        {
+            short: true,
+            title: 'LaunchTrack LMS',
+            type: 'Staff training app',
             style: 'plain',
-            color: '#6b4325',
-            width: 112,
-            height: 340,
-            bands: [10, 22, 78, 90],
-            intro: `<p class="shelf-lead">Smaller apps I built to practise and to solve real problems: training, quotes, rentals, a hobby and a game for children.</p><p>Each one has a live demo you can try.</p>`,
-            entries: [
-                ['LaunchTrack LMS', 'Staff training with 11 modules that unlock in order, quizzes with a 90% pass mark and PDF certificates.', 'https://lms-demo-w8lj.onrender.com', null, 'lms-thumb.webp'],
-                ['Quote Tracker', 'Keeps every quote, follow-up date and status in one place, with reminders and one-click acceptance.', 'https://quote-demo.onrender.com', null, 'quote-thumb.webp'],
-                ['Rental Tracker', 'Shows which equipment is out and when it is due back, calculates fees and deposits, and records handovers with a signature.', 'https://rental-demo.onrender.com', null, 'rental-thumb.webp'],
-                ['Fishing Logbook', 'A catch log with photos that works offline and syncs to Supabase, with accounts and password reset.', 'https://fishing-logbook.amethyst-nexalune.co.uk/', 'https://github.com/Anasztazia12/fishing-logbook', 'fishing-logbook.webp'],
-                ['Maths Challenge', 'A timed maths game for children aged 8–9, with progress tracking and avatars.', 'https://maths-challenge.amethyst-nexalune.co.uk/', 'https://github.com/Anasztazia12/Maths-Challenge', 'maths-thumb.webp']
-            ],
-            code: 'https://github.com/Anasztazia12'
+            color: '#3b3f6b',
+            width: 74,
+            height: 338,
+            bands: [12, 20, 80, 88],
+            image: 'lms-thumb.webp',
+            lead: 'Staff training with 11 modules that unlock in order, quizzes with a 90% pass mark and PDF certificates.',
+            stack: ['Web app', 'Quizzes', 'PDF certificates'],
+            live: 'https://lms-demo-w8lj.onrender.com'
+        },
+        {
+            short: true,
+            title: 'Quote Tracker',
+            type: 'Small business tool',
+            tag: 'Quotes',
+            style: 'plain',
+            color: '#2f4a5c',
+            width: 70,
+            height: 276,
+            bands: [10, 18, 82, 90],
+            image: 'quote-thumb.webp',
+            lead: 'Keeps every quote, follow-up date and status in one place, with reminders and one-click acceptance.',
+            stack: ['Web app', 'Reminders', 'Status tracking'],
+            live: 'https://quote-demo.onrender.com'
+        },
+        {
+            short: true,
+            title: 'Rental Tracker',
+            type: 'Equipment rentals',
+            style: 'crimson',
+            color: '#5c1f24',
+            width: 64,
+            height: 294,
+            bands: [],
+            image: 'rental-thumb.webp',
+            lead: 'Shows which equipment is out and when it is due back, calculates fees and deposits, and records handovers with a signature.',
+            stack: ['Web app', 'Fees and deposits', 'Signatures'],
+            live: 'https://rental-demo.onrender.com'
+        },
+        {
+            short: true,
+            title: 'Fishing Logbook',
+            type: 'Offline-first app',
+            style: 'cracked',
+            color: '#3d4f5c',
+            width: 80,
+            height: 326,
+            bands: [],
+            image: 'fishing-logbook.webp',
+            lead: 'A catch log with photos that works offline and syncs to Supabase, with accounts and password reset.',
+            stack: ['JavaScript', 'Supabase', 'Offline sync'],
+            live: 'https://fishing-logbook.amethyst-nexalune.co.uk/',
+            code: 'https://github.com/Anasztazia12/fishing-logbook'
+        },
+        {
+            short: true,
+            title: 'Maths Challenge',
+            type: 'Game for children',
+            style: 'velvet',
+            color: '#5b2d5e',
+            width: 68,
+            height: 284,
+            bands: [],
+            image: 'maths-thumb.webp',
+            lead: 'A timed maths game for children aged 8–9, with progress tracking and avatars.',
+            stack: ['JavaScript', 'Progress tracking', 'Avatars'],
+            live: 'https://maths-challenge.amethyst-nexalune.co.uk/',
+            code: 'https://github.com/Anasztazia12/Maths-Challenge'
         }
     ];
 
@@ -256,7 +333,7 @@
         const bands = b.bands.map(top => `<i class="band gilt" style="top:${top}%"></i>`).join('');
         switch (b.style) {
             case 'gilded':
-                return `${bands}<div class="plate gold"><small>${b.tag}</small>${b.title}</div>`;
+                return `${bands}<div class="plate gold"><small>${b.tag}</small>${b.spine || b.title}</div>`;
             case 'crimson':
                 return `<span class="ornament gold" style="top:22px">❦</span><span class="vertical gold">${b.title}</span><span class="ornament gold" style="bottom:22px">❦</span>`;
             case 'labelled':
@@ -273,6 +350,15 @@
     // All pages of a book, in reading order: cover, intro, 5 chapters, back cover
     function pagesFor(b) {
         const cover = { cover: true, html: `<span class="cover-frame"></span><p class="type">${b.type}</p><div class="ornament-line">❦</div><h2>${b.title}</h2><div class="ornament-line">❦</div><p class="author">by Anasztázia Karalyos-Kecskés</p>` };
+
+        // Rövid könyv: borító, kép, leírás linkekkel, hátsó borító
+        if (b.short) {
+            const picture = { html: `<p class="chapter">The project</p><h2>${b.title}</h2><img class="shelf-shot" src="assets/images/${b.image}" alt="${b.title} screenshot">` };
+            const about = { html: `<p class="chapter">What it does</p><p class="shelf-lead">${b.lead}</p><p class="page-links">${link(b.live, 'Try the live site ↗')}${link(b.code, 'Code ↗')}${link(b.caseLink, 'Case study ↗')}</p>` };
+            const links = [link(b.live, 'Live demo'), b.code ? `<a class="ghost" href="${b.code}" target="_blank" rel="noopener">Code on GitHub</a>` : ''].join('');
+            const back = { cover: true, html: `<span class="cover-frame"></span><p class="type">${b.type}</p><ul class="shelf-chips">${b.stack.map(s => `<li>${s}</li>`).join('')}</ul><div class="shelf-links">${links}</div>` };
+            return [cover, picture, about, back];
+        }
 
         // Case study books
         if (b.chapters) {
@@ -351,18 +437,63 @@
         nextBtn.disabled = current === last;
     }
 
+    // Valódi lapozás a page-flip könyvtárral: a lap a sarkánál fogva hajlik, húzással is lapozható
+    let flip = null;
+
+    function stopFlip() {
+        if (!flip) return;
+        try { flip.destroy(); } catch (e) { }
+        flip = null;
+    }
+
+    function buildFlipBook(b) {
+        stopFlip();
+        const pages = pagesFor(b);
+        // Kemény borító elöl és hátul; a hátsó borító csak páros oldalszámnál kerül bal oldalra, ezért szükség esetén üres lapot szúrunk be
+        if (pages.length % 2) pages.splice(pages.length - 1, 0, { html: '' });
+        bookEl.classList.add('is-flip');
+        bookEl.innerHTML = '<div class="flip-holder"></div>';
+        const holder = bookEl.firstChild;
+        holder.innerHTML = pages.map((p, i) =>
+            `<div class="flip-page"${p.cover ? ' data-density="hard"' : ''}>${face(p, 'front', i, b)}</div>`
+        ).join('');
+
+        flip = new window.St.PageFlip(holder, {
+            width: 400, height: 540, size: 'stretch',
+            minWidth: 260, maxWidth: 440, minHeight: 360, maxHeight: 620,
+            showCover: true, usePortrait: true, autoSize: true,
+            drawShadow: true, maxShadowOpacity: 0.5, flippingTime: 1000,
+            mobileScrollSupport: false, showPageCorners: true, swipeDistance: 30
+        });
+        flip.loadFromHTML(holder.querySelectorAll('.flip-page'));
+
+        const sync = () => {
+            const i = flip.getCurrentPageIndex();
+            prevBtn.disabled = i === 0;
+            nextBtn.disabled = i >= flip.getPageCount() - (flip.getOrientation() === 'portrait' ? 1 : 2);
+        };
+        flip.on('flip', sync);
+        flip.on('changeOrientation', sync);
+        sync();
+    }
+
     function openBook(b, spine) {
         activeSpine = spine;
         spine.classList.add('pulled');
-        buildBook(b);
         setTimeout(() => {
             reader.classList.add('open');
+            if (window.St && window.St.PageFlip) {
+                buildFlipBook(b);
+            } else {
+                buildBook(b);
+            }
             nextBtn.focus();
         }, 400);
     }
 
     function closeBook() {
         reader.classList.remove('open');
+        setTimeout(stopFlip, 400);
         if (activeSpine) {
             activeSpine.classList.remove('pulled');
             activeSpine.focus();
@@ -370,7 +501,17 @@
         }
     }
 
+    const shelf2 = document.getElementById('books2');
+
+    // Rendezett polc: ábécérendben, egyforma magasság, csak a címkés/díszes gerincek szélesebbek
+    books.sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
     books.forEach(b => {
+        b.height = 350;
+        b.width = b.style === 'gilded' ? 112 : 76;
+    });
+    const perShelf = Math.ceil(books.length / 2);
+
+    books.forEach((b, index) => {
         const spine = document.createElement('button');
         spine.type = 'button';
         spine.className = `spine style-${b.style}`;
@@ -378,11 +519,25 @@
         spine.setAttribute('aria-label', `Open the ${b.title} book`);
         spine.innerHTML = spineHTML(b);
         spine.addEventListener('click', () => openBook(b, spine));
-        booksEl.appendChild(spine);
+        spine.style.animationDelay = (0.3 + index * 0.18).toFixed(2) + 's';
+        (index < perShelf ? booksEl : shelf2).appendChild(spine);
     });
 
-    prevBtn.addEventListener('click', () => turn(-1));
-    nextBtn.addEventListener('click', () => turn(1));
+    // Réz könyvtámasz a könyvsor két végén (nem kattintható)
+    function bookend() {
+        const end = document.createElement('div');
+        end.className = 'decor-bookend';
+        end.setAttribute('aria-hidden', 'true');
+        return end;
+    }
+
+    [booksEl, shelf2].forEach(row => {
+        row.prepend(bookend());
+        row.append(bookend());
+    });
+
+    prevBtn.addEventListener('click', () => flip ? flip.flipPrev() : turn(-1));
+    nextBtn.addEventListener('click', () => flip ? flip.flipNext() : turn(1));
     closeBtn.addEventListener('click', closeBook);
     reader.addEventListener('click', e => {
         if (e.target === reader) {
@@ -394,18 +549,18 @@
         if (!reader.classList.contains('open')) {
             return;
         }
-        if (e.key === 'ArrowRight') turn(1);
-        if (e.key === 'ArrowLeft') turn(-1);
+        if (e.key === 'ArrowRight') flip ? flip.flipNext() : turn(1);
+        if (e.key === 'ArrowLeft') flip ? flip.flipPrev() : turn(-1);
         if (e.key === 'Escape') closeBook();
     });
 
     // Néhány másodpercenként egy véletlen könyv kicsit kihúzódik, aztán visszacsúszik, hogy „hívogasson”
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setInterval(() => {
-            if (reader.classList.contains('open') || booksEl.matches(':hover')) {
+            if (reader.classList.contains('open') || document.querySelector('.shelf').matches(':hover')) {
                 return;
             }
-            const spines = booksEl.querySelectorAll('.spine');
+            const spines = document.querySelectorAll('.shelf .spine');
             const pick = spines[Math.floor(Math.random() * spines.length)];
             pick.classList.add('peek');
             setTimeout(() => pick.classList.remove('peek'), 1400);

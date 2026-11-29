@@ -2966,10 +2966,13 @@ h1, h2, h3 {
 
 /* Smaller photo at the top of a chapter */
 .shelf-page .figure {
-    width: 100%;
-    height: 115px;
-    margin: 0 0 14px;
-    object-fit: cover;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 150px;
+    margin: 0 auto 14px;
+    object-fit: contain;
     border: 5px solid #fff;
     box-shadow: 0 2px 6px rgba(60, 40, 20, 0.35);
     transform: rotate(0.6deg);
@@ -5717,5 +5720,118 @@ body.night::before {
 @media (prefers-reduced-motion: reduce) {
     .night.shelf-page .books .spine {
         animation: none;
+    }
+}
+
+/* ===== Könyvespolc: két polc, olvasható plakett, valódi lapozás ===== */
+
+/* Második polcsor: hely a felső polc alatt */
+.night.shelf-page #books2 {
+    min-height: 340px;
+    padding-top: 26px;
+}
+
+/* A plakett csak az alsó polcon legyen */
+.night.shelf-page .board::after {
+    display: none;
+}
+
+/* Alsó polc kicsit vastagabb, hogy elférjen rajta a plakett */
+.night.shelf-page .board.base {
+    height: 34px;
+}
+
+/* Rézplakett: nagyobb, sötét bevésett betű, jól olvasható */
+.night.shelf-page .board.base::after {
+    content: "Anasztázia's library";
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 3px 22px 4px;
+    border: 1px solid #7a5a1c;
+    border-radius: 4px;
+    background: linear-gradient(#f6e2a4, #d4aa52 50%, #efd283);
+    color: #2a1a04;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    text-shadow: 0 1px 0 rgba(255, 245, 210, 0.75);
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 4px rgba(0, 0, 0, 0.55);
+    transform: translate(-50%, -50%);
+}
+
+/* Lapozó könyv: a régi méretezés és eltolás kikapcsolva, a könyvtár méretezi */
+.shelf-page .book.is-flip {
+    width: min(900px, 94vw);
+    height: auto;
+    transform: none !important;
+}
+
+/* Egy lap: a tartalom kitölti, a könyvtár rajzolja az árnyékot */
+.shelf-page .book.is-flip .flip-page {
+    overflow: hidden;
+}
+
+.shelf-page .book.is-flip .face {
+    box-shadow: none;
+    backface-visibility: visible;
+}
+
+/* Kisebb kijelzőn (700 px alatt) */
+@media (max-width: 700px) {
+    .night.shelf-page #books2 {
+        min-height: 250px;
+        padding-top: 18px;
+    }
+
+    .night.shelf-page .board.base::after {
+        font-size: 0.8rem;
+        padding: 2px 12px 3px;
+    }
+}
+
+/* ===== Könyvespolc: teltebb polcok ===== */
+
+/* Könyvek kicsit szélesebbek, hogy kitöltsék a polcot */
+.night.shelf-page .books .spine {
+    width: calc(var(--w) * 1.18);
+}
+
+/* Réz könyvtámasz a könyvsor végén */
+.night.shelf-page .decor-bookend {
+    position: relative;
+    flex-shrink: 0;
+    align-self: flex-end;
+    width: 16px;
+    height: 170px;
+    margin: 0 4px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(90deg, #8a6420, #f1d488 40%, #c49a3c 60%, #7a5718);
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* A támasz talpa, ami a könyvek alá nyúlik */
+.night.shelf-page .decor-bookend::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -20px;
+    width: 56px;
+    height: 7px;
+    border-radius: 2px;
+    background: linear-gradient(#f1d488, #8a6420);
+}
+
+/* Kisebb kijelzőn (700 px alatt) nincs hely a díszeknek */
+@media (max-width: 700px) {
+    .night.shelf-page .decor-bookend {
+        display: none;
+    }
+
+    .night.shelf-page .books .spine {
+        width: calc(var(--w) * 0.45);
     }
 }
