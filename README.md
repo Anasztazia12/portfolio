@@ -139,7 +139,13 @@ git clone https://github.com/Anasztazia12/portfolio.git
 cd portfolio
 ```
 
-Then open `index.html` in a browser, or use the **Live Server** extension in VS Code.
+Then serve the folder over HTTP, for example with the **Live Server** extension in VS Code (right-click `index.html` → *Open with Live Server*), or from the terminal:
+
+```bash
+npx serve .
+```
+
+The 3D project orbit on the home page loads Three.js as a module and the project images as WebGL textures, which browsers block on `file://`. If you open `index.html` by double-clicking it, the page falls back to the flat star chart.
 
 ## 📄 Updating the CV PDF
 

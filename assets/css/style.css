@@ -5,20 +5,23 @@
     --text: #1e2433;
     --muted: #5b6474;
     --line: #e2e8f0;
-    --accent: #2563eb;
+    --accent: #551ee0;
     --side: #0f172a;
     --side-text: #cbd5e1;
     --serif: Georgia, 'Times New Roman', serif;
 }
 
+/* Minden elem */
 * {
     box-sizing: border-box;
 }
 
+/* Sima görgetés a menüpontokra kattintva */
 html {
     scroll-behavior: smooth;
 }
 
+/* Oldal */
 body {
     margin: 0;
     background: var(--page);
@@ -27,15 +30,18 @@ body {
     line-height: 1.65;
 }
 
+/* Képek */
 img {
     display: block;
     max-width: 100%;
 }
 
+/* Linkek */
 a {
     color: var(--accent);
 }
 
+/* Címsorok */
 h1, h2, h3 {
     font-family: var(--serif);
     font-weight: 700;
@@ -60,6 +66,7 @@ h1, h2, h3 {
     color: var(--side-text);
 }
 
+/* Profilkép */
 .photo {
     width: 120px;
     height: 120px;
@@ -69,18 +76,21 @@ h1, h2, h3 {
     object-fit: cover;
 }
 
+/* Oldalsáv → főcím */
 .sidebar h1 {
     margin: 0;
     color: #fff;
     font-size: 1.7rem;
 }
 
+/* Titulus a név alatt */
 .role {
     margin: 6px 0 24px;
     color: #93c5fd;
     font-size: 1rem;
 }
 
+/* „Open to…” doboz */
 .status {
     margin: 0 0 28px;
     padding: 10px 12px;
@@ -89,12 +99,14 @@ h1, h2, h3 {
     font-size: 0.9rem;
 }
 
+/* Menü */
 .menu {
     margin: 0 0 28px;
     padding: 0;
     list-style: none;
 }
 
+/* Menü → linkek */
 .menu a {
     display: block;
     padding: 7px 0;
@@ -103,10 +115,12 @@ h1, h2, h3 {
     text-decoration: none;
 }
 
+/* Menü → linkek, hoverre */
 .menu a:hover {
     color: #fff;
 }
 
+/* Oldalsáv alcím */
 .side-title {
     margin: 0 0 8px;
     color: #fff;
@@ -115,6 +129,7 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
+/* Kapcsolat lista */
 .contact {
     margin: 0 0 28px;
     padding: 0;
@@ -122,15 +137,18 @@ h1, h2, h3 {
     font-size: 0.92rem;
 }
 
+/* Kapcsolat lista → listaelem */
 .contact li {
     margin-bottom: 6px;
 }
 
+/* Kapcsolat lista → linkek */
 .contact a {
     color: var(--side-text);
     overflow-wrap: anywhere;
 }
 
+/* CV letöltés gomb */
 .cv-button {
     display: block;
     padding: 11px;
@@ -142,6 +160,7 @@ h1, h2, h3 {
     text-decoration: none;
 }
 
+/* CV letöltés gomb, hoverre */
 .cv-button:hover {
     background: rgba(147, 197, 253, 0.15);
 }
@@ -153,11 +172,13 @@ h1, h2, h3 {
     padding: 48px 48px 24px;
 }
 
+/* Szakasz */
 .block {
     margin-bottom: 64px;
     scroll-margin-top: 24px;
 }
 
+/* Szakasz → szakaszcím */
 .block > h2 {
     margin: 0 0 20px;
     padding-bottom: 10px;
@@ -165,6 +186,7 @@ h1, h2, h3 {
     font-size: 1.6rem;
 }
 
+/* Bevezető szöveg */
 .lead {
     margin: 0 0 16px;
     font-family: var(--serif);
@@ -172,6 +194,7 @@ h1, h2, h3 {
     line-height: 1.5;
 }
 
+/* Halvány szöveg */
 .muted {
     color: var(--muted);
 }
@@ -183,6 +206,7 @@ h1, h2, h3 {
     border-collapse: collapse;
 }
 
+/* Skill táblázat → táblázat fejléc */
 .skills th,
 .skills td {
     padding: 10px 0;
@@ -191,6 +215,7 @@ h1, h2, h3 {
     vertical-align: top;
 }
 
+/* Skill táblázat → táblázat fejléc */
 .skills th {
     width: 150px;
     padding-right: 16px;
@@ -207,17 +232,20 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
+/* Technológiák sora */
 .stack {
     color: var(--muted);
     font-size: 0.9rem;
 }
 
+/* Gombok sora */
 .links {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
+/* Gombok sora → linkek */
 .links a {
     padding: 7px 14px;
     border: 1px solid var(--text);
@@ -228,12 +256,14 @@ h1, h2, h3 {
     text-decoration: none;
 }
 
+/* Gombok sora → linkek, első elem */
 .links a:first-child {
     border-color: var(--accent);
     background: var(--accent);
     color: #fff;
 }
 
+/* Gombok sora → linkek, hoverre */
 .links a:hover {
     opacity: 0.85;
 }
@@ -246,6 +276,7 @@ h1, h2, h3 {
     background: #e8edf5;
 }
 
+/* Képváltó → képek */
 .slider img {
     position: absolute;
     inset: 0;
@@ -256,10 +287,12 @@ h1, h2, h3 {
     transition: opacity 0.4s;
 }
 
+/* Képváltó → látható */
 .slider img.show {
     opacity: 1;
 }
 
+/* Képváltó → gomb */
 .slider button {
     position: absolute;
     top: 50%;
@@ -273,10 +306,12 @@ h1, h2, h3 {
     transform: translateY(-50%);
 }
 
+/* Képváltó → előző gomb */
 .slider .prev {
     left: 12px;
 }
 
+/* Képváltó → következő gomb */
 .slider .next {
     right: 12px;
 }
@@ -290,38 +325,46 @@ h1, h2, h3 {
     border-bottom: 1px solid var(--line);
 }
 
+/* Bejegyzés */
 .entry:first-of-type {
     padding-top: 0;
 }
 
+/* Dátum */
 .when {
     color: var(--muted);
     font-size: 0.9rem;
 }
 
+/* Bejegyzés → kisebb cím */
 .entry h3 {
     margin: 0;
     font-size: 1.15rem;
 }
 
+/* Bejegyzés → bekezdés */
 .entry p,
 .entry ul {
     margin: 4px 0 0;
 }
 
+/* Bejegyzés → lista */
 .entry ul {
     padding-left: 20px;
 }
 
+/* Alcím */
 .sub-title {
     margin: 32px 0 12px;
     font-size: 1.15rem;
 }
 
+/* Lenyitható rész */
 details {
     margin-top: 20px;
 }
 
+/* Lenyitó sor */
 summary {
     font-weight: 600;
     cursor: pointer;
@@ -334,6 +377,7 @@ summary {
     gap: 20px;
 }
 
+/* Projektkártya */
 .project-card {
     display: flex;
     flex-direction: column;
@@ -345,10 +389,12 @@ summary {
     text-decoration: none;
 }
 
+/* Projektkártya, hoverre */
 .project-card:hover {
     border-color: var(--accent);
 }
 
+/* Projektkártya → képek */
 .project-card img {
     aspect-ratio: 3 / 2;
     width: 100%;
@@ -356,6 +402,7 @@ summary {
     border-bottom: 1px solid var(--line);
 }
 
+/* Projektkártya szövege */
 .project-card-text {
     display: flex;
     flex: 1;
@@ -364,15 +411,18 @@ summary {
     padding: 20px;
 }
 
+/* Projektkártya → kisebb cím */
 .project-card h3 {
     margin: 0;
     font-size: 1.3rem;
 }
 
+/* Projektkártya → bekezdés */
 .project-card p {
     margin: 0;
 }
 
+/* „Read case study” link */
 .read {
     margin-top: auto;
     padding-top: 8px;
@@ -380,6 +430,7 @@ summary {
     font-weight: 600;
 }
 
+/* Könyvespolc link */
 .shelf-link {
     display: inline-block;
     margin: -8px 0 20px;
@@ -388,6 +439,7 @@ summary {
     text-decoration: none;
 }
 
+/* Könyvespolc link, hoverre */
 .shelf-link:hover {
     text-decoration: underline;
 }
@@ -399,21 +451,25 @@ summary {
     list-style: none;
 }
 
+/* Egyéb projektek → listaelem */
 .other li {
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
 }
 
+/* Munkafolyamat lépései */
 .steps {
     margin: 0;
     padding-left: 22px;
 }
 
+/* Munkafolyamat lépései → listaelem */
 .steps li {
     margin-bottom: 14px;
     padding-left: 6px;
 }
 
+/* Munkafolyamat lépései → kiemelt szöveg */
 .steps strong {
     display: block;
 }
@@ -426,11 +482,13 @@ summary {
     text-decoration: none;
 }
 
+/* Oldalcím */
 .page-title {
     margin: 2px 0 10px;
     font-size: clamp(2rem, 4vw, 2.6rem);
 }
 
+/* Tény-doboz rács */
 .facts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -440,6 +498,7 @@ summary {
     list-style: none;
 }
 
+/* Tény-doboz rács → listaelem */
 .facts li {
     padding: 12px 14px;
     border-left: 3px solid var(--accent);
@@ -447,6 +506,7 @@ summary {
     font-size: 0.95rem;
 }
 
+/* Tény-doboz rács → szövegrész */
 .facts span {
     display: block;
     color: var(--muted);
@@ -455,6 +515,7 @@ summary {
     letter-spacing: 0.06em;
 }
 
+/* Case study szövege → képváltó */
 .study .slider {
     margin: 24px 0 40px;
     border: 1px solid var(--line);
@@ -462,19 +523,23 @@ summary {
     overflow: hidden;
 }
 
+/* Case study szövege → szakaszcím */
 .study h2 {
     margin: 40px 0 10px;
     font-size: 1.4rem;
 }
 
+/* Case study szövege → lista */
 .study ul {
     padding-left: 20px;
 }
 
+/* Case study szövege → listaelem */
 .study li {
     margin-bottom: 6px;
 }
 
+/* Probléma–megoldás doboz */
 .fix {
     margin-bottom: 14px;
     padding: 14px 16px;
@@ -483,10 +548,12 @@ summary {
     background: var(--paper);
 }
 
+/* Probléma–megoldás doboz → bekezdés */
 .fix p {
     margin: 0;
 }
 
+/* Kódblokk */
 pre {
     overflow-x: auto;
     padding: 18px;
@@ -497,10 +564,12 @@ pre {
     line-height: 1.5;
 }
 
+/* Kód */
 code {
     font-family: Consolas, 'Courier New', monospace;
 }
 
+/* Következő case study link */
 .next-case {
     display: block;
     margin: 48px 0 24px;
@@ -511,12 +580,14 @@ code {
     text-decoration: none;
 }
 
+/* Következő case study link → szövegrész */
 .next-case span {
     display: block;
     color: var(--muted);
     font-size: 0.85rem;
 }
 
+/* Következő case study link → kiemelt szöveg */
 .next-case strong {
     font-family: var(--serif);
     font-size: 1.3rem;
@@ -532,47 +603,57 @@ code {
 
 /* ===== Tablet and mobile ===== */
 @media (max-width: 900px) {
+    /* Oldal elrendezés (oldalsáv + tartalom) */
     .layout {
         grid-template-columns: 1fr;
     }
 
+    /* Oldalsáv */
     .sidebar {
         position: static;
         height: auto;
         padding: 32px 20px;
     }
 
+    /* Menü */
     .menu {
         display: flex;
         flex-wrap: wrap;
         gap: 4px 16px;
     }
 
+    /* Menü → linkek */
     .menu a {
         border: 0;
     }
 
+    /* CV letöltés gomb */
     .cv-button {
         display: inline-block;
         padding: 10px 18px;
     }
 
+    /* Fő tartalom */
     .content {
         padding: 32px 20px 16px;
     }
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Kártyarács */
     .cards,
     .facts,
     .entry {
         grid-template-columns: 1fr;
     }
 
+    /* Bejegyzés */
     .entry {
         gap: 2px;
     }
 
+    /* Skill táblázat → táblázat fejléc */
     .skills th {
         width: 110px;
     }
@@ -583,15 +664,18 @@ code {
     --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
+/* Oldal */
 body {
     font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     font-size: 0.97rem;
 }
 
+/* Címsorok */
 h1, h2, h3 {
     letter-spacing: -0.01em;
 }
 
+/* Sortörés tiltása */
 .nowrap {
     white-space: nowrap;
 }
@@ -601,35 +685,42 @@ h1, h2, h3 {
     padding: 32px 28px;
 }
 
+/* Profilkép */
 .photo {
     width: 96px;
     height: 96px;
     margin-bottom: 14px;
 }
 
+/* Oldalsáv → főcím */
 .sidebar h1 {
     font-size: 1.45rem;
 }
 
+/* Titulus a név alatt */
 .role {
     margin: 4px 0 16px;
     font-size: 0.95rem;
 }
 
+/* „Open to…” doboz */
 .status {
     margin-bottom: 20px;
     font-size: 0.86rem;
 }
 
+/* Menü */
 .menu {
     margin-bottom: 22px;
 }
 
+/* Menü → linkek */
 .menu a {
     padding: 6px 0;
     font-size: 0.95rem;
 }
 
+/* Kapcsolat lista → linkek */
 .contact a {
     display: flex;
     align-items: center;
@@ -637,6 +728,7 @@ h1, h2, h3 {
     text-decoration: none;
 }
 
+/* Linkek → szövegrész */
 .contact a span {
     overflow-wrap: normal;
     white-space: nowrap;
@@ -645,55 +737,67 @@ h1, h2, h3 {
 
 /* short laptop screens: tighter sidebar so the CV button stays in view */
 @media (min-width: 901px) and (max-height: 860px) {
+    /* Oldalsáv */
     .sidebar {
         padding: 22px 28px;
     }
 
+    /* Profilkép */
     .photo {
         width: 64px;
         height: 64px;
         margin-bottom: 10px;
     }
 
+    /* Oldalsáv → főcím */
     .sidebar h1 {
         font-size: 1.3rem;
     }
 
+    /* Titulus a név alatt */
     .role {
         margin-bottom: 12px;
     }
 
+    /* „Open to…” doboz */
     .status {
         margin-bottom: 14px;
         padding: 7px 10px;
     }
 
+    /* Menü */
     .menu {
         margin-bottom: 14px;
     }
 
+    /* Menü → linkek */
     .menu a {
         padding: 4px 0;
     }
 
+    /* Kapcsolat lista */
     .contact {
         margin-bottom: 16px;
     }
 
+    /* Kapcsolat lista → listaelem */
     .contact li {
         margin-bottom: 3px;
     }
 
+    /* CV letöltés gomb */
     .cv-button {
         padding: 9px;
     }
 }
 
+/* Linkek, hoverre → szövegrész */
 .contact a:hover span {
     color: #fff;
     text-decoration: underline;
 }
 
+/* Kapcsolat lista → ikon */
 .contact .ic {
     flex: 0 0 auto;
     width: 16px;
@@ -706,21 +810,26 @@ h1, h2, h3 {
     max-width: 1120px;
 }
 
+/* Szakasz → bekezdés */
 .block > p,
 .study > p {
     max-width: 72ch;
 }
 
+/* Nagyobb kijelzőn (1400 px fölött) */
 @media (min-width: 1400px) {
+    /* Kártyarács */
     .cards {
         grid-template-columns: repeat(3, 1fr);
     }
 }
 
+/* Projektkártya */
 .project-card {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+/* Projektkártya, hoverre */
 .project-card:hover {
     box-shadow: 0 14px 30px rgba(30, 37, 35, 0.1);
     transform: translateY(-3px);
@@ -733,6 +842,7 @@ h1, h2, h3 {
     border-bottom: 1px solid var(--line);
 }
 
+/* Kis felirat a főcím fölött */
 .intro-kicker {
     margin: 0 0 10px;
     color: var(--accent);
@@ -742,6 +852,7 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
+/* Főcím */
 .intro-title {
     max-width: 22ch;
     margin: 0 0 24px;
@@ -752,6 +863,7 @@ h1, h2, h3 {
     letter-spacing: -0.015em;
 }
 
+/* Számok sáv */
 .intro-stats {
     display: flex;
     flex-wrap: wrap;
@@ -761,6 +873,7 @@ h1, h2, h3 {
     list-style: none;
 }
 
+/* Számok sáv → listaelem */
 .intro-stats li {
     padding: 7px 14px;
     border: 1px solid var(--line);
@@ -770,16 +883,19 @@ h1, h2, h3 {
     font-size: 0.9rem;
 }
 
+/* Számok sáv → kiemelt szöveg */
 .intro-stats strong {
     color: var(--text);
 }
 
+/* Fejléc gombjai */
 .intro-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
 
+/* Gomb */
 .btn {
     display: inline-block;
     padding: 12px 22px;
@@ -791,17 +907,20 @@ h1, h2, h3 {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
+/* Gomb, hoverre */
 .btn:hover {
     background: var(--text);
     color: #fff;
 }
 
+/* Fő gomb */
 .btn-primary {
     border-color: var(--accent);
     background: var(--accent);
     color: #fff;
 }
 
+/* Fő gomb, hoverre */
 .btn-primary:hover {
     border-color: #1d4ed8;
     background: #1d4ed8;
@@ -816,6 +935,7 @@ h1, h2, h3 {
     padding: 8px 0 44px;
 }
 
+/* Főcím */
 .intro-title {
     max-width: none;
     margin: 0 0 16px;
@@ -823,6 +943,7 @@ h1, h2, h3 {
     line-height: 1.12;
 }
 
+/* Fejléc alcíme */
 .intro-sub {
     max-width: 52ch;
     margin: 0 0 26px;
@@ -839,7 +960,9 @@ h1, h2, h3 {
     border-bottom: 0;
 }
 
+/* Kisebb kijelzőn (900 px alatt) */
 @media (max-width: 900px) {
+    /* Fejléc */
     .intro.intro {
         margin-bottom: 24px;
         padding-bottom: 0;
@@ -852,6 +975,7 @@ h1, h2, h3 {
     height: 360px;
 }
 
+/* Fejléc kép */
 .shot {
     position: absolute;
     width: 66%;
@@ -863,12 +987,14 @@ h1, h2, h3 {
     transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
 }
 
+/* Fejléc kép → képek */
 .shot img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
 }
 
+/* Fejléc kép → szövegrész */
 .shot span {
     position: absolute;
     left: 10px;
@@ -891,11 +1017,13 @@ h1, h2, h3 {
 .intro-shots:hover .shot-2 { transform: rotate(7deg) translate(14px, -10px); }
 .intro-shots:hover .shot-3 { transform: rotate(0deg) translateY(10px); }
 
+/* Fejléc kép, hoverre */
 .shot:hover {
     z-index: 4;
     box-shadow: 0 26px 50px rgba(15, 23, 42, 0.28);
 }
 
+/* Fejléc kép, hoverre → szövegrész */
 .shot:hover span,
 .shot:focus-visible span {
     opacity: 1;
@@ -915,6 +1043,7 @@ h1, h2, h3 {
     overflow: hidden;
 }
 
+/* Számok sáv → listaelem */
 .intro-stats li {
     display: flex;
     flex-direction: column;
@@ -926,10 +1055,12 @@ h1, h2, h3 {
     background: transparent;
 }
 
+/* Számok sáv → listaelem, utolsó elem */
 .intro-stats li:last-child {
     border-right: 0;
 }
 
+/* Számok sáv → kiemelt szöveg */
 .intro-stats strong {
     font-family: var(--serif);
     font-size: 1.7rem;
@@ -937,48 +1068,60 @@ h1, h2, h3 {
     color: var(--text);
 }
 
+/* Számok sáv → szövegrész */
 .intro-stats span {
     color: var(--muted);
     font-size: 0.85rem;
 }
 
+/* Ha a látogató kikapcsolta az animációkat */
 @media (prefers-reduced-motion: reduce) {
     .shot { transition: none; }
 }
 
+/* Kisebb kijelzőn (1100 px alatt) */
 @media (max-width: 1100px) {
+    /* Fejléc */
     .intro {
         grid-template-columns: 1fr;
     }
 
+    /* Fejléc képei */
     .intro-shots {
         height: 320px;
         max-width: 520px;
     }
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Fejléc képei */
     .intro-shots {
         height: 230px;
     }
 
+    /* Fejléc kép */
     .shot {
         border-width: 3px;
         border-radius: 12px;
     }
 
+    /* Számok sáv */
     .intro-stats {
         grid-template-columns: 1fr 1fr;
     }
 
+    /* Számok sáv → listaelem, minden n-edik elem */
     .intro-stats li:nth-child(2) {
         border-right: 0;
     }
 
+    /* Számok sáv → listaelem, minden n-edik elem */
     .intro-stats li:nth-child(-n+2) {
         border-bottom: 1px solid var(--line);
     }
 
+    /* Számok sáv → kiemelt szöveg */
     .intro-stats strong {
         font-size: 1.4rem;
     }
@@ -993,6 +1136,7 @@ h1, h2, h3 {
     box-shadow: 0 1px 2px rgba(30, 37, 35, 0.04), 0 12px 32px rgba(30, 37, 35, 0.05);
 }
 
+/* Szakasz → szakaszcím */
 .content > .block > h2 {
     display: flex;
     align-items: baseline;
@@ -1003,6 +1147,7 @@ h1, h2, h3 {
     font-size: clamp(1.6rem, 2.4vw, 2rem);
 }
 
+/* Szakaszcím → szakaszszám */
 .content > .block > h2 .num {
     color: var(--accent);
     font-family: 'Inter', sans-serif;
@@ -1027,14 +1172,17 @@ h1, h2, h3 {
     color: var(--side-text);
 }
 
+/* How-i-work szakasz → szakaszcím */
 .content > #how-i-work h2 {
     color: #fff;
 }
 
+/* Szakaszcím → szakaszszám */
 .content > #how-i-work h2 .num {
     color: #93c5fd;
 }
 
+/* How-i-work szakasz → munkafolyamat lépései */
 #how-i-work .steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1044,18 +1192,23 @@ h1, h2, h3 {
     counter-reset: step;
 }
 
+/* Kisebb kijelzőn (1100 px alatt) */
 @media (max-width: 1100px) {
+    /* How-i-work szakasz → munkafolyamat lépései */
     #how-i-work .steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* How-i-work szakasz → munkafolyamat lépései */
     #how-i-work .steps {
         grid-template-columns: 1fr;
     }
 }
 
+/* Munkafolyamat lépései → listaelem */
 #how-i-work .steps li {
     position: relative;
     margin: 0;
@@ -1067,6 +1220,7 @@ h1, h2, h3 {
     counter-increment: step;
 }
 
+/* Munkafolyamat lépései → listaelem, díszítő elem előtte */
 #how-i-work .steps li::before {
     content: counter(step, decimal-leading-zero);
     display: block;
@@ -1078,6 +1232,7 @@ h1, h2, h3 {
     line-height: 1;
 }
 
+/* Munkafolyamat lépései → kiemelt szöveg */
 #how-i-work .steps strong {
     margin-bottom: 4px;
     color: #fff;
@@ -1092,6 +1247,7 @@ h1, h2, h3 {
     padding-left: 12px;
 }
 
+/* Menü → linkek */
 .menu a {
     transition: color 0.2s ease, padding 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1104,6 +1260,7 @@ h1, h2, h3 {
     margin-top: 28px;
 }
 
+/* Skill csoport → kisebb cím */
 .skill-group h3 {
     margin: 0 0 10px;
     color: var(--muted);
@@ -1114,6 +1271,7 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
+/* Skill címkék */
 .chips {
     display: flex;
     flex-wrap: wrap;
@@ -1123,6 +1281,7 @@ h1, h2, h3 {
     list-style: none;
 }
 
+/* Skill címkék → listaelem */
 .chips li {
     display: inline-flex;
     align-items: center;
@@ -1137,11 +1296,13 @@ h1, h2, h3 {
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
+/* Skill címkék → listaelem, hoverre */
 .chips li:hover {
     border-color: #bfcbe0;
     transform: translateY(-2px);
 }
 
+/* Technológia logó */
 .sk-logo {
     flex: 0 0 auto;
     width: 20px;
@@ -1149,6 +1310,7 @@ h1, h2, h3 {
     object-fit: contain;
 }
 
+/* Betűs logó */
 .sk-mark {
     flex: 0 0 auto;
     display: grid;
@@ -1168,22 +1330,26 @@ h1, h2, h3 {
     grid-template-columns: 1fr 1fr;
 }
 
+/* Kiemelt kártya */
 .project-card.featured {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1.15fr 1fr;
 }
 
+/* Kiemelt kártya → projektkártya szövege */
 .project-card.featured .project-card-text .project-card-text {
     justify-content: center;
     padding: 32px;
 }
 
+/* Kiemelt kártya → kisebb cím */
 .project-card.featured h3 {
     font-size: 1.7rem;
 }
 
 
+/* Kiemelt kártya képe */
 .featured-media {
     position: relative;
     min-height: 100%;
@@ -1191,6 +1357,7 @@ h1, h2, h3 {
     background: #e8edf5;
 }
 
+/* Kiemelt kártya képe → képek, első elem */
 .featured-media > img:first-child {
     width: 100%;
     height: 100%;
@@ -1199,6 +1366,7 @@ h1, h2, h3 {
     object-fit: cover;
 }
 
+/* Kiemelt kártya képe → kis ráhelyezett kép */
 .featured-media .featured-inset {
     position: absolute;
     right: 18px;
@@ -1211,6 +1379,7 @@ h1, h2, h3 {
     transition: transform 0.3s ease;
 }
 
+/* Kiemelt kártya, hoverre → kis ráhelyezett kép */
 .project-card.featured:hover .featured-inset {
     transform: translateY(-6px) rotate(-1.5deg);
 }
@@ -1222,6 +1391,7 @@ h1, h2, h3 {
     gap: 14px;
 }
 
+/* Munkafolyamat lépései → listaelem */
 #how-i-work .steps.steps li {
     display: flex;
     flex-direction: column;
@@ -1236,17 +1406,20 @@ h1, h2, h3 {
     color: var(--muted);
 }
 
+/* Munkafolyamat lépései → listaelem, első elem */
 #how-i-work .steps.steps li:first-child {
     padding-top: 20px;
     border-top: 3px solid var(--accent);
 }
 
+/* Munkafolyamat lépései → kiemelt szöveg */
 #how-i-work .steps.steps strong {
     color: var(--text);
     font-family: var(--serif);
     font-size: 1.12rem;
 }
 
+/* Lépés ikon */
 .step-ic {
     width: 38px;
     height: 38px;
@@ -1257,13 +1430,17 @@ h1, h2, h3 {
     color: var(--accent);
 }
 
+/* Kisebb kijelzőn (1100 px alatt) */
 @media (max-width: 1100px) {
+    /* How-i-work szakasz → munkafolyamat lépései */
     #how-i-work .steps.steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* How-i-work szakasz → munkafolyamat lépései */
     #how-i-work .steps.steps {
         grid-template-columns: 1fr;
     }
@@ -1276,6 +1453,7 @@ h1, h2, h3 {
     gap: 12px;
 }
 
+/* Tapasztalat rács → bejegyzés */
 .entry-grid .entry,
 #experience .entry-grid .entry {
     display: flex;
@@ -1287,15 +1465,18 @@ h1, h2, h3 {
     background: #f8fafc;
 }
 
+/* Tapasztalat rács → bejegyzés, díszítő elem előtte */
 #experience .entry-grid .entry::before,
 #experience .entry-grid .entry::after {
     content: none;
 }
 
+/* Tapasztalat rács → bejegyzés */
 .entry-grid .entry:first-of-type {
     padding-top: 16px;
 }
 
+/* Tapasztalat rács → dátum */
 .entry-grid .when {
     order: -1;
     color: var(--accent);
@@ -1303,10 +1484,12 @@ h1, h2, h3 {
     font-weight: 600;
 }
 
+/* Bejegyzés → kisebb cím */
 .entry-grid .entry h3 {
     font-size: 1.05rem;
 }
 
+/* Bejegyzés → bekezdés */
 .entry-grid .entry p {
     font-size: 0.9rem;
 }
@@ -1316,7 +1499,9 @@ h1, h2, h3 {
     grid-column: 1 / -1;
 }
 
+/* Kisebb kijelzőn (760 px alatt) */
 @media (max-width: 760px) {
+    /* Tapasztalat rács */
     .entry-grid {
         grid-template-columns: 1fr;
     }
@@ -1327,6 +1512,7 @@ h1, h2, h3 {
     margin: 0 0 32px;
 }
 
+/* Vélemények */
 .quotes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1334,6 +1520,7 @@ h1, h2, h3 {
     margin-bottom: 14px;
 }
 
+/* Vélemény */
 .quote {
     margin: 0;
     padding: 24px 26px;
@@ -1342,6 +1529,7 @@ h1, h2, h3 {
     background: var(--paper);
 }
 
+/* Vélemény → idézet */
 .quote blockquote {
     margin: 0 0 14px;
     font-family: var(--serif);
@@ -1349,11 +1537,13 @@ h1, h2, h3 {
     line-height: 1.5;
 }
 
+/* Vélemény → idézet szerzője */
 .quote figcaption {
     color: var(--muted);
     font-size: 0.85rem;
 }
 
+/* Alsó kapcsolat-sáv */
 .closing-cta {
     padding: 36px 40px;
     border-radius: 20px;
@@ -1361,31 +1551,38 @@ h1, h2, h3 {
     color: var(--side-text);
 }
 
+/* Alsó kapcsolat-sáv → szakaszcím */
 .closing-cta h2 {
     margin: 0 0 6px;
     color: #fff;
     font-size: clamp(1.5rem, 2.4vw, 2rem);
 }
 
+/* Alsó kapcsolat-sáv → bekezdés */
 .closing-cta p {
     margin: 0 0 22px;
 }
 
+/* Világos gomb */
 .btn-light {
     border-color: rgba(255, 255, 255, 0.35);
     color: #fff;
 }
 
+/* Világos gomb, hoverre */
 .btn-light:hover {
     background: #fff;
     color: var(--side);
 }
 
+/* Kisebb kijelzőn (760 px alatt) */
 @media (max-width: 760px) {
+    /* Vélemények */
     .quotes {
         grid-template-columns: 1fr;
     }
 
+    /* Alsó kapcsolat-sáv */
     .closing-cta {
         padding: 28px 22px;
     }
@@ -1397,6 +1594,7 @@ h1, h2, h3 {
     gap: 12px;
 }
 
+/* Egyéb projektek listája → egyéb projekt sor */
 .other.mini-rows .mini-row {
     display: grid;
     grid-template-columns: 170px 1fr;
@@ -1409,11 +1607,13 @@ h1, h2, h3 {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Egyéb projektek listája → egyéb projekt sor, hoverre */
 .other.mini-rows .mini-row:hover {
     border-color: #bfcbe0;
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
+/* Egyéb projekt sor → képek */
 .mini-row img {
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -1421,28 +1621,34 @@ h1, h2, h3 {
     object-fit: cover;
 }
 
+/* Egyéb projekt sor */
 .mini-row h4 {
     margin: 0 0 4px;
     font-family: var(--serif);
     font-size: 1.15rem;
 }
 
+/* Egyéb projekt sor → bekezdés */
 .mini-row p {
     margin: 0;
     color: var(--muted);
     font-size: 0.92rem;
 }
 
+/* Egyéb projekt sor → egyéb projekt linkjei */
 .mini-row .mini-links {
     margin-top: 6px;
     font-weight: 600;
 }
 
+/* Szakasz: other-projects */
 #other-projects {
     scroll-margin-top: 24px;
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Egyéb projektek listája → egyéb projekt sor */
     .other.mini-rows .mini-row {
         grid-template-columns: 110px 1fr;
         gap: 14px;
@@ -1457,21 +1663,25 @@ h1, h2, h3 {
     color: var(--text);
 }
 
+/* How-i-work szakasz → szakaszcím */
 .content > #how-i-work h2 {
     color: var(--text);
 }
 
+/* Szakaszcím → szakaszszám */
 .content > #how-i-work h2 .num {
     background: var(--accent);
     color: #fff;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    box-shadow: 0 6px 16px rgba(118, 86, 201, 0.28);
 }
 
+/* How-i-work szakasz → munkafolyamat lépései */
 #how-i-work .steps,
 #how-i-work .steps li {
     all: unset;
 }
 
+/* How-i-work szakasz → munkafolyamat lépései */
 #how-i-work .steps {
     display: block;
     margin: 0;
@@ -1479,6 +1689,7 @@ h1, h2, h3 {
     list-style: none;
 }
 
+/* Munkafolyamat lépései → listaelem */
 #how-i-work .steps li {
     display: grid;
     grid-template-columns: 190px 1fr;
@@ -1490,15 +1701,18 @@ h1, h2, h3 {
     line-height: 1.6;
 }
 
+/* Munkafolyamat lépései → listaelem, első elem */
 #how-i-work .steps li:first-child {
     border-top: 0;
     padding-top: 0;
 }
 
+/* Munkafolyamat lépései → listaelem, díszítő elem előtte */
 #how-i-work .steps li::before {
     content: none;
 }
 
+/* Munkafolyamat lépései → kiemelt szöveg */
 #how-i-work .steps strong {
     display: block;
     margin: 0;
@@ -1507,7 +1721,9 @@ h1, h2, h3 {
     font-weight: 600;
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Munkafolyamat lépései → listaelem */
     #how-i-work .steps li {
         grid-template-columns: 1fr;
         gap: 2px;
@@ -1539,10 +1755,12 @@ h1, h2, h3 {
     transition: background-image 0.4s;
 }
 
+/* Képváltó → képek */
 .study .slider img {
     object-fit: contain;
 }
 
+/* Képváltó → gomb */
 .study .slider button {
     z-index: 2;
 }
@@ -1552,7 +1770,9 @@ h1, h2, h3 {
     text-align: left;
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Szakasz → bekezdés */
     .block > p,
     .study > p,
     .intro-sub {
@@ -1562,6 +1782,7 @@ h1, h2, h3 {
 
 /* tablet: centre the screenshot fan under the text */
 @media (max-width: 1100px) {
+    /* Fejléc képei */
     .intro-shots {
         width: 100%;
         margin: 0 auto;
@@ -1570,13 +1791,16 @@ h1, h2, h3 {
 
 /* phone menu scrolls sideways: fade the right edge so it is clear there is more */
 @media (max-width: 900px) {
+    /* Menü */
     .menu {
         -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
         mask-image: linear-gradient(90deg, #000 85%, transparent);
     }
 }
 
+/* Nagyobb kijelzőn (640 px fölött) */
 @media (min-width: 640px) and (max-width: 900px) {
+    /* Menü */
     .menu {
         -webkit-mask-image: none;
         mask-image: none;
@@ -1588,6 +1812,7 @@ h1, h2, h3 {
     align-items: center;
 }
 
+/* Szakaszcím → szakaszszám */
 .content > .block > h2 .num {
     display: inline-grid;
     place-items: center;
@@ -1601,10 +1826,12 @@ h1, h2, h3 {
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    box-shadow: 0 6px 16px rgba(118, 86, 201, 0.28);
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Szakaszcím → szakaszszám */
     .content > .block > h2 .num {
         min-width: 36px;
         height: 36px;
@@ -1619,6 +1846,7 @@ h1, h2, h3 {
     gap: 14px;
 }
 
+/* Skill csoport */
 .skill-group,
 .skill-group-make {
     padding: 16px 18px 12px;
@@ -1627,6 +1855,7 @@ h1, h2, h3 {
     background: #f8fafc;
 }
 
+/* Skill csoport → skill címkék */
 .skill-group .chips {
     display: flex;
     flex-direction: column;
@@ -1634,6 +1863,7 @@ h1, h2, h3 {
     gap: 0;
 }
 
+/* Skill címkék → listaelem */
 .skill-group .chips li {
     display: flex;
     width: 100%;
@@ -1645,34 +1875,41 @@ h1, h2, h3 {
     font-size: 0.9rem;
 }
 
+/* Skill címkék → listaelem, első elem */
 .skill-group .chips li:first-child {
     border-top: 0;
 }
 
+/* Skill címkék → listaelem, hoverre */
 .skill-group .chips li:hover {
     transform: none;
 }
 
+/* Automation csoport */
 .skill-group-make {
     border-color: rgba(109, 0, 204, 0.22);
     background: rgba(109, 0, 204, 0.04);
 }
 
+/* Skill címkék → listaelem */
 .skill-group-make .chips li {
     border-top-color: rgba(109, 0, 204, 0.12);
 }
 
+/* Skill címkék → tanúsítvány címke */
 .chips .chip-cert {
     background: transparent;
     color: #6d00cc;
 }
 
+/* Nyelvek sor */
 .skill-langs {
     margin: 16px 0 0;
     color: var(--muted);
     font-size: 0.92rem;
 }
 
+/* Nyelvek sor → kiemelt szöveg */
 .skill-langs strong {
     margin-right: 10px;
     color: var(--text);
@@ -1681,13 +1918,17 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
+/* Kisebb kijelzőn (1100 px alatt) */
 @media (max-width: 1100px) {
+    /* Skill csoportok rácsa */
     .skill-groups {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Skill csoportok rácsa */
     .skill-groups {
         grid-template-columns: 1fr;
     }
@@ -1700,10 +1941,12 @@ h1, h2, h3 {
     border-left: 1px solid var(--line);
 }
 
+/* Fordított kiemelt kártya */
 .project-card.featured-alt {
     grid-template-columns: 1fr 1.15fr;
 }
 
+/* Make címke */
 .badge.badge-make {
     background: #6d00cc;
 }
@@ -1716,16 +1959,19 @@ h1, h2, h3 {
     background: rgba(109, 0, 204, 0.04);
 }
 
+/* Automation csoport → kisebb cím */
 .skill-group-make h3 {
     color: #6d00cc;
 }
 
+/* Skill címkék → tanúsítvány címke */
 .chips .chip-cert {
     border-color: rgba(109, 0, 204, 0.35);
     background: #fff;
     font-weight: 600;
 }
 
+/* Címke */
 .badge {
     display: inline-block;
     margin-right: 8px;
@@ -1738,6 +1984,22 @@ h1, h2, h3 {
     vertical-align: 1px;
 }
 
+/* Kategória címke */
+.project-category {
+    display: inline-block;
+    padding: 3px 9px;
+    border: 1px solid rgba(118, 86, 201, 0.2);
+    border-radius: 999px;
+    background: rgba(118, 86, 201, 0.07);
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-transform: none;
+    vertical-align: 1px;
+}
+
 /* ===== Experience timeline ===== */
 #experience .entry {
     position: relative;
@@ -1745,6 +2007,7 @@ h1, h2, h3 {
     border-bottom: 0;
 }
 
+/* Experience szakasz → bejegyzés, díszítő elem előtte */
 #experience .entry::before {
     content: "";
     position: absolute;
@@ -1755,6 +2018,7 @@ h1, h2, h3 {
     background: var(--line);
 }
 
+/* Experience szakasz → bejegyzés, díszítő elem utána */
 #experience .entry::after {
     content: "";
     position: absolute;
@@ -1768,10 +2032,12 @@ h1, h2, h3 {
     box-shadow: 0 0 0 1px var(--line);
 }
 
+/* Experience szakasz → bejegyzés, díszítő elem utána */
 #experience .entry:first-of-type::after {
     top: 6px;
 }
 
+/* Experience szakasz → jelenlegi munka */
 #experience .entry-current {
     margin-bottom: 8px;
     padding-top: 18px;
@@ -1781,76 +2047,92 @@ h1, h2, h3 {
     background: #eef4ff;
 }
 
+/* Experience szakasz → jelenlegi munka, díszítő elem utána */
 #experience .entry.entry-current::after {
     top: 24px;
     background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    box-shadow: 0 0 0 4px rgba(118, 86, 201, 0.18);
 }
 
 /* ===== Gentle reveal on scroll ===== */
 .has-reveal .reveal {
     opacity: 0;
     transform: translateY(18px);
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Beúszás bekapcsolva → megjelent */
 .has-reveal .reveal.is-in {
     opacity: 1;
     transform: none;
 }
 
+/* Beúszás bekapcsolva → megjelent, hoverre */
 .has-reveal .project-card.reveal.is-in:hover {
     transform: translateY(-3px);
 }
 
+/* Kisebb kijelzőn (900 px alatt) */
 @media (max-width: 900px) {
+    /* Fő tartalom → szakasz */
     .content > .block {
         padding: 28px 22px;
         border-radius: 16px;
     }
 
+    /* Fő tartalom → projects szakasz */
     .content > #projects {
         padding-left: 0;
         padding-right: 0;
     }
 
+    /* Kiemelt kártya */
     .project-card.featured {
         grid-template-columns: 1fr;
     }
 
+    /* Kiemelt kártya képe */
     .featured-media {
         border-right: 0;
         border-bottom: 1px solid var(--line);
     }
 
+    /* Fordított kiemelt kártya → kiemelt kártya képe */
     .project-card.featured-alt .featured-media {
         order: 0;
         border-left: 0;
     }
 
+    /* Kiemelt kártya → projektkártya szövege */
     .project-card.featured .project-card-text .project-card-text {
         padding: 20px;
     }
 
+    /* Menü → aktív */
     .menu a.is-active {
         box-shadow: inset 0 -2px 0 #93c5fd;
         padding-left: 0;
     }
 }
 
+/* Kisebb kijelzőn (600 px alatt) */
 @media (max-width: 600px) {
+    /* Kártyarács */
     .cards {
         grid-template-columns: 1fr;
     }
 
+    /* Kártyarács → projektkártya */
     .cards > .project-card {
         grid-column: auto;
     }
 
+    /* Skill csoportok rácsa */
     .skill-groups {
         grid-template-columns: 1fr;
     }
 
+    /* Experience szakasz → bejegyzés */
     #experience .entry {
         padding-left: 26px;
     }
@@ -1858,6 +2140,7 @@ h1, h2, h3 {
 
 /* phones and tablets: photo beside the name, one-line menu, contact as icon buttons */
 @media (max-width: 900px) {
+    /* Oldalsáv */
     .sidebar {
         display: grid;
         grid-template-columns: 72px 1fr;
@@ -1865,10 +2148,12 @@ h1, h2, h3 {
         padding: 24px 20px;
     }
 
+    /* Oldalsáv */
     .sidebar > * {
         grid-column: 1 / -1;
     }
 
+    /* Oldalsáv → profilkép */
     .sidebar .photo {
         grid-column: 1;
         grid-row: 1 / span 2;
@@ -1878,22 +2163,26 @@ h1, h2, h3 {
         align-self: center;
     }
 
+    /* Oldalsáv → főcím */
     .sidebar h1 {
         grid-column: 2;
         align-self: end;
         font-size: 1.3rem;
     }
 
+    /* Oldalsáv → titulus a név alatt */
     .sidebar .role {
         grid-column: 2;
         align-self: start;
         margin: 2px 0 0;
     }
 
+    /* „Open to…” doboz */
     .status {
         margin: 18px 0 14px;
     }
 
+    /* Menü */
     .menu {
         flex-wrap: nowrap;
         gap: 18px;
@@ -1903,18 +2192,22 @@ h1, h2, h3 {
         scrollbar-width: none;
     }
 
+    /* Menü */
     .menu::-webkit-scrollbar {
         display: none;
     }
 
+    /* Menü → linkek */
     .menu a {
         white-space: nowrap;
     }
 
+    /* Oldalsáv alcím */
     .side-title {
         display: none;
     }
 
+    /* Kapcsolat lista */
     .contact {
         display: flex;
         flex-wrap: wrap;
@@ -1922,10 +2215,12 @@ h1, h2, h3 {
         margin-bottom: 16px;
     }
 
+    /* Kapcsolat lista → listaelem */
     .contact li {
         margin: 0;
     }
 
+    /* Kapcsolat lista → linkek */
     .contact a {
         justify-content: center;
         width: 44px;
@@ -1934,6 +2229,7 @@ h1, h2, h3 {
         border-radius: 10px;
     }
 
+    /* Kapcsolat lista → ikon */
     .contact .ic {
         width: 20px;
         height: 20px;
@@ -1949,6 +2245,7 @@ h1, h2, h3 {
         white-space: nowrap;
     }
 
+    /* Fejléc */
     .intro {
         margin-bottom: 48px;
         padding-bottom: 32px;
@@ -1957,6 +2254,7 @@ h1, h2, h3 {
 
 /* phones: fade the right edge of the one-line menu so it is clear it scrolls */
 @media (max-width: 900px) {
+    /* Menü */
     .menu {
         padding-right: 48px;
         -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
@@ -1974,6 +2272,7 @@ h1, h2, h3 {
     margin: 24px 0 16px;
 }
 
+/* Demó videó → videó */
 .demo-video video {
     display: block;
     width: 100%;
@@ -1983,12 +2282,14 @@ h1, h2, h3 {
     background: #f5f7f6;
 }
 
+/* Demó videó → idézet szerzője */
 .demo-video figcaption {
     margin-top: 8px;
     color: var(--muted);
     font-size: 0.9rem;
 }
 
+/* Demó videó → képek */
 .demo-video img {
     display: block;
     width: 100%;
@@ -2050,11 +2351,13 @@ h1, h2, h3 {
     letter-spacing: normal;
 }
 
+/* Könyvespolc oldal → kisebb cím */
 .shelf-page .reader h3 {
     margin: 16px 0 6px;
     font-size: 1.2rem;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .reader {
     font-family: var(--sh-body);
 }
@@ -2066,6 +2369,7 @@ h1, h2, h3 {
     padding: 0 16px;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .books {
     display: flex;
     align-items: flex-end;
@@ -2075,6 +2379,7 @@ h1, h2, h3 {
     padding: 0 12px;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .board {
     position: relative;
     height: 30px;
@@ -2087,6 +2392,7 @@ h1, h2, h3 {
     box-shadow: 0 18px 24px -12px rgba(0, 0, 0, 0.6);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .board::before {
     content: "";
     position: absolute;
@@ -2119,24 +2425,29 @@ h1, h2, h3 {
     transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .spine:hover,
 .shelf-page .spine:focus-visible {
     transform: translateY(-14px);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .spine:focus-visible {
     outline: 2px solid var(--sh-gold-light);
     outline-offset: 4px;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .spine.pulled {
     transform: translateY(-46px) rotate(-2deg);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .decor {
     cursor: default;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .decor:hover {
     transform: none;
 }
@@ -2151,6 +2462,7 @@ h1, h2, h3 {
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .band.gilt::after {
     content: "";
     position: absolute;
@@ -2167,6 +2479,7 @@ h1, h2, h3 {
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7), 0 -1px 0 rgba(255, 230, 160, 0.25);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .vertical {
     position: absolute;
     left: 50%;
@@ -2193,6 +2506,7 @@ h1, h2, h3 {
     letter-spacing: 0.06em;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .plate small {
     display: block;
     margin-bottom: 4px;
@@ -2210,12 +2524,14 @@ h1, h2, h3 {
     opacity: 0.85;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .style-crimson .vertical {
     font-family: var(--sh-title);
     font-style: italic;
     font-size: 1.7rem;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .ornament {
     position: absolute;
     left: 0;
@@ -2234,6 +2550,7 @@ h1, h2, h3 {
     background-size: auto, 160px, 200px 400px, auto;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .style-cracked .vertical {
     font-family: var(--sh-title-sc);
     font-size: 1.4rem;
@@ -2255,6 +2572,7 @@ h1, h2, h3 {
     background-size: auto, auto, 120px, auto;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .style-velvet .vertical {
     font-family: var(--sh-title);
     font-size: 1.5rem;
@@ -2279,6 +2597,7 @@ h1, h2, h3 {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .paper-label.main {
     top: 16%;
     font-size: 1.25rem;
@@ -2287,6 +2606,7 @@ h1, h2, h3 {
     transform: rotate(-1deg);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .paper-label.small {
     bottom: 10%;
     left: 18%;
@@ -2307,6 +2627,7 @@ h1, h2, h3 {
     background-size: auto, 160px, 220px, auto;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .style-vellum .vertical {
     font-family: var(--sh-title);
     font-size: 1.6rem;
@@ -2318,10 +2639,12 @@ h1, h2, h3 {
     border-radius: 2px;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .style-plain .band {
     opacity: 0.8;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .style-plain .vertical {
     font-family: var(--sh-title-sc);
     font-size: 1.45rem;
@@ -2329,6 +2652,7 @@ h1, h2, h3 {
     word-spacing: 0.3em;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .shelf-foot {
     display: flex;
     flex-wrap: wrap;
@@ -2339,6 +2663,7 @@ h1, h2, h3 {
     color: #d6ccba;
 }
 
+/* Könyvespolc oldal → linkek */
 .shelf-page .shelf-foot a {
     color: var(--sh-gold-light);
 }
@@ -2360,15 +2685,18 @@ h1, h2, h3 {
     transition: opacity 0.35s ease, visibility 0.35s;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .reader.open {
     opacity: 1;
     visibility: visible;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .stage {
     perspective: 2200px;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .book {
     --page-w: min(380px, 44vw);
     --page-h: min(520px, 72vh);
@@ -2379,18 +2707,22 @@ h1, h2, h3 {
     transition: transform 0.6s ease;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .reader.open .book {
     transform: translateX(-25%);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .reader.open .book.mid {
     transform: none;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .reader.open .book.end {
     transform: translateX(25%);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .leaf {
     position: absolute;
     top: 0;
@@ -2402,10 +2734,12 @@ h1, h2, h3 {
     transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .leaf.flipped {
     transform: rotateY(-180deg);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .face {
     position: absolute;
     inset: 0;
@@ -2422,6 +2756,7 @@ h1, h2, h3 {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .face.reverse {
     transform: rotateY(180deg);
     background:
@@ -2432,6 +2767,7 @@ h1, h2, h3 {
     background-size: auto, auto, 160px, auto;
 }
 
+/* Könyvespolc oldal → szakaszcím */
 .shelf-page .face h2 {
     margin: 0 0 14px;
     font-family: var(--sh-title);
@@ -2440,21 +2776,25 @@ h1, h2, h3 {
     line-height: 1.15;
 }
 
+/* Könyvespolc oldal → bekezdés */
 .shelf-page .face p,
 .shelf-page .face li {
     font-size: 1rem;
     line-height: 1.5;
 }
 
+/* Könyvespolc oldal → lista */
 .shelf-page .face ul {
     margin: 0;
     padding-left: 20px;
 }
 
+/* Könyvespolc oldal → listaelem */
 .shelf-page .face li + li {
     margin-top: 6px;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .chapter {
     margin: 0 0 6px;
     font-family: var(--sh-title-sc);
@@ -2463,6 +2803,7 @@ h1, h2, h3 {
     color: var(--sh-ink-muted);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .chapter::after {
     content: "❦";
     display: block;
@@ -2471,6 +2812,7 @@ h1, h2, h3 {
     color: #8a6a3a;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .page-no {
     position: absolute;
     bottom: 16px;
@@ -2499,10 +2841,12 @@ h1, h2, h3 {
     background-size: auto, 160px, 300px, auto;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .face.cover.vellum {
     color: #3a2a18;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .cover-frame {
     position: absolute;
     inset: 22px;
@@ -2511,6 +2855,7 @@ h1, h2, h3 {
     pointer-events: none;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .cover .type {
     margin: 0;
     font-family: var(--sh-title-sc);
@@ -2518,16 +2863,19 @@ h1, h2, h3 {
     letter-spacing: 0.2em;
 }
 
+/* Könyvespolc oldal → szakaszcím */
 .shelf-page .cover h2 {
     margin: 14px 0;
     font-size: 2.4rem;
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
 }
 
+/* Könyvespolc oldal → szakaszcím */
 .shelf-page .cover.vellum h2 {
     text-shadow: none;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .cover .author {
     margin: 0;
     font-family: var(--sh-title);
@@ -2535,11 +2883,13 @@ h1, h2, h3 {
     font-size: 1.05rem;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .cover .ornament-line {
     margin: 6px 0;
     font-size: 1.4rem;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .shelf-shot {
     margin: 0 0 18px;
     border: 6px solid #fff;
@@ -2547,12 +2897,14 @@ h1, h2, h3 {
     transform: rotate(-1deg);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .shelf-lead {
     font-family: var(--sh-title);
     font-size: 1.2rem !important;
     font-style: italic;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .shelf-chips {
     display: flex;
     flex-wrap: wrap;
@@ -2563,6 +2915,7 @@ h1, h2, h3 {
     list-style: none;
 }
 
+/* Könyvespolc oldal → listaelem */
 .shelf-page .shelf-chips li {
     margin: 0 !important;
     padding: 2px 10px;
@@ -2571,6 +2924,7 @@ h1, h2, h3 {
     font-size: 0.95rem !important;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .shelf-links {
     position: relative;
     z-index: 1;
@@ -2578,6 +2932,7 @@ h1, h2, h3 {
     max-width: 220px;
 }
 
+/* Könyvespolc oldal → linkek */
 .shelf-page .shelf-links a {
     display: block;
     margin-top: 8px;
@@ -2590,17 +2945,20 @@ h1, h2, h3 {
     text-decoration: none;
 }
 
+/* Könyvespolc oldal → linkek */
 .shelf-page .shelf-links a.ghost {
     background: transparent;
     border: 1px solid currentColor;
     color: inherit;
 }
 
+/* Könyvespolc oldal → linkek */
 .shelf-page .cover.vellum .shelf-links a {
     background: #3a2a18;
     color: var(--sh-paper);
 }
 
+/* Könyvespolc oldal → linkek */
 .shelf-page .cover.vellum .shelf-links a.ghost {
     background: transparent;
     color: #3a2a18;
@@ -2617,6 +2975,7 @@ h1, h2, h3 {
     transform: rotate(0.6deg);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .face:has(.figure) .chapter::after {
     display: none;
 }
@@ -2628,16 +2987,19 @@ h1, h2, h3 {
     font-size: 1.05rem !important;
 }
 
+/* Könyvespolc oldal → linkek */
 .shelf-page .page-links a {
     color: #7a4a17;
     text-decoration: none;
     border-bottom: 1px solid currentColor;
 }
 
+/* Könyvespolc oldal → linkek */
 .shelf-page .page-links a + a {
     margin-left: 14px;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .entry-no {
     margin: 0;
     font-family: var(--sh-title-sc);
@@ -2652,6 +3014,7 @@ h1, h2, h3 {
     gap: 10px;
 }
 
+/* Könyvespolc oldal → gomb */
 .shelf-page .controls button {
     padding: 8px 18px;
     border: 1px solid var(--sh-gold);
@@ -2664,11 +3027,13 @@ h1, h2, h3 {
     cursor: pointer;
 }
 
+/* Könyvespolc oldal → gomb */
 .shelf-page .controls button:disabled {
     opacity: 0.35;
     cursor: default;
 }
 
+/* Könyvespolc oldal */
 .shelf-page .controls .close {
     background: var(--sh-gold);
     color: #2a1a0c;
@@ -2676,101 +3041,123 @@ h1, h2, h3 {
 
 /* ===== Phones: one page at a time ===== */
 @media (max-width: 700px) {
+    /* Könyvespolc oldal → könyvespolc fala */
     .shelf-page .shelf-wall {
         padding: 32px 4px 4px;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .shelf {
         padding: 0 8px;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .books {
         gap: 2px;
         padding: 0;
         min-height: 250px;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .band {
         height: 7px;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .ornament {
         font-size: 0.9rem;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .style-cracked .vertical {
         padding: 8px 3px;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .controls {
         gap: 6px;
     }
 
+    /* Könyvespolc oldal → gomb */
     .shelf-page .controls button {
         padding: 8px 10px;
         font-size: 0.88rem;
         white-space: nowrap;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .spine {
         width: calc(var(--w) * 0.45);
         height: calc(var(--h) * 0.72);
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .decor {
         display: none;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .plate {
         font-size: 0.6rem;
         padding: 5px 1px;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .plate small {
         font-size: 0.45rem;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .vertical {
         font-size: 0.82rem !important;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .paper-label.main {
         left: 6%;
         right: 6%;
         font-size: 0.62rem;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .paper-label.small {
         font-size: 0.55rem;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .book {
         --page-w: min(360px, calc(100vw - 32px));
         width: var(--page-w);
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .reader.open .book,
     .shelf-page .reader.open .book.mid,
     .shelf-page .reader.open .book.end {
         transform: none;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .leaf {
         left: 0;
         width: 100%;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .leaf.flipped {
         opacity: 0;
         transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.3s 0.5s;
     }
 
+    /* Könyvespolc oldal */
     .shelf-page .face {
         padding: 30px 24px;
     }
 }
 
+/* Ha a látogató kikapcsolta az animációkat */
 @media (prefers-reduced-motion: reduce) {
+    /* Könyvespolc oldal */
     .shelf-page .spine,
     .shelf-page .book,
     .shelf-page .leaf,
@@ -2786,6 +3173,7 @@ h1, h2, h3 {
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Könyvespolc oldal → linkek, hoverre */
 .shelf-page .shelf-links a:hover,
 .shelf-page .shelf-links a:focus-visible {
     background: var(--sh-gold-light);
@@ -2793,6 +3181,7 @@ h1, h2, h3 {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
 }
 
+/* Könyvespolc oldal → linkek, hoverre */
 .shelf-page .shelf-links a.ghost:hover,
 .shelf-page .shelf-links a.ghost:focus-visible {
     background: rgba(235, 201, 112, 0.18);
@@ -2807,14 +3196,17 @@ h1, h2, h3 {
     box-shadow: 0 0 0 2px var(--sh-gold-light), 0 10px 22px rgba(0, 0, 0, 0.5);
 }
 
+/* Könyvespolc oldal → linkek, hoverre */
 .shelf-page .cover.vellum .shelf-links a:hover {
     background: #5a4128;
 }
 
+/* Könyvespolc oldal → linkek, hoverre */
 .shelf-page .cover.vellum .shelf-links a.ghost:hover {
     background: rgba(58, 42, 24, 0.12);
 }
 
+/* Könyvespolc oldal → linkek, hoverre */
 .shelf-page .cover.vellum .shelf-links a.case:hover,
 .shelf-page .cover.vellum .shelf-links a.case:focus-visible {
     background: #3a2a18;
@@ -2822,17 +3214,20 @@ h1, h2, h3 {
     box-shadow: 0 0 0 2px rgba(58, 42, 24, 0.35), 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 
+/* Könyvespolc oldal → linkek, hoverre */
 .shelf-page .page-links a:hover,
 .shelf-page .page-links a:focus-visible {
     color: #4a2808;
     border-bottom-width: 2px;
 }
 
+/* Könyvespolc oldal → gomb, hoverre */
 .shelf-page .controls button:hover:not(:disabled) {
     background: rgba(235, 201, 112, 0.16);
     transform: translateY(-1px);
 }
 
+/* Könyvespolc oldal */
 .shelf-page .controls .close:hover {
     background: var(--sh-gold-light);
 }
@@ -2916,6 +3311,7 @@ h1, h2, h3 {
     place-items: center;
 }
 
+/* Szövegrész */
 .nf-digit span {
     font-family: 'IM Fell English', Georgia, serif;
     font-size: 3.6rem;
@@ -2924,6 +3320,7 @@ h1, h2, h3 {
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), 0 0 14px rgba(235, 201, 112, 0.25);
 }
 
+/* Szövegrész, díszítő elem előtte */
 .nf-digit span::before,
 .nf-digit span::after {
     content: "❦";
@@ -2942,11 +3339,13 @@ h1, h2, h3 {
     animation-delay: calc(var(--i, 0) * 70ms), 0.9s;
 }
 
+/* Animáció lépései: nf-rise */
 @keyframes nf-rise {
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: none; }
 }
 
+/* Animáció lépései: nf-lean */
 @keyframes nf-lean {
     to { transform: rotate(9deg); }
 }
@@ -3033,11 +3432,13 @@ h1, h2, h3 {
 
 .nf-timer.paused .nf-bar i { animation-play-state: paused; opacity: 0.4; }
 
+/* Animáció lépései: nf-fill */
 @keyframes nf-fill {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
 }
 
+/* Kisebb kijelzőn (520 px alatt) */
 @media (max-width: 520px) {
     .nf-shelf { height: 190px; gap: 2px; padding: 0 8px; }
     .nf-book { width: calc(var(--w, 34px) * 0.62); height: calc(var(--h, 190px) * 0.74); }
@@ -3047,7 +3448,2274 @@ h1, h2, h3 {
     .nf-digit span::before, .nf-digit span::after { font-size: 0.7rem; }
 }
 
+/* Ha a látogató kikapcsolta az animációkat */
 @media (prefers-reduced-motion: reduce) {
     .nf-book, .nf-lean { animation: none; }
     .nf-lean { transform: rotate(9deg); }
+}
+
+/* ===== Night theme ===== */
+body.night {
+    --page: #0f1013;
+    --paper: rgba(255, 255, 255, 0.035);
+    --text: #ece6da;
+    --muted: #a19d95;
+    --line: rgba(236, 230, 218, 0.12);
+    --accent: #1f5fae;
+    --side: rgba(15, 16, 19, 0.7);
+    --side-text: #c9c4ba;
+    --glass: rgba(255, 255, 255, 0.045);
+    --amethyst: #1f5fae;
+    --aurora: linear-gradient(100deg, #c4a1ff 0%, #ff8fd2 22%, #ffd38a 42%, #7ef0d2 62%, #8fb4ff 80%, #c4a1ff 100%);
+    position: relative;
+    background:
+        radial-gradient(1200px 700px at 85% -10%, rgba(31, 95, 174, 0.22), transparent 60%),
+        radial-gradient(900px 600px at -10% 110%, transparent, transparent 60%),
+        var(--page);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* Háttérréteg (pöttyök) */
+body.night::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+        radial-gradient(1px 1px at 27% 72%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 41% 33%, #ffffff, transparent),
+        radial-gradient(1px 1px at 58% 88%, #fff, transparent),
+        radial-gradient(1px 1px at 66% 12%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 79% 56%, #ffffff, transparent),
+        radial-gradient(1px 1px at 88% 26%, #fff, transparent),
+        radial-gradient(1px 1px at 93% 81%, #fff, transparent),
+        radial-gradient(1px 1px at 7% 92%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 50%, #ffffff, transparent);
+    background-size: 640px 640px;
+    opacity: 0.55;
+    animation: night-twinkle 6s ease-in-out infinite alternate;
+}
+
+/* Lassan úszó fényfoltok a háttérben */
+body.night::after {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(closest-side at 30% 40%, rgba(31, 95, 174, 0.16), transparent),
+        radial-gradient(closest-side at 70% 60%, transparent, transparent),
+        radial-gradient(closest-side at 60% 20%, transparent, transparent);
+    filter: blur(40px);
+    animation: night-drift 28s ease-in-out infinite alternate;
+}
+
+/* Animáció: csillagok halványulnak és erősödnek */
+@keyframes night-twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 0.7; }
+}
+
+/* Animáció: a fényfoltok lassan úsznak */
+@keyframes night-drift {
+    from { transform: translate3d(-4%, -2%, 0) rotate(0deg); }
+    to { transform: translate3d(4%, 3%, 0) rotate(8deg); }
+}
+
+/* Animáció: a színátmenet végigfut a szövegen */
+@keyframes night-aurora {
+    to { background-position: 200% center; }
+}
+
+/* A tartalom a háttérrétegek fölött legyen */
+.night .layout {
+    position: relative;
+    z-index: 1;
+}
+
+/* Egeret követő lágy fény */
+.night .cursor-glow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: 520px;
+    height: 520px;
+    margin: -260px 0 0 -260px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(236, 230, 218, 0.13), transparent);
+    transform: translate3d(var(--gx, -999px), var(--gy, -999px), 0);
+}
+
+/* Kijelölt szöveg színe */
+.night ::selection {
+    background: rgba(236, 230, 218, 0.35);
+    color: #fff;
+}
+
+/* Oldalsáv háttere és kerete */
+.night .sidebar {
+    background: var(--side);
+    border-right: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Profilkép kerete */
+.night .sidebar .photo {
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #0f1013, 0 0 0 4px rgba(236, 230, 218, 0.7), 0 0 34px rgba(31, 95, 174, 0.55);
+}
+
+/* Oldalsáv szövegei */
+.night .sidebar h1 {
+    color: #fff;
+}
+
+/* Színváltós szöveg (név alatti titulus) */
+.night .role,
+.night .aurora,
+.night .intro-stats strong {
+    background: var(--aurora);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: night-aurora 8s linear infinite;
+}
+
+/* „Open to…” doboz */
+.night .status {
+    border-left-color: var(--amethyst);
+    background: rgba(31, 95, 174, 0.08);
+}
+
+/* Menüpontok és az aktív menüpont jelölése */
+.night .menu a.is-active,
+.night .menu a:hover {
+    color: #fff;
+    box-shadow: inset 3px 0 0 var(--amethyst);
+}
+
+/* CV letöltés gomb az oldalsávban */
+.night .cv-button {
+    border-color: rgba(236, 230, 218, 0.5);
+}
+
+/* CV letöltés gomb az oldalsávban */
+.night .cv-button:hover {
+    background: rgba(236, 230, 218, 0.15);
+}
+
+/* Címsorok színe */
+.night .intro-title,
+.night h1,
+.night h2,
+.night h3,
+.night .page-title {
+    color: #fff;
+}
+
+/* Nagy főcím mérete */
+.night .intro-title {
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+/* Halványabb kísérőszövegek */
+.night .intro-sub,
+.night .muted,
+.night .stack {
+    color: var(--muted);
+}
+
+/* Fejléc projektképei */
+.night .intro-shots {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Forgó fénykorong a fejlécképek mögött */
+.night .intro-shots::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 110%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.16), transparent 40%),
+        conic-gradient(from 0deg, rgba(196, 161, 255, 0.4), transparent, rgba(126, 240, 210, 0.22), rgba(143, 180, 255, 0.32), rgba(196, 161, 255, 0.4));
+    filter: blur(30px);
+    animation: night-spin 22s linear infinite;
+}
+
+/* Animáció: körbeforgás */
+@keyframes night-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Lebegő fejléc-képek */
+.night .shot {
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(236, 230, 218, 0.3);
+    animation: night-float 7s ease-in-out infinite;
+}
+
+.night .shot-2 { animation-delay: -2.3s; }
+.night .shot-3 { animation-delay: -4.6s; }
+
+/* Animáció: fel-le lebegés */
+@keyframes night-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+/* Gombok alapstílusa */
+.night .btn {
+    border-color: rgba(236, 230, 218, 0.45);
+    border-radius: 12px;
+    color: #fff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+}
+
+/* Gomb hoverre */
+.night .btn:hover {
+    background: rgba(236, 230, 218, 0.12);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Fő gomb: 3D hatás az alsó árnyékkal */
+.night .btn-primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, #2f72c4, #1f5fae 55%, #18508f);
+    box-shadow: 0 6px 0 #123c70, 0 14px 30px -6px rgba(31, 95, 174, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Fő gomb hoverre */
+.night .btn-primary:hover {
+    background: linear-gradient(135deg, #3d80d0, #2a6fc4 55%, #1f5fae);
+    box-shadow: 0 8px 0 #123c70, 0 20px 40px -6px rgba(31, 95, 174, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Fő gomb kattintáskor: lenyomódik */
+.night .btn-primary:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 #123c70, 0 6px 16px -6px rgba(31, 95, 174, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Számok sáv (20+, 6, …) */
+.night .intro-stats {
+    border-color: var(--line);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+/* Számok sáv egy-egy cellája */
+.night .intro-stats li {
+    border-color: var(--line);
+    background: transparent;
+}
+
+/* Számok sáv: kis leíró szöveg */
+.night .intro-stats span {
+    color: var(--muted);
+}
+
+/* Szakasz-kártyák (Profile, Case studies, …) */
+.night .content > .block,
+.night .content > #how-i-work,
+.night .quote,
+.night .facts li,
+.night .fix,
+.night .next-case {
+    border-color: var(--line);
+    background:
+        radial-gradient(600px circle at var(--x, -100%) var(--y, -100%), rgba(236, 230, 218, 0.09), transparent 40%),
+        var(--glass);
+    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    color: var(--text);
+}
+
+/* Szakaszszám körben (I, II, III …) */
+.night .content > .block > h2 .num,
+.night .content > #how-i-work h2 .num {
+    border-radius: 0;
+    background: linear-gradient(140deg, #2f72c4, #1f5fae 45%, #18508f);
+    color: #fff;
+    box-shadow: none;
+    filter: drop-shadow(0 6px 14px rgba(31, 95, 174, 0.6));
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* Kisebb belső kártyák (skill csoportok, lépések, tapasztalat) */
+.night .skill-group,
+.night .chips li,
+.night #how-i-work .steps.steps li,
+.night #experience .entry-grid .entry,
+.night .other.mini-rows .mini-row {
+    border-color: var(--line);
+    background: var(--glass);
+    color: var(--text);
+}
+
+/* Skill címke animációja */
+.night .chips li {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Skill címke hoverre */
+.night .chips li:hover {
+    border-color: rgba(236, 230, 218, 0.5);
+    box-shadow: 0 0 18px rgba(31, 95, 174, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Skill csoportcímek */
+.night .skill-group h3,
+.night .side-title,
+.night .skill-langs strong {
+    color: #ece6da;
+}
+
+/* Automation csoport és tanúsítvány címkék */
+.night .skill-group-make,
+.night .chips .chip-cert {
+    border-color: rgba(236, 230, 218, 0.35);
+    background: rgba(31, 95, 174, 0.08);
+}
+
+/* Automation csoport és tanúsítvány címkék */
+.night .skill-group-make h3,
+.night .chips .chip-cert {
+    color: #ece6da;
+}
+
+/* Fekete logók színe, hogy látszódjanak */
+.night .sk-logo[style*="#181717"],
+.night .sk-logo[style*="#000000"],
+.night .sk-logo[style*="#0C4B33"] {
+    color: #fff !important;
+}
+
+/* Projektkártya */
+.night .project-card {
+    border-color: var(--line);
+    background:
+        radial-gradient(500px circle at var(--x, -100%) var(--y, -100%), rgba(236, 230, 218, 0.14), transparent 45%),
+        var(--glass);
+    color: var(--text);
+    transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Projektkártya hoverre: megemelkedik, egér felé dől */
+.night .project-card:hover {
+    border-color: rgba(236, 230, 218, 0.45);
+    box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.9), 0 0 40px -10px rgba(31, 95, 174, 0.5);
+    transform: translateY(-6px);
+}
+
+/* Projektkártya szövegei */
+.night .project-card p,
+.night .project-card-text p {
+    color: var(--muted);
+}
+
+/* Linkek és kis kiemelt szövegek színe */
+.night .read,
+.night .shelf-link,
+.night .back,
+.night .when,
+.night .case-type {
+    color: #ece6da;
+}
+
+/* „Featured” címke */
+.night .badge {
+    background: var(--aurora);
+    background-size: 200% auto;
+    color: #141210;
+    animation: night-aurora 8s linear infinite;
+}
+
+/* Kategória címke (pl. Client workflow) */
+.night .project-category {
+    border-color: var(--line);
+    background: rgba(236, 230, 218, 0.1);
+    color: #ece6da;
+}
+
+/* Kiemelt kártya képterülete */
+.night .featured-media {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* „How I work” ikonok háttere */
+.night .step-ic {
+    background: rgba(31, 95, 174, 0.15);
+    color: #ece6da;
+}
+
+/* Tapasztalat idővonal pöttyei */
+.night #experience .entry::after {
+    background: rgba(236, 230, 218, 0.35);
+}
+
+/* Jelenlegi munka kiemelése */
+.night #experience .entry-current {
+    background: rgba(31, 95, 174, 0.12);
+    box-shadow: 0 0 0 1px rgba(236, 230, 218, 0.4), 0 0 30px -8px rgba(31, 95, 174, 0.6);
+}
+
+/* Vélemény szövege */
+.night .quote blockquote {
+    color: var(--text);
+}
+
+/* Vélemény szerzője */
+.night .quote figcaption {
+    color: var(--muted);
+}
+
+/* Alsó kapcsolat-sáv */
+.night .closing-cta {
+    border: 1px solid rgba(236, 230, 218, 0.3);
+    background:
+        radial-gradient(600px 300px at 80% 0%, transparent, transparent 60%),
+        linear-gradient(135deg, #1c1d22, #121317);
+    box-shadow: 0 30px 80px -30px rgba(31, 95, 174, 0.6);
+}
+
+/* Világos gomb az alsó kapcsolat-sávban */
+.night .btn-light:hover {
+    background: #fff;
+    color: #141210;
+}
+
+/* Képváltó háttere */
+.night .slider,
+.night .study .slider {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* Kódminta doboz */
+.night pre {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Lábléc */
+.night .footer {
+    color: var(--muted);
+}
+
+/* Kattintásra szétpattanó kis csillagok */
+.night .sparkle {
+    position: fixed;
+    z-index: 50;
+    width: var(--s, 12px);
+    height: var(--s, 12px);
+    margin: calc(var(--s, 12px) / -2) 0 0 calc(var(--s, 12px) / -2);
+    pointer-events: none;
+    background: var(--c, #fff);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    animation: night-sparkle 0.9s ease-out forwards;
+}
+
+/* Animáció: a csillag szétrepül és eltűnik */
+@keyframes night-sparkle {
+    0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 1; }
+    40% { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5)) scale(1) rotate(90deg); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0) rotate(180deg); opacity: 0; }
+}
+
+/* Ha a látogató kikapcsolta az animációkat, itt leállítjuk őket */
+@media (prefers-reduced-motion: reduce) {
+    /* Háttérréteg (pöttyök) */
+    body.night::before,
+    body.night::after,
+    .night .intro-shots::before,
+    .night .shot,
+    .night .aurora,
+    .night .role,
+    .night .badge,
+    .night .intro-stats strong {
+        animation: none;
+    }
+
+    /* Egeret követő lágy fény */
+    .night .cursor-glow,
+    .night .sparkle {
+        display: none;
+    }
+}
+
+/* Érintőképernyőn (nincs egér) */
+@media (hover: none) {
+    /* Egeret követő lágy fény */
+    .night .cursor-glow {
+        display: none;
+    }
+}
+
+/* Case study oldal gombjai */
+.night .links a {
+    border-color: rgba(236, 230, 218, 0.45);
+    border-radius: 10px;
+    color: #fff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+}
+
+/* Case study oldalon a „Live demo” gomb */
+.night .links a:first-child {
+    border-color: transparent;
+    background: linear-gradient(135deg, #2f72c4, #1f5fae 55%, #18508f);
+    box-shadow: 0 4px 0 #123c70, 0 12px 26px -8px rgba(31, 95, 174, 0.7);
+}
+
+/* Case study gombok hoverre */
+.night .links a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* ===== Star chart hero ===== */
+body.night {
+    --gold: #1f5fae;
+    --gold-dim: rgba(236, 230, 218, 0.45);
+    --ink: #0f1013;
+}
+
+/* Lassan úszó fényfoltok a háttérben */
+body.night::after,
+.night .cursor-glow {
+    display: none;
+}
+
+/* Számok sáv: a nagy számok színe */
+.night .intro-stats strong {
+    background: none;
+    color: var(--gold);
+    animation: none;
+}
+
+/* „Featured” címke */
+.night .badge {
+    background: var(--gold);
+    color: #141210;
+    animation: none;
+}
+
+/* Kiemelt rész a címben */
+.night .intro-title .hl {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0;
+}
+
+/* Szakaszszám körben (I, II, III …) */
+.night .content > .block > h2 .num,
+.night .content > #how-i-work h2 .num {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: none;
+    color: var(--gold);
+    font-family: 'IM Fell English SC', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    filter: none;
+    clip-path: none;
+    box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5px rgba(236, 230, 218, 0.25);
+}
+
+/* Fejléc: szöveg balra, látvány jobbra */
+.night .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+}
+
+/* Csillagtérkép doboza */
+.sky-chart {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+}
+
+/* A térkép SVG-je kitölti a dobozt */
+.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Apró pislákoló csillagok */
+.chart .dust circle {
+    fill: #fff;
+    animation: sky-twinkle 4s ease-in-out infinite alternate;
+    animation-delay: var(--d);
+}
+
+/* Animáció: apró csillagok pislákolnak */
+@keyframes sky-twinkle {
+    from { opacity: 0.15; }
+    to { opacity: 0.8; }
+}
+
+/* Lassan forgó külső gyűrű */
+.chart .ring {
+    fill: none;
+    stroke: rgba(236, 230, 218, 0.3);
+    stroke-width: 0.8;
+    transform-box: view-box;
+    transform-origin: 250px 250px;
+    animation: sky-turn 240s linear infinite;
+}
+
+/* Belső szaggatott kör */
+.chart .ring .faint {
+    stroke-dasharray: 1 5;
+    opacity: 0.7;
+}
+
+/* Hosszabb osztásjelek */
+.chart .ring line.long {
+    stroke: var(--gold);
+    stroke-width: 1.2;
+}
+
+/* Római számok a gyűrűn */
+.chart .ring text {
+    fill: rgba(236, 230, 218, 0.7);
+    stroke: none;
+    font-family: 'IM Fell English SC', Georgia, serif;
+    font-size: 11px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    opacity: 0.75;
+}
+
+/* Animáció: lassú körbeforgás */
+@keyframes sky-turn {
+    to { transform: rotate(360deg); }
+}
+
+/* Szaggatott pályák */
+.chart .orbit {
+    fill: none;
+    stroke: rgba(236, 230, 218, 0.28);
+    stroke-width: 0.8;
+    stroke-dasharray: 2 4;
+}
+
+/* Kristály (már nincs a térképen) */
+.chart .crystal-orbit {
+    transform-box: view-box;
+    transform-origin: 250px 250px;
+    animation: sky-turn 40s linear infinite;
+}
+
+/* Kristály (már nincs a térképen) */
+.chart .crystal {
+    fill: #1f5fae;
+    stroke: #ece6da;
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgba(31, 95, 174, 0.9));
+}
+
+/* Csillagképet összekötő vonalak */
+.chart .lines line {
+    stroke: rgba(236, 230, 218, 0.8);
+    stroke-width: 0.9;
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    opacity: 0.55;
+    animation: sky-draw 2.4s 0.4s ease-out forwards;
+}
+
+/* Animáció: a vonalak „kirajzolódnak” */
+@keyframes sky-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Hold kráterei */
+.chart .moon .crater {
+    fill: rgba(120, 108, 88, 0.28);
+    stroke: rgba(255, 250, 235, 0.25);
+    stroke-width: 0.6;
+}
+
+/* A hold árnyékos része (a valódi holdfázis szerint) */
+.chart .moon .shade {
+    fill: rgba(11, 10, 22, 0.86);
+}
+
+/* Hold és lencse körvonala */
+.chart .moon .rim,
+.chart .lens-rim {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.2;
+}
+
+/* Hold */
+.chart .moon {
+    filter: drop-shadow(0 0 28px rgba(251, 244, 226, 0.25));
+    transition: opacity 0.3s ease;
+}
+
+/* „Távcső”: a projektkép a hold helyén jelenik meg */
+.chart .lens {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+/* Lencsében lévő kép: kicsit ránagyít */
+.chart .lens image {
+    transform-box: view-box;
+    transform-origin: 250px 250px;
+    transform: scale(1.15);
+    transition: transform 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Lencse kerete */
+.chart .lens-rim {
+    stroke-width: 2;
+    filter: drop-shadow(0 0 10px rgba(236, 230, 218, 0.7));
+}
+
+/* Csillag (link a case studyra) */
+.chart .star {
+    cursor: pointer;
+    outline: none;
+}
+
+/* Csillag alakja és lüktetése */
+.chart .star .point {
+    fill: #f4efe6;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1), fill 0.3s ease;
+    animation: sky-pulse 3s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.5s);
+}
+
+/* Animáció: a csillag finoman lüktet */
+@keyframes sky-pulse {
+    0%, 100% { transform: scale(0.85); }
+    50% { transform: scale(1.05); }
+}
+
+/* Fényudvar a csillag körül */
+.chart .star .halo {
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+}
+
+/* Projektnév a csillag mellett */
+.chart .star .name {
+    fill: #f3ead6;
+    font-family: 'IM Fell English SC', Georgia, serif;
+    font-size: 15px;
+    transition: fill 0.3s ease;
+}
+
+/* Projekt típusa a név alatt */
+.chart .star .cat {
+    fill: rgba(243, 234, 214, 0.5);
+    font-family: 'Caveat', cursive;
+    font-size: 14px;
+}
+
+/* Csillag hoverre */
+.chart .star:hover .point,
+.chart .star:focus-visible .point {
+    fill: var(--gold);
+    animation: none;
+    transform: scale(1.7) rotate(45deg);
+}
+
+/* Csillag hoverre */
+.chart .star:hover .halo,
+.chart .star:focus-visible .halo {
+    opacity: 1;
+}
+
+/* Csillag hoverre */
+.chart .star:hover .name,
+.chart .star:focus-visible .name {
+    fill: var(--gold);
+}
+
+/* Hover: a csillaghoz tartozó kép megjelenik */
+.chart:has(.star-0:is(:hover, :focus-visible)) .lens-0,
+.chart:has(.star-1:is(:hover, :focus-visible)) .lens-1,
+.chart:has(.star-2:is(:hover, :focus-visible)) .lens-2,
+.chart:has(.star-3:is(:hover, :focus-visible)) .lens-3,
+.chart:has(.star-4:is(:hover, :focus-visible)) .lens-4,
+.chart:has(.star-5:is(:hover, :focus-visible)) .lens-5 {
+    opacity: 1;
+}
+
+/* Hover: a lencsében a kép a helyére áll */
+.chart:has(.star-0:is(:hover, :focus-visible)) .lens-0 image,
+.chart:has(.star-1:is(:hover, :focus-visible)) .lens-1 image,
+.chart:has(.star-2:is(:hover, :focus-visible)) .lens-2 image,
+.chart:has(.star-3:is(:hover, :focus-visible)) .lens-3 image,
+.chart:has(.star-4:is(:hover, :focus-visible)) .lens-4 image,
+.chart:has(.star-5:is(:hover, :focus-visible)) .lens-5 image {
+    transform: scale(1);
+}
+
+/* Hover közben a hold eltűnik */
+.chart:has(.star:hover) .moon,
+.chart:has(.star:focus-visible) .moon {
+    opacity: 0;
+}
+
+/* Szöveg a térkép alatt (holdfázis) */
+.sky-note {
+    margin: 4px 0 0;
+    text-align: center;
+    color: rgba(243, 234, 214, 0.7);
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    transform: rotate(-2deg);
+}
+
+/* Kis csillag a szöveg előtt */
+.sky-note::before {
+    content: "✦ ";
+    color: var(--gold);
+}
+
+/* Kisebb kijelzőn (900 px alatt) */
+@media (max-width: 900px) {
+    /* Fejléc: szöveg balra, látvány jobbra */
+    .night .intro {
+        grid-template-columns: 1fr;
+    }
+
+    /* Csillagtérkép doboza */
+    .sky-chart {
+        max-width: 440px;
+    }
+}
+
+/* Ha a látogató kikapcsolta az animációkat, itt leállítjuk őket */
+@media (prefers-reduced-motion: reduce) {
+    /* Lassan forgó külső gyűrű */
+    .chart .ring,
+    .chart .crystal-orbit,
+    .chart .dust circle,
+    .chart .star .point {
+        animation: none;
+    }
+
+    /* Csillagképet összekötő vonalak */
+    .chart .lines line {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ===== Paper atlas colours ===== */
+body.night {
+    --page: #e9f0e8;
+    --paper: rgba(250, 253, 249, 0.7);
+    --glass: rgba(250, 253, 249, 0.7);
+    --text: #1d2b2b;
+    --heading: #142222;
+    --muted: #56665f;
+    --line: rgba(20, 34, 34, 0.13);
+    --accent: #1f5fae;
+    --gold: #1f5fae;
+    --gold-dim: rgba(20, 34, 34, 0.3);
+    --ink: #e9f0e8;
+    --side: #dce8db;
+    --side-text: #2c3b38;
+    --aurora: linear-gradient(100deg, #1f5fae 0%, #c2185b 25%, #6b3fc4 50%, #18809a 75%, #1f5fae 100%);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(1100px 700px at 80% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+        var(--page);
+    color: var(--text);
+}
+
+/* Háttérréteg (pöttyök) */
+body.night::before {
+    display: none;
+}
+
+/* Kijelölt szöveg színe */
+.night ::selection {
+    background: rgba(31, 95, 174, 0.2);
+    color: var(--heading);
+}
+
+/* Oldalsáv háttere és kerete */
+.night .sidebar {
+    border-right: 1px solid var(--line);
+    background: var(--side);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--side-text);
+}
+
+/* Oldalsáv szövegei */
+.night .sidebar h1,
+.night .sidebar a,
+.night .menu a,
+.night .contact a,
+.night .status,
+.night .side-title {
+    color: var(--side-text);
+}
+
+/* Menüpontok és az aktív menüpont jelölése */
+.night .menu li,
+.night .menu a {
+    border-color: var(--line);
+}
+
+/* Menüpontok és az aktív menüpont jelölése */
+.night .menu a.is-active,
+.night .menu a:hover {
+    color: var(--heading);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* „Open to…” doboz */
+.night .status {
+    border-left-color: var(--accent);
+    background: rgba(250, 253, 249, 0.6);
+}
+
+/* Profilkép kerete */
+.night .sidebar .photo {
+    box-shadow: 0 0 0 3px var(--side), 0 0 0 4px rgba(20, 34, 34, 0.35);
+}
+
+/* Kapcsolat ikonok és szövegek */
+.night .contact a span,
+.night .contact .ic {
+    color: var(--side-text);
+}
+
+/* CV letöltés gomb az oldalsávban */
+.night .cv-button {
+    border-color: var(--heading);
+    color: var(--heading);
+}
+
+/* CV letöltés gomb az oldalsávban */
+.night .cv-button:hover {
+    background: var(--heading);
+    color: var(--page);
+}
+
+/* Címsorok színe */
+.night .intro-title,
+.night h1,
+.night h2,
+.night h3,
+.night .page-title,
+.night .project-card h3 {
+    color: var(--heading);
+}
+
+/* Gombok alapstílusa */
+.night .btn {
+    border-color: var(--heading);
+    color: var(--heading);
+}
+
+/* Gomb hoverre */
+.night .btn:hover {
+    background: var(--heading);
+    color: var(--page);
+}
+
+/* Fő gomb: 3D hatás az alsó árnyékkal */
+.night .btn-primary,
+.night .btn-primary:hover,
+.night .links a:first-child {
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 5px 0 #123c70, 0 14px 26px -12px rgba(31, 95, 174, 0.6);
+}
+
+/* Fő gomb kattintáskor: lenyomódik */
+.night .btn-primary:active {
+    box-shadow: 0 1px 0 #123c70;
+}
+
+/* Case study oldal gombjai */
+.night .links a {
+    border-color: var(--heading);
+    color: var(--heading);
+}
+
+/* Szakasz-kártyák (Profile, Case studies, …) */
+.night .content > .block,
+.night .content > #how-i-work,
+.night .quote,
+.night .facts li,
+.night .fix,
+.night .next-case,
+.night .project-card,
+.night .intro-stats {
+    border-color: var(--line);
+    background:
+        radial-gradient(500px circle at var(--x, -100%) var(--y, -100%), rgba(31, 95, 174, 0.06), transparent 45%),
+        var(--glass);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 18px 40px -28px rgba(20, 50, 40, 0.35);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--text);
+}
+
+/* Projektkártya hoverre: megemelkedik, egér felé dől */
+.night .project-card:hover {
+    border-color: rgba(31, 95, 174, 0.45);
+    box-shadow: 0 26px 50px -28px rgba(20, 50, 40, 0.5);
+}
+
+/* Kisebb belső kártyák (skill csoportok, lépések, tapasztalat) */
+.night .skill-group,
+.night .chips li,
+.night #how-i-work .steps.steps li,
+.night #experience .entry-grid .entry,
+.night .other.mini-rows .mini-row {
+    border-color: var(--line);
+    background: rgba(250, 253, 249, 0.55);
+    color: var(--text);
+}
+
+/* Skill címke hoverre */
+.night .chips li:hover {
+    border-color: rgba(31, 95, 174, 0.4);
+    box-shadow: none;
+}
+
+/* Skill csoportcímek */
+.night .skill-group h3,
+.night .skill-langs strong,
+.night .skill-group-make h3,
+.night .chips .chip-cert {
+    color: var(--heading);
+}
+
+/* Automation csoport és tanúsítvány címkék */
+.night .skill-group-make,
+.night .chips .chip-cert {
+    border-color: rgba(31, 95, 174, 0.3);
+    background: rgba(31, 95, 174, 0.05);
+}
+
+/* Fekete logók színe, hogy látszódjanak */
+.night .sk-logo[style*="#181717"],
+.night .sk-logo[style*="#000000"],
+.night .sk-logo[style*="#0C4B33"] {
+    color: inherit !important;
+}
+
+.night .sk-logo[style*="#181717"] { color: #181717 !important; }
+.night .sk-logo[style*="#000000"] { color: #000 !important; }
+.night .sk-logo[style*="#0C4B33"] { color: #0C4B33 !important; }
+
+/* Linkek és kis kiemelt szövegek színe */
+.night .read,
+.night .shelf-link,
+.night .back,
+.night .when,
+.night .case-type {
+    color: var(--accent);
+}
+
+/* „Featured” címke */
+.night .badge {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Kategória címke (pl. Client workflow) */
+.night .project-category,
+.night .step-ic {
+    border-color: var(--line);
+    background: rgba(20, 34, 34, 0.05);
+    color: var(--text);
+}
+
+/* Kiemelt kártya képterülete */
+.night .featured-media,
+.night .slider,
+.night .study .slider {
+    background: rgba(20, 34, 34, 0.06);
+}
+
+/* Kódminta doboz */
+.night pre {
+    background: #1d2b2b;
+    color: #e9f0e8;
+}
+
+/* Tapasztalat idővonal pöttyei */
+.night #experience .entry::after {
+    background: rgba(20, 34, 34, 0.25);
+}
+
+/* Jelenlegi munka kiemelése */
+.night #experience .entry-current {
+    background: rgba(31, 95, 174, 0.06);
+    box-shadow: 0 0 0 1px rgba(31, 95, 174, 0.35);
+}
+
+/* Alsó kapcsolat-sáv */
+.night .closing-cta {
+    border: 0;
+    background: var(--accent);
+    box-shadow: 0 24px 50px -28px rgba(31, 95, 174, 0.8);
+}
+
+/* Alsó sáv szövegei */
+.night .closing-cta h2,
+.night .closing-cta p {
+    color: #fff;
+}
+
+/* Szakaszszám körben (I, II, III …) */
+.night .content > .block > h2 .num,
+.night .content > #how-i-work h2 .num {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 4px var(--page), inset 0 0 0 5px rgba(31, 95, 174, 0.3);
+}
+
+/* Forgó fénykorong a fejlécképek mögött */
+.night .intro-shots::before {
+    display: none;
+}
+
+/* Apró pislákoló csillagok */
+.chart .dust circle {
+    fill: #1d2b2b;
+}
+
+/* Lassan forgó külső gyűrű */
+.chart .ring {
+    stroke: rgba(20, 34, 34, 0.35);
+}
+
+/* Hosszabb osztásjelek */
+.chart .ring line.long {
+    stroke: var(--accent);
+}
+
+/* Római számok a gyűrűn */
+.chart .ring text {
+    fill: rgba(20, 34, 34, 0.65);
+}
+
+/* Szaggatott pályák */
+.chart .orbit {
+    stroke: rgba(20, 34, 34, 0.25);
+}
+
+/* Csillagképet összekötő vonalak */
+.chart .lines line {
+    stroke: rgba(20, 34, 34, 0.7);
+}
+
+/* Csillag alakja és lüktetése */
+.chart .star .point {
+    fill: #1d2b2b;
+}
+
+/* Fényudvar a csillag körül */
+.chart .star .halo {
+    opacity: 0.25;
+}
+
+/* Projektnév a csillag mellett */
+.chart .star .name {
+    fill: #1d2b2b;
+}
+
+/* Projekt típusa a név alatt */
+.chart .star .cat {
+    fill: #56665f;
+}
+
+/* Csillag hoverre */
+.chart .star:hover .point,
+.chart .star:focus-visible .point,
+.chart .star:hover .name,
+.chart .star:focus-visible .name {
+    fill: var(--accent);
+}
+
+/* Hold */
+.chart .moon {
+    filter: drop-shadow(0 6px 18px rgba(20, 50, 40, 0.25));
+}
+
+/* Hold és lencse körvonala */
+.chart .moon .rim,
+.chart .lens-rim {
+    stroke: #1d2b2b;
+}
+
+/* A hold árnyékos része (a valódi holdfázis szerint) */
+.chart .moon .shade {
+    fill: rgba(20, 34, 34, 0.82);
+}
+
+/* Lencse kerete */
+.chart .lens-rim {
+    stroke: var(--accent);
+    filter: none;
+}
+
+/* Szöveg a térkép alatt (holdfázis) */
+.sky-note {
+    color: var(--muted);
+}
+
+/* Lábléc */
+.night .footer {
+    color: var(--muted);
+}
+
+/* Projektnév a csillag mellett */
+.chart .star .name,
+.chart .star .cat {
+    paint-order: stroke;
+    stroke: #e9f0e8;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+}
+
+/* Projektnév a csillag mellett */
+.chart .star .name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* Projekt típusa a név alatt */
+.chart .star .cat {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 11.5px;
+    font-style: normal;
+    fill: #56665f;
+}
+
+/* Római számok a gyűrűn */
+.chart .ring text {
+    font-size: 12px;
+}
+
+/* Szöveg a térkép alatt (holdfázis) */
+.sky-note {
+    font-size: 1.35rem;
+    color: #3f504b;
+}
+
+/* Kisebb kijelzőn (600 px alatt) */
+@media (max-width: 600px) {
+    /* Projektnév a csillag mellett */
+    .chart .star .name {
+        font-size: 23px;
+    }
+
+    /* Projekt típusa a név alatt */
+    .chart .star .cat {
+        font-size: 15px;
+    }
+}
+
+/* Kisebb kijelzőn (600 px alatt) */
+@media (max-width: 600px) {
+    /* Projektnév a csillag mellett */
+    .chart .star .name {
+        font-size: 19px;
+    }
+
+    /* Projekt típusa a név alatt */
+    .chart .star .cat {
+        font-size: 13px;
+    }
+
+    /* Szöveg a térkép alatt (holdfázis) */
+    .sky-note {
+        font-size: 1.1rem;
+    }
+}
+
+/* ===== Depth details ===== */
+.night .content > .block {
+    position: relative;
+}
+
+/* Szakasz tartalma a díszek fölött */
+.night .content > .block > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Szakaszcím: helyet ad az aláhúzásnak */
+.night .content > .block > h2 {
+    position: relative;
+    padding-bottom: 14px;
+}
+
+/* Hullámos zöld aláhúzás a szakaszcímek alatt */
+.night .content > .block > h2::after {
+    content: "";
+    position: absolute;
+    left: 58px;
+    bottom: 0;
+    width: 150px;
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 12'%3E%3Cpath d='M2 7 C 14 2, 22 11, 34 6 S 56 2, 68 7 S 90 11, 102 6 S 126 2, 148 6' fill='none' stroke='%237fb08e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Projektkártya */
+.night .project-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Projektkártya hoverre: megemelkedik, egér felé dől */
+.night .project-card:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+    transition: transform 0.12s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Kártyakép pozíciója */
+.night .project-card > img,
+.night .project-card .featured-media {
+    position: relative;
+}
+
+/* Régi középső csík */
+.night .project-card::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 3;
+    width: 96px;
+    height: 26px;
+    margin-left: -48px;
+    pointer-events: none;
+    background: rgba(146, 196, 160, 0.62);
+    box-shadow: 0 1px 3px rgba(20, 50, 40, 0.15);
+    transform: rotate(-3deg);
+    -webkit-mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px);
+    -webkit-mask-composite: source-over;
+    mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px);
+}
+
+/* Páros kártyák csíkja */
+.night .project-card:nth-child(even)::after {
+    transform: rotate(4deg);
+    background: rgba(160, 196, 226, 0.65);
+}
+
+/* Projektkártya */
+.night .project-card {
+    position: relative;
+}
+
+/* Számok sáv egy-egy cellája */
+.night .intro-stats li {
+    transition: transform 0.25s ease;
+}
+
+/* Számok sáv: hoverre kicsit megemelkedik */
+.night .intro-stats li:hover {
+    transform: translateY(-3px);
+}
+
+/* Számok sáv: a nagy számok színe */
+.night .intro-stats strong {
+    color: #1f5fae;
+}
+
+.night .chips li:nth-child(3n+1):hover { transform: rotate(-1.5deg) translateY(-2px); }
+.night .chips li:nth-child(3n+2):hover { transform: rotate(1.2deg) translateY(-2px); }
+.night .chips li:nth-child(3n):hover { transform: rotate(-0.6deg) translateY(-2px); }
+
+
+/* Ha a látogató kikapcsolta az animációkat, itt leállítjuk őket */
+@media (prefers-reduced-motion: reduce) {
+    /* Projektkártya hoverre: megemelkedik, egér felé dől */
+    .night .project-card:hover {
+        transform: none;
+    }
+}
+
+/* Csillagtérkép doboza */
+.sky-chart {
+    --px: 0;
+    --py: 0;
+    transform: perspective(1100px) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -9deg));
+    transition: transform 0.25s ease-out;
+}
+
+/* Parallax: rétegek eltérő elmozdulása egérre */
+.chart .dust,
+.chart .lines,
+.chart .star,
+.chart .moon-wrap {
+    transition: transform 0.25s ease-out;
+}
+
+/* Parallax: rétegek eltérő elmozdulása egérre */
+.chart .dust {
+    transform: translate(calc(var(--px) * -14px), calc(var(--py) * -14px));
+}
+
+/* Parallax: csillagok és vonalak elmozdulása */
+.chart .lines,
+.chart .star {
+    transform: translate(calc(var(--px) * 8px), calc(var(--py) * 8px));
+}
+
+/* Ha a látogató kikapcsolta az animációkat, itt leállítjuk őket */
+@media (prefers-reduced-motion: reduce) {
+    .sky-chart,
+    .chart .dust,
+    .chart .lines,
+    .chart .star {
+        transform: none;
+    }
+}
+
+/* ===== 3D orbit hero ===== */
+.orbit-stage {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    justify-self: center;
+}
+
+/* Felirat, csak 3D módban látszik */
+.orbit-hint {
+    display: none;
+}
+
+/* 3D jelenet: mélykék ablak */
+.orbit-stage.has-3d {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 50% 42%, #24548c 0%, #143461 45%, #0b1f3d 100%);
+    box-shadow:
+        0 40px 80px -40px rgba(11, 31, 61, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+/* 3D vászon kitölti a dobozt */
+.orbit-stage.has-3d > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Ha fut a 3D, a lapos térkép rejtve */
+.orbit-stage.has-3d .sky-chart {
+    display: none;
+}
+
+/* „Drag to spin” felirat alul */
+.orbit-stage.has-3d .orbit-hint {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    z-index: 3;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #eaf2fb;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* Projektnevek a 3D kártyák alatt (valódi linkek) */
+.orbit-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 10px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    text-shadow: 0 1px 6px rgba(5, 15, 35, 0.9);
+    transition: opacity 0.3s ease, background 0.2s ease;
+    will-change: transform;
+}
+
+/* Projektnevek a 3D kártyák alatt (valódi linkek) */
+.orbit-label strong {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+/* Projektnevek a 3D kártyák alatt (valódi linkek) */
+.orbit-label span {
+    font-size: 0.75rem;
+    color: #c7dcf3;
+}
+
+/* A hold mögött járó projekt neve rejtve, hogy ne mosódjon össze */
+.orbit-label.is-back {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Kiválasztott projekt neve fehér címkén */
+.orbit-label.is-active {
+    background: #fff;
+    color: #0b1f3d;
+    text-shadow: none;
+}
+
+/* Kiválasztott projekt neve fehér címkén */
+.orbit-label.is-active span {
+    color: #1f5fae;
+}
+
+/* Billentyűzetes fókusz jelölése */
+.orbit-label:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Szöveg a térkép alatt (holdfázis) */
+.sky-note {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    color: #3f504b;
+    transform: none;
+}
+
+/* Kisebb kijelzőn (600 px alatt) */
+@media (max-width: 600px) {
+    /* Projektnevek a 3D kártyák alatt (valódi linkek) */
+    .orbit-label strong {
+        font-size: 0.8rem;
+    }
+
+    /* Projektnevek a 3D kártyák alatt (valódi linkek) */
+    .orbit-label span {
+        display: none;
+    }
+}
+
+/* ===== Taped photos ===== */
+.night .project-card {
+    --tape: rgba(146, 196, 160, 0.7);
+    --tape-alt: rgba(160, 196, 226, 0.72);
+    --tilt: -1.2deg;
+}
+
+/* Páros kártyák: felcserélt színek, másik irányú dőlés */
+.night .project-card:nth-child(even) {
+    --tape: rgba(160, 196, 226, 0.72);
+    --tape-alt: rgba(146, 196, 160, 0.7);
+    --tilt: 1deg;
+}
+
+/* Projektkép fotóként: fehér keret, árnyék, enyhe dőlés */
+.night .project-card > img {
+    width: calc(100% - 32px);
+    margin: 18px 16px 4px;
+    border: 7px solid #fff;
+    border-bottom-width: 7px;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.15), 0 14px 24px -14px rgba(20, 50, 40, 0.45);
+    transform: rotate(var(--tilt));
+    transition: transform 0.4s cubic-bezier(.2, .8, .2, 1), box-shadow 0.4s ease;
+}
+
+/* Hoverre a fotó kiegyenesedik és megemelkedik */
+.night .project-card:hover > img {
+    transform: rotate(0deg) translateY(-3px) scale(1.015);
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.15), 0 24px 30px -16px rgba(20, 50, 40, 0.5);
+}
+
+/* Ragasztócsíkok: áttetsző szín + cakkos szél (mask) */
+.night .project-card::before,
+.night .project-card::after,
+.night .project-card:nth-child(even)::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    z-index: 3;
+    width: 74px;
+    height: 24px;
+    margin: 0;
+    pointer-events: none;
+    background: var(--tape);
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.18);
+    -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+    mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+    transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Bal felső ragasztócsík */
+.night .project-card::before {
+    left: 2px;
+    transform: rotate(-32deg);
+}
+
+/* Jobb felső ragasztócsík (másik színnel) */
+.night .project-card::after,
+.night .project-card:nth-child(even)::after {
+    left: auto;
+    right: 2px;
+    background: var(--tape-alt);
+    transform: rotate(30deg);
+}
+
+/* Kiemelt kártyán a csíkok a képen vannak, nem a kártyán */
+.night .project-card.featured::before,
+.night .project-card.featured::after {
+    display: none;
+}
+
+/* Kiemelt kártya képterülete */
+.night .featured-media {
+    padding: 22px;
+    border: 0;
+    background: transparent;
+}
+
+/* Kiemelt kártya nagy fotója */
+.night .featured-media > img:first-child {
+    position: relative;
+    height: auto;
+    min-height: calc(100% - 0px);
+    border: 8px solid #fff;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.15), 0 18px 30px -16px rgba(20, 50, 40, 0.5);
+    transform: rotate(var(--tilt));
+    transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Kiemelt kártya fotója hoverre kiegyenesedik */
+.night .project-card.featured:hover .featured-media > img:first-child {
+    transform: rotate(0deg) translateY(-3px);
+}
+
+/* Ragasztócsíkok a kiemelt kártyák nagy fotóján */
+.night .featured-media::before,
+.night .featured-media::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    z-index: 3;
+    width: 88px;
+    height: 26px;
+    pointer-events: none;
+    background: var(--tape);
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.18);
+    -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+    mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+}
+
+/* Kiemelt fotó bal ragasztócsíkja */
+.night .featured-media::before {
+    left: 6px;
+    transform: rotate(-30deg);
+}
+
+/* Kiemelt fotó jobb ragasztócsíkja */
+.night .featured-media::after {
+    right: 6px;
+    background: var(--tape-alt);
+    transform: rotate(28deg);
+}
+
+/* Kis ráhelyezett fotó a kiemelt kártyán */
+.night .featured-media .featured-inset {
+    z-index: 2;
+    right: 34px;
+    bottom: 30px;
+    border: 6px solid #fff;
+    border-radius: 3px;
+    transform: rotate(3deg);
+}
+
+/* Hoverre a kis fotó arrébb billen */
+.night .project-card.featured:hover .featured-inset {
+    transform: rotate(5deg) translateY(-8px);
+}
+
+
+/* Görgetéskor: előbb a kártya jelenik meg, utána lassan ráesik a fotó (fél mp késéssel, 1,6 mp alatt) */
+.has-reveal .project-card.reveal.is-in > img,
+.has-reveal .project-card.reveal.is-in .featured-media > img:first-child {
+    animation: photo-drop 1.6s cubic-bezier(.25, .8, .3, 1) both;
+    animation-delay: 0.5s;
+}
+
+/* A kis ráhelyezett fotó a nagy után érkezik */
+.has-reveal .project-card.reveal.is-in .featured-media .featured-inset {
+    animation: inset-drop 1.4s cubic-bezier(.25, .8, .3, 1) both;
+    animation-delay: 1.5s;
+}
+
+/* A ragasztócsíkok a fotó landolása után „ráragadnak” */
+.has-reveal .project-card.reveal.is-in::before,
+.has-reveal .project-card.reveal.is-in::after,
+.has-reveal .project-card.reveal.is-in .featured-media::before,
+.has-reveal .project-card.reveal.is-in .featured-media::after {
+    animation: tape-stick 0.6s ease-out both;
+    animation-delay: 1.9s;
+}
+
+.has-reveal .project-card.reveal.is-in::after,
+.has-reveal .project-card.reveal.is-in .featured-media::after {
+    animation-delay: 2.2s;
+}
+
+/* Amíg nem ért oda a görgetés, a csíkok még nincsenek fent */
+.has-reveal .project-card.reveal:not(.is-in)::before,
+.has-reveal .project-card.reveal:not(.is-in)::after,
+.has-reveal .project-card.reveal:not(.is-in) .featured-media::before,
+.has-reveal .project-card.reveal:not(.is-in) .featured-media::after {
+    opacity: 0;
+}
+
+/* Animáció: a fotó felülről, forogva leereszkedik, kicsit túllendül, majd megáll */
+@keyframes photo-drop {
+    0% {
+        opacity: 0;
+        transform: translateY(-80px) rotate(-10deg) scale(1.06);
+    }
+    25% {
+        opacity: 1;
+    }
+    70% {
+        transform: translateY(6px) rotate(calc(var(--tilt) * 1.8)) scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(var(--tilt));
+    }
+}
+
+/* Animáció: a kis fotó jobbról becsúszik és ráfekszik */
+@keyframes inset-drop {
+    0% {
+        opacity: 0;
+        transform: translate(40px, -50px) rotate(14deg) scale(1.1);
+    }
+    70% {
+        opacity: 1;
+        transform: translate(-3px, 4px) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(3deg);
+    }
+}
+
+/* Animáció: a csík kinyúlik, mintha most ragasztanák fel */
+@keyframes tape-stick {
+    from {
+        opacity: 0;
+        scale: 0.2 1;
+    }
+    to {
+        opacity: 1;
+        scale: 1 1;
+    }
+}
+
+/* Ha a látogató kikapcsolta az animációkat, itt leállítjuk őket */
+@media (prefers-reduced-motion: reduce) {
+    /* Kártyakép pozíciója */
+    .night .project-card > img,
+    .night .featured-media > img:first-child {
+        transition: none;
+    }
+}
+
+/* Fejléc szövege a doboz tetejéhez igazítva, nem középre */
+.night .intro-text {
+    align-self: start;
+    padding-top: 12px;
+}
+
+/* ===== Oldalsáv karakterrel ===== */
+@media (min-width: 901px) {
+    /* Oldalsáv: papír háttér + halvány csillagkép a jobb alsó sarokban */
+    .night .sidebar {
+        position: sticky;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(20, 34, 34, 0.2) transparent;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cg fill='none' stroke='%231f5fae' stroke-opacity='.28' stroke-width='.8'%3E%3Cpath d='M12 96 L48 70 L84 82 L118 40 L148 52'/%3E%3Cpath d='M84 82 L96 112'/%3E%3C/g%3E%3Cg fill='%231f5fae' fill-opacity='.45'%3E%3Ccircle cx='12' cy='96' r='2'/%3E%3Ccircle cx='48' cy='70' r='2.6'/%3E%3Ccircle cx='84' cy='82' r='2'/%3E%3Ccircle cx='118' cy='40' r='3'/%3E%3Ccircle cx='148' cy='52' r='2'/%3E%3Ccircle cx='96' cy='112' r='1.8'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 18px bottom 18px / 150px auto,
+            var(--side);
+    }
+
+    /* Profilkép felragasztott fotóként: fehér keret, enyhe dőlés */
+    .night .sidebar .photo {
+        width: 104px;
+        height: 118px;
+        padding: 6px 6px 16px;
+        border: 0;
+        border-radius: 3px;
+        background: #fff;
+        object-fit: cover;
+        box-shadow: 0 1px 2px rgba(20, 50, 40, 0.18), 0 14px 22px -12px rgba(20, 50, 40, 0.45);
+        transform: rotate(-3deg);
+        transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    /* Hoverre a fotó kiegyenesedik */
+    .night .sidebar .photo:hover {
+        transform: rotate(0deg) scale(1.04);
+    }
+
+    /* Kézírásos „hi, I'm” a név fölött */
+    .night .sidebar h1::before {
+        content: "hi, I'm";
+        display: block;
+        margin-bottom: 2px;
+        color: #1f5fae;
+        font-family: 'Caveat', 'Segoe Print', cursive;
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1;
+        transform: rotate(-3deg);
+        transform-origin: left;
+    }
+
+    /* „Open to…” doboz cetliként, élő zöld pöttyel */
+    .night .status {
+        position: relative;
+        padding: 12px 14px 12px 32px;
+        border: 0;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(20, 50, 40, 0.12), 0 10px 18px -12px rgba(20, 50, 40, 0.4);
+        transform: rotate(0.8deg);
+    }
+
+    /* Zöld „elérhető” pötty, ami lassan pulzál */
+    .night .status::before {
+        content: "";
+        position: absolute;
+        top: 17px;
+        left: 13px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #2fa36b;
+        box-shadow: 0 0 0 0 rgba(47, 163, 107, 0.5);
+        animation: side-pulse 2.2s ease-out infinite;
+    }
+
+    /* Menü: római számok a menüpontok előtt */
+    .night .menu {
+        counter-reset: menu;
+    }
+
+    /* Menüpont: hoverre jobbra csúszik */
+    .night .menu a {
+        position: relative;
+        padding-left: 30px;
+        transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    /* Római szám a menüpont előtt */
+    .night .menu li {
+        counter-increment: menu;
+    }
+
+    .night .menu a::before {
+        content: counter(menu, upper-roman);
+        position: absolute;
+        left: 4px;
+        top: 50%;
+        width: 20px;
+        color: rgba(31, 95, 174, 0.55);
+        font-family: 'IM Fell English', Georgia, serif;
+        font-size: 0.85rem;
+        text-align: center;
+        transform: translateY(-50%);
+    }
+
+    /* Menüpont hoverre */
+    .night .menu a:hover {
+        color: #1f5fae;
+        box-shadow: none;
+        transform: translateX(4px);
+    }
+
+    /* Aktív menüpont: fehér „fül” kék jelöléssel */
+    .night .menu a.is-active {
+        border-radius: 6px;
+        background: #fff;
+        color: #142222;
+        box-shadow: inset 3px 0 0 #1f5fae, 0 4px 10px -6px rgba(20, 50, 40, 0.35);
+    }
+
+    /* Aktív menüpont száma kék */
+    .night .menu a.is-active::before {
+        color: #1f5fae;
+    }
+
+    /* Kapcsolat ikonok kör alakú, halványkék gombban */
+    .night .contact .ic {
+        box-sizing: content-box;
+        padding: 5px;
+        border-radius: 50%;
+        background: rgba(31, 95, 174, 0.1);
+        color: #1f5fae;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Kapcsolat sor hoverre: az ikon kékre vált és megemelkedik */
+    .night .contact a:hover .ic {
+        background: #1f5fae;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    /* Kapcsolat szöveg hoverre */
+    .night .contact a:hover span {
+        color: #1f5fae;
+    }
+
+    /* CV gomb kékkel kitöltve */
+    .night .cv-button {
+        border-color: transparent;
+        background: #1f5fae;
+        color: #fff;
+        box-shadow: 0 4px 0 #123c70, 0 12px 20px -12px rgba(31, 95, 174, 0.7);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /* CV gomb hoverre és kattintáskor */
+    .night .cv-button:hover {
+        background: #2a6fc4;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .night .cv-button:active {
+        box-shadow: 0 1px 0 #123c70;
+        transform: translateY(3px);
+    }
+}
+
+/* Animáció: a zöld pötty körül táguló gyűrű */
+@keyframes side-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(47, 163, 107, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(47, 163, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(47, 163, 107, 0); }
+}
+
+/* Ha a látogató kikapcsolta az animációkat */
+@media (prefers-reduced-motion: reduce) {
+    .night .status::before {
+        animation: none;
+    }
+}
+
+@media (min-width: 901px) {
+    /* Csillagkép a görgethető tartalom aljára, a CV gomb alá kerül */
+    .night .sidebar {
+        padding-bottom: 150px;
+        background-attachment: local, scroll;
+    }
+
+    /* CV gomb szövege fehér */
+    .night .sidebar .cv-button,
+    .night .sidebar .cv-button:hover {
+        color: #fff;
+    }
+}
+
+/* Profilfotó kerete: ehhez igazodnak a ragasztócsíkok */
+.photo-frame {
+    position: relative;
+    display: inline-block;
+}
+
+@media (min-width: 901px) {
+    /* Ragasztócsíkok a profilfotó két felső sarkán, nem az arcon */
+    .night .photo-frame::before,
+    .night .photo-frame::after {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        width: 46px;
+        height: 18px;
+        background: rgba(146, 196, 160, 0.75);
+        box-shadow: 0 1px 2px rgba(20, 50, 40, 0.18);
+        pointer-events: none;
+        -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+        mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+    }
+
+    /* Bal felső sarok */
+    .night .photo-frame::before {
+        top: -10px;
+        left: -24px;
+        transform: rotate(-42deg);
+    }
+
+    /* Jobb felső sarok, kék csík */
+    .night .photo-frame::after {
+        top: -14px;
+        left: 82px;
+        background: rgba(160, 196, 226, 0.78);
+        transform: rotate(36deg);
+    }
+}
+
+/* Skill címkék: amíg nem ér oda a görgetés, szanaszét hevernek (eltolva, elforgatva, kicsinyítve) */
+.has-reveal .skill-group.reveal .chips li {
+    transform: translate(var(--sx, 0), var(--sy, 0)) rotate(var(--sr, 0)) scale(0.8);
+    opacity: 0.55;
+}
+
+/* Odaérve lágyan, lassuló mozgással a helyükre úsznak; az indulás és a tempó címkénként véletlenszerű */
+.has-reveal .skill-group.reveal.is-in .chips li {
+    transform: none;
+    opacity: 1;
+    transition: transform var(--t, 1.6s) cubic-bezier(.16, 1, .3, 1) var(--d, 0s), opacity 1s ease var(--d, 0s);
+}
+
+/* Helyükre kerülés után a hover már azonnal reagál */
+.has-reveal .skill-group.reveal.is-in .chips li:hover {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Ha a látogató kikapcsolta az animációkat */
+@media (prefers-reduced-motion: reduce) {
+    .has-reveal .skill-group.reveal .chips li {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* ===== Könyvespolc: valódi fa könyvszekrény ===== */
+
+/* Bevezető szöveg a főoldal stílusában, nem vastag talpas betűvel */
+.night.shelf-page .content > .lead {
+    max-width: 640px;
+    color: var(--muted);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Könyvszekrény külső kerete: meleg tölgyfa, felül díszléc */
+.night.shelf-page .shelf-wall {
+    position: relative;
+    margin-top: 40px;
+    padding: 22px 22px 18px;
+    border-radius: 10px 10px 6px 6px;
+    background:
+        var(--sh-grain),
+        repeating-linear-gradient(90deg, rgba(90, 50, 15, 0) 0 60px, rgba(90, 50, 15, 0.16) 61px 63px, rgba(90, 50, 15, 0) 64px 140px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.25)),
+        linear-gradient(#b9834a, #8a5a2b);
+    box-shadow:
+        0 2px 0 rgba(255, 230, 190, 0.35) inset,
+        0 40px 60px -30px rgba(40, 25, 10, 0.6),
+        0 10px 20px -10px rgba(40, 25, 10, 0.4);
+}
+
+/* Díszléc a szekrény tetején */
+.night.shelf-page .shelf-wall::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -14px;
+    height: 18px;
+    border-radius: 4px;
+    background:
+        var(--sh-grain),
+        linear-gradient(rgba(255, 230, 190, 0.45), transparent 40%, rgba(0, 0, 0, 0.25)),
+        #9c6a36;
+    box-shadow: 0 6px 10px -4px rgba(40, 25, 10, 0.5);
+}
+
+/* Belső hátfal: sötétebb deszkák, árnyék a szélein, felülről meleg lámpafény */
+.night.shelf-page .shelf {
+    position: relative;
+    max-width: none;
+    padding: 46px 22px 0;
+    border-radius: 4px;
+    background:
+        radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255, 214, 150, 0.32), transparent 70%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 118px, rgba(0, 0, 0, 0.28) 119px 121px, rgba(0, 0, 0, 0) 122px 240px),
+        var(--sh-grain),
+        linear-gradient(#4a2e18, #2f1c0e);
+    box-shadow:
+        inset 0 14px 22px -8px rgba(0, 0, 0, 0.7),
+        inset 14px 0 18px -10px rgba(0, 0, 0, 0.6),
+        inset -14px 0 18px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Kézírásos cetli a polc fölött */
+.night.shelf-page .shelf::before {
+    content: "pick a book \2193";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    padding: 2px 12px 4px;
+    background: #fbf6e9;
+    color: #1f5fae;
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.6);
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+/* Polc: vastagabb, a széleken a szekrény oldalfalához ér */
+.night.shelf-page .board {
+    margin: 0 -22px;
+    height: 26px;
+}
+
+/* Rézplakett a polc elején */
+.night.shelf-page .board::after {
+    content: "Anasztázia's library";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 1px 14px;
+    border-radius: 3px;
+    background: linear-gradient(#f3d98f, #b8892f 55%, #e3c271);
+    color: #4a3410;
+    font-family: 'IM Fell English SC', Georgia, serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 1px 2px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, -50%);
+}
+
+/* Súgó szöveg a polc alatt, a szekrény aljában */
+.night.shelf-page .shelf-foot {
+    margin: 0 -22px;
+    padding: 14px 22px 2px;
+    color: rgba(255, 240, 215, 0.85);
+    text-align: center;
+}
+
+/* Könyvek érkezése: egyenként, balról becsúsznak a polcra */
+.night.shelf-page .books .spine {
+    animation: book-arrive 0.9s cubic-bezier(.16, 1, .3, 1) backwards;
+}
+
+.night.shelf-page .books .spine:nth-child(1) { animation-delay: 0.3s; }
+.night.shelf-page .books .spine:nth-child(2) { animation-delay: 0.5s; }
+.night.shelf-page .books .spine:nth-child(3) { animation-delay: 0.7s; }
+.night.shelf-page .books .spine:nth-child(4) { animation-delay: 0.9s; }
+.night.shelf-page .books .spine:nth-child(5) { animation-delay: 1.1s; }
+.night.shelf-page .books .spine:nth-child(6) { animation-delay: 1.3s; }
+.night.shelf-page .books .spine:nth-child(7) { animation-delay: 1.5s; }
+
+/* Animáció: a könyv balról becsúszik, kicsit megdőlve, majd egyenesen megáll */
+@keyframes book-arrive {
+    0% {
+        opacity: 0;
+        translate: -60px 0;
+        rotate: -8deg;
+    }
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        rotate: 0deg;
+    }
+}
+
+/* „Kikandikáló” könyv: időnként egy könyv kicsit kihúzódik, mintha hívna */
+.night.shelf-page .books .spine.peek {
+    translate: 0 -10px;
+    transition: translate 0.6s cubic-bezier(.3, .7, .4, 1), transform 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.night.shelf-page .books .spine {
+    transition: translate 0.8s ease, transform 0.4s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+/* Kisebb kijelzőn (700 px alatt) */
+@media (max-width: 700px) {
+    .night.shelf-page .shelf-wall {
+        padding: 14px 10px 10px;
+    }
+
+    .night.shelf-page .shelf {
+        padding: 44px 6px 0;
+    }
+
+    .night.shelf-page .board,
+    .night.shelf-page .shelf-foot {
+        margin: 0 -6px;
+    }
+
+    .night.shelf-page .board::after {
+        font-size: 0.65rem;
+    }
+}
+
+/* Ha a látogató kikapcsolta az animációkat */
+@media (prefers-reduced-motion: reduce) {
+    .night.shelf-page .books .spine {
+        animation: none;
+    }
 }

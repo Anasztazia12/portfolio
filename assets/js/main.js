@@ -38,7 +38,7 @@ if (menuLinks.length && 'IntersectionObserver' in window) {
 
 // Cards and entries ease in as they scroll into view (skipped when the visitor prefers less motion)
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealItems = document.querySelectorAll('.project-card, .skill-group, .steps li, .entry, .other li, .facts li, .fix');
+const revealItems = document.querySelectorAll('.project-card, .steps li, .entry, .other li, .facts li, .fix');
 if (!calm && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('has-reveal');
     const reveal = new IntersectionObserver(function (entries) {
@@ -47,10 +47,190 @@ if (!calm && 'IntersectionObserver' in window) {
             entry.target.classList.add('is-in');
             reveal.unobserve(entry.target);
         });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px -30% 0px' });
     revealItems.forEach(function (item) {
         if (item.closest('details')) return; // inside a closed dropdown it would never scroll into view
         item.classList.add('reveal');
         reveal.observe(item);
     });
 }
+
+// Témaeffektek (csak ha nincs kikapcsolva az animáció)
+if (document.body.classList.contains('night') && !calm) {
+    // Egeret követő fény
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    document.body.appendChild(glow);
+
+    window.addEventListener('pointermove', function (e) {
+        glow.style.setProperty('--gx', e.clientX + 'px');
+        glow.style.setProperty('--gy', e.clientY + 'px');
+    }, { passive: true });
+
+    // Kártyákon belül követő fényfolt és projektkártyák 3D dőlése
+    document.querySelectorAll('.project-card, .content > .block, .quote, .facts li, .fix, .next-case').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+            if (card.classList.contains('project-card')) {
+                card.style.setProperty('--ry', (((e.clientX - r.left) / r.width) - 0.5) * 8 + 'deg');
+                card.style.setProperty('--rx', (0.5 - ((e.clientY - r.top) / r.height)) * 8 + 'deg');
+            }
+        });
+    });
+
+    // Kattintásra szétpattanó csillagok színei
+    const sparkleColors = ['#1f5fae', '#7fb08e', '#ffffff'];
+
+    // Csillagok létrehozása egy pontból, véletlen irányba
+    function burst(x, y, count) {
+        for (let i = 0; i < count; i++) {
+            const s = document.createElement('span');
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 24 + Math.random() * 46;
+            s.className = 'sparkle';
+            s.style.left = x + 'px';
+            s.style.top = y + 'px';
+            s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+            s.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+            s.style.setProperty('--s', (8 + Math.random() * 10) + 'px');
+            s.style.setProperty('--c', sparkleColors[Math.floor(Math.random() * sparkleColors.length)]);
+            document.body.appendChild(s);
+            s.addEventListener('animationend', function () { s.remove(); });
+        }
+    }
+
+    // Gombok fölé víve csillagok
+    document.querySelectorAll('.btn, .cv-button').forEach(function (el) {
+        el.addEventListener('pointerenter', function () {
+            const r = el.getBoundingClientRect();
+            burst(r.left + r.width / 2, r.top + r.height / 2, 7);
+        });
+    });
+
+    // Linkre vagy gombra kattintáskor csillagok
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('a, button')) burst(e.clientX, e.clientY, 10);
+    });
+}
+
+// Csillagtérkép: a mai valódi holdfázis kiszámítása és kirajzolása
+const moonShade = document.getElementById('moonShade');
+if (moonShade) {
+    const synodic = 29.530588853;
+    const knownNew = Date.UTC(2000, 0, 6, 18, 14);
+    const age = ((Date.now() - knownNew) / 86400000 % synodic + synodic) % synodic;
+    const phase = age / synodic;
+    const r = 78;
+    const cx = 250;
+    const top = cx - r;
+    const bottom = cx + r;
+    const k = Math.cos(phase * 2 * Math.PI);
+    const rx = Math.abs(k) * r;
+    let d;
+    if (phase < 0.5) {
+        d = 'M' + cx + ' ' + top + ' A' + r + ' ' + r + ' 0 0 0 ' + cx + ' ' + bottom +
+            ' A' + rx + ' ' + r + ' 0 0 ' + (k > 0 ? 0 : 1) + ' ' + cx + ' ' + top + ' Z';
+    } else {
+        d = 'M' + cx + ' ' + top + ' A' + r + ' ' + r + ' 0 0 1 ' + cx + ' ' + bottom +
+            ' A' + rx + ' ' + r + ' 0 0 ' + (k > 0 ? 1 : 0) + ' ' + cx + ' ' + top + ' Z';
+    }
+    moonShade.setAttribute('d', d);
+
+    // Holdfázis neve és a szöveg a térkép alatt
+    const names = ['new moon', 'waxing crescent', 'first quarter', 'waxing gibbous', 'full moon', 'waning gibbous', 'last quarter', 'waning crescent'];
+    const moonName = names[Math.floor(phase * 8 + 0.5) % 8];
+    const note = document.getElementById('skyNote');
+    const idle = 'tonight’s moon: ' + moonName + ' · hover a star';
+    note.textContent = idle;
+
+    // Csillag fölé víve a szöveg mutatja, melyik projektet nézed
+    document.querySelectorAll('.chart .star').forEach(function (star) {
+        const name = star.querySelector('.name').textContent;
+        const show = function () { note.textContent = 'looking at: ' + name + ' → click to read'; };
+        const hide = function () { note.textContent = idle; };
+        star.addEventListener('pointerenter', show);
+        star.addEventListener('focus', show);
+        star.addEventListener('pointerleave', hide);
+        star.addEventListener('blur', hide);
+    });
+}
+
+// Csillagtérkép: egérre enyhén megdől (3D hatás)
+const skyChart = document.querySelector('.sky-chart');
+if (skyChart && !calm && window.matchMedia('(hover: hover)').matches) {
+    const intro = document.querySelector('.intro');
+    intro.addEventListener('pointermove', function (e) {
+        const r = skyChart.getBoundingClientRect();
+        const px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+        const py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+        skyChart.style.setProperty('--px', px.toFixed(3));
+        skyChart.style.setProperty('--py', py.toFixed(3));
+    });
+    intro.addEventListener('pointerleave', function () {
+        skyChart.style.setProperty('--px', 0);
+        skyChart.style.setProperty('--py', 0);
+    });
+}
+// Skill címkék: véletlenszerű „rendetlen” kiinduló helyzet, és mindegyiknek kicsit más indulás és tempó, hogy természetesen, ne gépiesen rendeződjenek
+// Skill címkék: véletlenszerű „rendetlen” kiinduló helyzet, és egymás utáni késleltetés a beugráshoz
+document.querySelectorAll('.skill-group').forEach(function (group) {
+    group.querySelectorAll('.chips li').forEach(function (chip, i) {
+        chip.style.setProperty('--sx', (Math.random() * 360 - 180).toFixed(0) + 'px');
+        chip.style.setProperty('--sy', (Math.random() * 200 - 70).toFixed(0) + 'px');
+        chip.style.setProperty('--sr', (Math.random() * 50 - 25).toFixed(0) + 'deg');
+        chip.style.setProperty('--d', (0.1 + Math.random() * 0.5).toFixed(2) + 's');
+        chip.style.setProperty('--t', (1.4 + Math.random() * 0.8).toFixed(2) + 's');
+    });
+});
+
+// Skill csoportok: mindegyik akkor rendeződik, amikor már kb. félig látszik a képernyőn
+const skillGroups = document.querySelectorAll('.skill-group');
+if (!calm && 'IntersectionObserver' in window && skillGroups.length) {
+    const skillWatch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            skillWatch.unobserve(entry.target);
+        });
+    }, { threshold: 0.45 });
+    skillGroups.forEach(function (group) {
+        group.classList.add('reveal');
+        skillWatch.observe(group);
+    });
+}
+
+// Számok sáv: a számok nulláról felpörögnek, amikor a sáv látszik
+const statNumbers = document.querySelectorAll('.intro-stats strong');
+statNumbers.forEach(function (el) {
+    const match = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+    if (!match || calm) return;
+    const before = match[1];
+    const target = Number(match[2]);
+    const after = match[3];
+    el.textContent = before + '0' + after;
+
+    function run() {
+        const duration = 1800;
+        const start = performance.now();
+        function step(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = before + Math.round(target * eased) + after;
+            if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    if ('IntersectionObserver' in window) {
+        const statWatch = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            statWatch.disconnect();
+            setTimeout(run, 400);
+        }, { threshold: 0.6 });
+        statWatch.observe(el);
+    } else {
+        run();
+    }
+});
