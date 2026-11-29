@@ -115,7 +115,8 @@ function start() {
     // Jelenet és kamera
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 200);
-    camera.position.set(0, 0.6, 13);
+    let camDistance = 13;
+    camera.position.set(0, 0.6, camDistance);
 
     // Fények: halvány szórt fény + oldalról érkező „napfény” (ettől árnyékos a hold)
     scene.add(new THREE.AmbientLight(0x9fb8d8, 0.25));
@@ -273,7 +274,8 @@ function start() {
         const h = stage.clientHeight;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
-        camera.fov = w < 420 ? 44 : 36;
+        camera.fov = 36;
+        camDistance = w < 520 ? 10.2 : 13;
         camera.updateProjectionMatrix();
     }
     new ResizeObserver(resize).observe(stage);
@@ -306,7 +308,7 @@ function start() {
         stars.rotation.y += dt * 0.004;
 
         // A kamera finoman követi az egeret
-        camTarget.set(look.x * 0.8, 0.6 + look.y * 0.5, 13);
+        camTarget.set(look.x * 0.8, 0.6 + look.y * 0.5, camDistance);
         camera.position.lerp(camTarget, 0.05);
         camera.lookAt(0, 0, 0);
 

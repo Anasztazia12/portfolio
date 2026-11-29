@@ -5832,6 +5832,169 @@ body.night::before {
     }
 
     .night.shelf-page .books .spine {
-        width: calc(var(--w) * 0.45);
+        width: calc(var(--w) * 0.55);
+        height: calc(var(--h) * 0.62);
+    }
+}
+
+/* ===== Telefonos fejléc hamburger menüvel ===== */
+
+/* Asztali nézetben nincs hamburger gomb */
+.menu-toggle {
+    display: none;
+}
+
+/* Kisebb kijelzőn (900 px alatt) */
+@media (max-width: 900px) {
+    /* A fotó kerete ne bontsa meg az elrendezést: a fotó maga kerül a rácsba */
+    .photo-frame {
+        display: contents;
+    }
+
+    /* Felső sáv: fotó, név és titulus, jobbra a hamburger gomb; görgetéskor fent marad */
+    .night .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        grid-template-columns: 56px 1fr 44px;
+        align-items: center;
+        row-gap: 0;
+        padding: 12px 16px;
+        background: rgba(220, 232, 219, 0.94);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 6px 18px -12px rgba(20, 50, 40, 0.45);
+    }
+
+    /* Kis kerek profilkép a sáv bal szélén */
+    .night .sidebar .photo {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(20, 50, 40, 0.25);
+        transform: none;
+    }
+
+    /* Név a fotó mellett, kisebb betűvel */
+    .night .sidebar h1 {
+        grid-column: 2;
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.2;
+    }
+
+    /* Titulus a név alatt */
+    .night .sidebar .role {
+        grid-column: 2;
+        margin: 2px 0 0;
+        font-size: 0.85rem;
+    }
+
+    /* Hamburger gomb a jobb szélen */
+    .menu-toggle {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        cursor: pointer;
+    }
+
+    /* A gomb három vonala */
+    .menu-toggle span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: #1d2b2b;
+        transition: transform 0.3s ease, opacity 0.2s ease;
+    }
+
+    /* Nyitott menünél a vonalakból X lesz */
+    .sidebar.is-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .sidebar.is-open .menu-toggle span:nth-child(2) { opacity: 0; }
+    .sidebar.is-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Zárt menünél a többi elem rejtve */
+    .sidebar:not(.is-open) .status,
+    .sidebar:not(.is-open) nav,
+    .sidebar:not(.is-open) .side-title,
+    .sidebar:not(.is-open) .contact,
+    .sidebar:not(.is-open) .cv-button {
+        display: none;
+    }
+
+    /* Nyitott menü: a menüpontok egymás alatt, nagy, jól nyomható sorokban */
+    .night .sidebar.is-open .menu {
+        flex-direction: column;
+        gap: 0;
+        margin: 14px 0 10px;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .night .sidebar.is-open .menu a {
+        display: block;
+        padding: 12px 4px;
+        font-size: 1.05rem;
+    }
+
+    /* A „hi, I'm” felirat telefonon nem kell */
+    .night .sidebar h1::before {
+        display: none;
+    }
+
+    /* A cetli telefonon egyenes, kisebb */
+    .night .status {
+        margin: 14px 0 0;
+        transform: none;
+    }
+}
+
+/* ===== Telefonos finomítások ===== */
+@media (max-width: 600px) {
+    /* 3D jelenet: a súgó felirat felülre kerül, hogy ne takarja a projektneveket */
+    .orbit-stage.has-3d .orbit-hint {
+        top: 14px;
+        bottom: auto;
+        font-size: 0.78rem;
+    }
+
+    /* Skill címkék két oszlopban, hogy ne legyen végtelen hosszú a lista */
+    .night .skill-group .chips {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 10px;
+    }
+
+    .night .skill-group .chips li {
+        min-width: 0;
+        font-size: 0.86rem;
+    }
+}
+
+@media (max-width: 900px) {
+    /* A név oszlopa összenyomható, így a hamburger gomb keskeny kijelzőn sem csúszik ki a szélre */
+    .night .sidebar {
+        grid-template-columns: 52px minmax(0, 1fr) 44px;
+        column-gap: 12px;
+    }
+
+    /* A vezetéknév keskeny kijelzőn törhet, ne tolja ki a gombot */
+    .night .sidebar h1 .nowrap {
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 }

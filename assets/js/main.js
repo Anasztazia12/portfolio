@@ -234,3 +234,33 @@ statNumbers.forEach(function (el) {
         run();
     }
 });
+
+// Telefonon hamburger menü: a menü, a kapcsolat és a CV gomb egy lenyíló panelbe kerül
+const sideBar = document.querySelector('.sidebar');
+if (sideBar) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'menu-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    toggle.innerHTML = '<span></span><span></span><span></span>';
+    sideBar.appendChild(toggle);
+
+    function setMenu(open) {
+        sideBar.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    toggle.addEventListener('click', function () {
+        setMenu(!sideBar.classList.contains('is-open'));
+    });
+
+    sideBar.querySelectorAll('.menu a').forEach(function (link) {
+        link.addEventListener('click', function () { setMenu(false); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+    });
+}
