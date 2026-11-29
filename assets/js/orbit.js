@@ -275,7 +275,7 @@ function start() {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.fov = 36;
-        camDistance = w < 520 ? 10.2 : 13;
+        camDistance = w < 420 ? 10.5 : 13.5;
         camera.updateProjectionMatrix();
     }
     new ResizeObserver(resize).observe(stage);

@@ -5998,3 +5998,343 @@ body.night::before {
         overflow-wrap: anywhere;
     }
 }
+
+/* ===== Vissza a tetejére gomb ===== */
+/* Kerek gomb a jobb alsó sarokban; alapból rejtve, lejjebb görgetve beúszik */
+.to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #1f5fae;
+    box-shadow: 0 10px 24px -10px rgba(20, 50, 40, 0.55), 0 0 0 1px rgba(20, 34, 34, 0.08);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.9);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.2, .8, .2, 1), visibility 0.35s, background 0.2s ease, color 0.2s ease;
+}
+
+/* Megjelenítve */
+.to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* Hoverre kékre vált és megemelkedik */
+.to-top:hover {
+    background: #1f5fae;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Billentyűzetes fókusz jelölése */
+.to-top:focus-visible {
+    outline: 2px solid #1f5fae;
+    outline-offset: 3px;
+}
+
+/* A gomb ikonja és gyűrűje */
+.to-top svg {
+    width: 48px;
+    height: 48px;
+}
+
+/* Halvány alapgyűrű */
+.to-top-track {
+    fill: none;
+    stroke: rgba(31, 95, 174, 0.15);
+    stroke-width: 2.5;
+}
+
+/* Kék gyűrű, ami görgetés közben körbetelik */
+.to-top-ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 24px 24px;
+}
+
+/* Telefonon kicsit kisebb és közelebb a sarokhoz */
+@media (max-width: 600px) {
+    .to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 46px;
+        height: 46px;
+    }
+
+    .to-top svg {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Telefonon feljebb, hogy ne a böngésző alsó sávja mellett, a kép legszélén legyen */
+    .to-top {
+        right: 16px;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ===== Kapcsolatfelvételi űrlap ===== */
+/* Az űrlap a záró sáv alatt, papírlap-szerű dobozban */
+.contact-form {
+    margin-top: 18px;
+    scroll-margin-top: 90px;
+}
+
+.night .contact-form:not(:empty) {
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--glass);
+}
+
+/* Kék kapcsolat-sávban a világos gombok fehér szöveggel, hogy olvashatók legyenek */
+.night .closing-cta .btn-light {
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+}
+
+.night .closing-cta .btn-light:hover {
+    background: #fff;
+    color: #1f5fae;
+}
+
+/* ===== Other projects: accordion slider ===== */
+
+/* A panelek egy sorban; a kiválasztott kiszélesedik, a többi összehúzódik */
+.night .other.mini-rows.accordion {
+    display: flex;
+    gap: 10px;
+    height: 400px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Egy panel: a projekt képe tölti ki, alul sötétedő sáv a szövegnek */
+.night .other.mini-rows.accordion > .mini-row {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 6px solid #fff;
+    border-radius: 6px;
+    background: #1d2b2b;
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.18), 0 16px 26px -16px rgba(20, 50, 40, 0.55);
+    cursor: pointer;
+    transition: flex-grow 0.9s cubic-bezier(.16, 1, .3, 1), box-shadow 0.4s ease;
+}
+
+/* Kiválasztott panel: négyszer szélesebb */
+.night .other.mini-rows.accordion > .mini-row.is-active {
+    flex-grow: 4.2;
+    cursor: default;
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.18), 0 26px 36px -18px rgba(20, 50, 40, 0.6);
+}
+
+/* Billentyűzetes fókusz jelölése */
+.night .other.mini-rows.accordion > .mini-row:focus-visible {
+    outline: 3px solid #1f5fae;
+    outline-offset: 2px;
+}
+
+/* A kép kitölti a panelt; a csukott paneleken kicsit sötétebb */
+.night .other.mini-rows.accordion > .mini-row > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    object-fit: cover;
+    box-shadow: none;
+    transform: scale(1.08);
+    filter: brightness(0.62) saturate(0.85);
+    transition: transform 1.2s cubic-bezier(.16, 1, .3, 1), filter 0.6s ease;
+}
+
+.night .other.mini-rows.accordion > .mini-row.is-active > img {
+    transform: scale(1);
+    filter: none;
+}
+
+/* Szöveg a kinyitott panel alján, sötét átmenetes háttéren */
+.night .other.mini-rows.accordion > .mini-row > div {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 70px 22px 18px;
+    background: linear-gradient(transparent, rgba(10, 20, 22, 0.88) 55%);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(.16, 1, .3, 1);
+    pointer-events: none;
+}
+
+/* A szöveg csak a kinyitott panelen jelenik meg, kis késéssel, miután kiszélesedett */
+.night .other.mini-rows.accordion > .mini-row.is-active > div {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.35s;
+    pointer-events: auto;
+}
+
+.night .other.mini-rows.accordion h4 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.night .other.mini-rows.accordion p {
+    max-width: 520px;
+    margin: 0 0 8px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+}
+
+/* Linkek a panelen: fehér, aláhúzva */
+.night .other.mini-rows.accordion .mini-links a {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Függőleges felirat a csukott paneleken: sorszám és projektnév */
+.night .other.mini-rows.accordion .acc-label {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    transition: opacity 0.3s ease;
+}
+
+/* Sorszám a felirat elején, kék körben */
+.night .other.mini-rows.accordion .acc-label b {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #1f5fae;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    writing-mode: horizontal-tb;
+    transform: rotate(180deg);
+}
+
+/* Kinyitott panelen a függőleges felirat eltűnik */
+.night .other.mini-rows.accordion > .mini-row.is-active .acc-label {
+    opacity: 0;
+}
+
+/* Kisebb kijelzőn (700 px alatt): a panelek egymás alatt, a kiválasztott nyílik le */
+@media (max-width: 700px) {
+    .night .other.mini-rows.accordion {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .night .other.mini-rows.accordion > .mini-row {
+        flex: none;
+        height: 64px;
+        transition: height 0.8s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .night .other.mini-rows.accordion > .mini-row.is-active {
+        height: 330px;
+    }
+
+    /* Telefonon a csukott panel felirata vízszintes, balra igazítva */
+    .night .other.mini-rows.accordion .acc-label {
+        left: 14px;
+        bottom: 50%;
+        writing-mode: horizontal-tb;
+        transform: translateY(50%);
+    }
+
+    .night .other.mini-rows.accordion .acc-label b {
+        transform: none;
+    }
+}
+
+/* Ha a látogató kikapcsolta az animációkat */
+@media (prefers-reduced-motion: reduce) {
+    .night .other.mini-rows.accordion > .mini-row,
+    .night .other.mini-rows.accordion > .mini-row > img,
+    .night .other.mini-rows.accordion > .mini-row > div {
+        transition: none;
+    }
+}
+
+/* Az accordion kitölti a teljes szélességet */
+.night .other.mini-rows.accordion {
+    width: 100%;
+    max-width: none;
+}
+
+/* Fejléc gombjai: három gomb egy sorban fér el asztali nézetben */
+@media (min-width: 1400px) {
+    .night .intro .intro-actions {
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .night .intro .intro-actions .btn {
+        padding: 12px 18px;
+        white-space: nowrap;
+    }
+}
+
+/* 3D jelenet: a súgó felirat mindig felül, hogy ne takarja a lent keringő projektek nevét */
+.orbit-stage.has-3d .orbit-hint {
+    top: 14px;
+    bottom: auto;
+}
+
+/* Other projects sáv a Profile előtt, a számok sáv alatt */
+.showcase {
+    margin: 0 0 40px;
+}
+
+.showcase .sub-title {
+    margin: 0 0 16px;
+}
+
+/* A szétszórt skill címkék ne okozzanak vízszintes görgetést telefonon: a szakasz széle levágja őket */
+.night #profile {
+    overflow-x: clip;
+}
+
+/* Biztonsági háló: az oldal soha ne görgessen oldalra */
+html:has(body.night) {
+    overflow-x: clip;
+}

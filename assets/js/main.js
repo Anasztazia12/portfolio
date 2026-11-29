@@ -264,3 +264,50 @@ if (sideBar) {
         if (e.key === 'Escape') setMenu(false);
     });
 }
+
+// „Vissza a tetejére” gomb: lejjebb görgetve megjelenik, a körülötte lévő kék gyűrű mutatja, mennyit görgettél
+const topButton = document.createElement('button');
+topButton.type = 'button';
+topButton.className = 'to-top';
+topButton.setAttribute('aria-label', 'Back to top');
+topButton.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="to-top-track" cx="24" cy="24" r="21"/><circle class="to-top-ring" cx="24" cy="24" r="21"/><path d="M24 31V17M17 23l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.body.appendChild(topButton);
+
+const topRing = topButton.querySelector('.to-top-ring');
+const ringLength = 2 * Math.PI * 21;
+topRing.style.strokeDasharray = ringLength;
+
+function updateTopButton() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? window.scrollY / max : 0;
+    topRing.style.strokeDashoffset = ringLength * (1 - progress);
+    topButton.classList.toggle('is-visible', window.scrollY > 600);
+}
+
+window.addEventListener('scroll', updateTopButton, { passive: true });
+updateTopButton();
+
+topButton.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+});
+
+// „Other projects” accordion slider: egérrel a fölé vitt panel nyílik ki, érintésre/kattintásra a kiválasztott
+document.querySelectorAll('.accordion').forEach(function (acc) {
+    const panels = acc.querySelectorAll(':scope > li');
+    function activate(panel) {
+        panels.forEach(function (p) { p.classList.toggle('is-active', p === panel); });
+    }
+    panels.forEach(function (panel, i) {
+        const title = panel.querySelector('h4');
+        const label = document.createElement('span');
+        label.className = 'acc-label';
+        label.setAttribute('aria-hidden', 'true');
+        label.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b>' + (title ? title.textContent : '');
+        panel.appendChild(label);
+        panel.tabIndex = 0;
+        panel.addEventListener('mouseenter', function () { activate(panel); });
+        panel.addEventListener('focus', function () { activate(panel); });
+        panel.addEventListener('click', function () { activate(panel); });
+    });
+    activate(panels[0]);
+});
