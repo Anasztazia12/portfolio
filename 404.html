@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | Anasztázia Karalyos-Kecskés</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:wght@400;500&display=swap">
+    <script>
+        window.NF_BASE = /github\.io$/.test(location.hostname) ? '/portfolio/'
+            : location.protocol === 'file:' ? '' : '/';
+        window.NF_HOME = NF_BASE === '' ? 'index.html' : NF_BASE;
+        document.write('<link rel="icon" href="' + NF_BASE + 'assets/images/favicon.ico">' +
+            '<link rel="stylesheet" href="' + NF_BASE + 'assets/css/style.css">');
+    </script>
+    <noscript><link rel="stylesheet" href="/portfolio/assets/css/style.css"></noscript>
+</head>
+<body class="nf-page">
+
+<main class="nf">
+    <div class="nf-shelf" role="img" aria-label="Old books on a shelf spelling 404">
+        <span class="nf-book" style="--i:0;--h:168px;--w:26px;--c:#4a3426"></span>
+        <span class="nf-book" style="--i:1;--h:196px;--w:32px;--c:#3f4a2c"></span>
+        <span class="nf-book nf-digit" style="--i:2;--h:226px;--c:#6b2a22"><span>4</span></span>
+        <span class="nf-book" style="--i:3;--h:184px;--w:24px;--c:#5a3a1e"></span>
+        <span class="nf-book nf-digit nf-lean" style="--i:4;--h:214px;--c:#23324a"><span>0</span></span>
+        <span class="nf-book" style="--i:5;--h:176px;--w:30px;--c:#6e4a2a"></span>
+        <span class="nf-book nf-digit" style="--i:6;--h:230px;--c:#3b2a3f"><span>4</span></span>
+        <span class="nf-book" style="--i:7;--h:190px;--w:28px;--c:#5c2018"></span>
+    </div>
+
+    <p class="nf-kicker">Page not found</p>
+    <h1 class="nf-title">Lost between the pages</h1>
+
+    <div class="nf-actions">
+        <a class="nf-btn solid" id="home" href="/portfolio/">Take me home</a>
+        <a class="nf-btn" id="shelf" href="/portfolio/bookshelf.html">Browse the shelf</a>
+    </div>
+
+    <button type="button" class="nf-timer" id="timer" title="Click to stay on this page">
+        <span class="nf-bar"><i id="fill"></i></span>
+        <span id="label">home in 10s</span>
+    </button>
+</main>
+
+<script>
+    (function () {
+        var timer = document.getElementById('timer');
+        var label = document.getElementById('label');
+        var fill = document.getElementById('fill');
+        var seconds = 10;
+
+        document.getElementById('home').href = NF_HOME;
+        document.getElementById('shelf').href = NF_BASE + 'bookshelf.html';
+
+        var tick = setInterval(function () {
+            seconds -= 1;
+            label.textContent = 'home in ' + seconds + 's';
+        }, 1000);
+
+        fill.addEventListener('animationend', function () {
+            window.location.replace(NF_HOME);
+        });
+
+        timer.addEventListener('click', function () {
+            clearInterval(tick);
+            timer.classList.add('paused');
+            label.textContent = 'staying';
+            timer.disabled = true;
+        });
+    })();
+</script>
+</body>
+</html>
