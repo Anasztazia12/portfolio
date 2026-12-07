@@ -5999,6 +5999,26 @@ body.night::before {
     }
 }
 
+/* The sidebar content follows the page instead of being clipped inside its own scroll area. */
+@media (min-width: 901px) {
+    .sidebar,
+    .night .sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+    }
+}
+
+@media (max-width: 900px) {
+    /* An expanded mobile menu grows with its contents; the page can scroll past it. */
+    .night .sidebar.is-open {
+        position: static;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
 /* ===== Vissza a tetejére gomb ===== */
 /* Kerek gomb a jobb alsó sarokban; alapból rejtve, lejjebb görgetve beúszik */
 .to-top {
