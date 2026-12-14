@@ -320,11 +320,11 @@
             <h3 class="sub-title" id="other-projects">Projects</h3>
             <ul class="other mini-rows accordion">
                 <li class="mini-row">
-                    <img src="assets/images/flev-thumb.webp" alt="" loading="lazy">
+                    <img src="assets/images/make-scenario.webp" alt="" loading="lazy">
                     <div>
-                        <h4>FLEV Magyarország</h4>
-                        <p>Live bilingual (HU/EN) website for a construction company, with a page for each service line, clear calls to action and a simple enquiry flow.</p>
-                        <p class="mini-links"><a href="https://flev.hu" target="_blank" rel="noopener">Live site</a> · <a href="https://www.amethyst-nexalune.co.uk/case-studies/flev-magyarorszag" target="_blank" rel="noopener" title="Opens my business site in a new tab">Case study ↗</a></p>
+                        <h4>Northline Quote Automation</h4>
+                        <p>Live quote form wired to Make: AI sorts every request, gas leaks and no-heating calls are flagged as urgent, and the customer gets an instant reply.</p>
+                        <p class="mini-links"><a href="https://northline-gas.web.app" target="_blank" rel="noopener">Live form</a> · <a href="case-studies/northline-automation.html">Case study</a></p>
                     </div>
                 </li>
                 <li class="mini-row">
@@ -365,6 +365,14 @@
                         <h4>Maths Challenge</h4>
                         <p>Timed maths game for children aged 8–9, with progress tracking and avatars.</p>
                         <p class="mini-links"><a href="https://maths-challenge.amethyst-nexalune.co.uk/" target="_blank" rel="noopener">Live demo</a> · <a href="https://github.com/Anasztazia12/Maths-Challenge" target="_blank" rel="noopener">Code</a></p>
+                    </div>
+                </li>
+                <li class="mini-row">
+                    <img src="assets/images/flev-thumb.webp" alt="" loading="lazy">
+                    <div>
+                        <h4>FLEV Magyarország</h4>
+                        <p>Live bilingual (HU/EN) website for a construction company, with a page for each service line, clear calls to action and a simple enquiry flow.</p>
+                        <p class="mini-links"><a href="https://flev.hu" target="_blank" rel="noopener">Live site</a> · <a href="https://www.amethyst-nexalune.co.uk/case-studies/flev-magyarorszag" target="_blank" rel="noopener" title="Opens my business site in a new tab">Case study ↗</a></p>
                     </div>
                 </li>
             </ul>
@@ -463,20 +471,7 @@
             <h2><span class="num">II</span>Case studies</h2>
             <a class="shelf-link" href="bookshelf.html">📚 Or browse them as books on a shelf →</a>
             <div class="cards">
-                <a class="project-card featured" href="case-studies/client-portal.html">
-                    <div class="featured-media">
-                        <img src="assets/images/client-portal-responsive-devices-mockup.webp" alt="Client Portal on laptop, tablet and phone">
-                        <img class="featured-inset" src="assets/images/client-portal-tablet-phone.webp" alt="" loading="lazy">
-                    </div>
-                    <div class="project-card-text">
-                        <p class="case-type"><span class="badge">Featured</span><span class="project-category">Client workflow</span></p>
-                        <h3>Client Portal</h3>
-                        <p>Document collection portal with separate staff and client roles.</p>
-                        <p class="stack">Python · Django · SQLite · Docker · GitHub Actions · Render</p>
-                        <span class="read">Read case study →</span>
-                    </div>
-                </a>
-                <a class="project-card featured featured-alt" href="case-studies/northline-automation.html">
+                <a class="project-card featured" href="case-studies/northline-automation.html">
                     <div class="featured-media">
                         <img src="assets/images/plumber-tablet.webp" alt="Northline website on a tablet">
                         <img class="featured-inset" src="assets/images/plumber-services-laptop.webp" alt="" loading="lazy">
@@ -489,13 +484,26 @@
                         <span class="read">Read case study →</span>
                     </div>
                 </a>
-                <a class="project-card" href="case-studies/pergola-calculator.html">
-                    <img src="assets/images/pergola-responsive-devices-mockup.webp" alt="Pergola Calculator on several devices">
+                <a class="project-card featured featured-alt" href="case-studies/pergola-calculator.html">
+                    <div class="featured-media">
+                        <img src="assets/images/pergola-responsive-devices-mockup.webp" alt="Pergola Calculator on laptop, tablet and phone">
+                        <img class="featured-inset" src="assets/images/pergola-3d-poster.webp" alt="" loading="lazy">
+                    </div>
                     <div class="project-card-text">
-                        <p class="case-type"><span class="project-category">3D product tool</span></p>
+                        <p class="case-type"><span class="badge">Featured</span><span class="project-category">Live client tool · 3D configurator</span></p>
                         <h3>Pergola Calculator</h3>
-                        <p>3D configurator that turns a pergola design into a material list and price.</p>
-                        <p class="stack">JavaScript · Babylon.js · Firebase Cloud Functions</p>
+                        <p>Live for a Hungarian pergola builder: customers design their pergola in an interactive 3D model and get a full material list, cutting plan and price. The pricing formulas run only on the server, so they never reach the browser.</p>
+                        <p class="stack">JavaScript · Babylon.js · Firebase Cloud Functions · Node test runner</p>
+                        <span class="read">Read case study →</span>
+                    </div>
+                </a>
+                <a class="project-card" href="case-studies/client-portal.html">
+                    <img src="assets/images/client-portal-responsive-devices-mockup.webp" alt="Client Portal on laptop, tablet and phone">
+                    <div class="project-card-text">
+                        <p class="case-type"><span class="project-category">Client workflow</span></p>
+                        <h3>Client Portal</h3>
+                        <p>Document collection portal with separate staff and client roles.</p>
+                        <p class="stack">Python · Django · SQLite · Docker · GitHub Actions · Render</p>
                         <span class="read">Read case study →</span>
                     </div>
                 </a>
@@ -530,6 +538,7 @@
                     </div>
                 </a>
             </div>
+            <div class="gh-feed" id="gh-feed" hidden></div>
         </section>
 
         <!-- How I work -->
@@ -744,6 +753,7 @@
 </div>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/github-feed.js" defer></script>
 <script type="module" src="assets/js/orbit.js"></script>
 <div id="JFWebsiteWidget-01a22993bdf07000837ccf33c889279aa8b0"></div>
 <script src="https://eu.jotform.com/website-widgets/embed/01a22993bdf07000837ccf33c889279aa8b0" defer></script>
