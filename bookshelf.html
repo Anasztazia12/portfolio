@@ -222,12 +222,11 @@
             live: 'https://anne-hair-studio.web.app/',
             page: 'case-studies/anne-hair-studio.html'
         },
-        // Kisebb projektek: rövidebb könyvek (borító, kép, leírás, hátsó borító)
+        // Kisebb projektek: a nagy könyvekhez hasonlóan fejezetekkel (a tartalom az üzleti oldal case studyjaiból és a projektek README-jéből)
         {
-            short: true,
             title: 'FLEV Magyarország',
             spine: 'FLEV',
-            type: 'Live client website',
+            type: 'Bilingual business website',
             tag: 'HU · EN',
             style: 'gilded',
             color: '#2f4a3a',
@@ -235,29 +234,40 @@
             height: 318,
             bands: [8, 18, 82, 92],
             image: 'flev-thumb.webp',
-            lead: 'A live bilingual (Hungarian and English) website for a construction company, with a page for each service line, clear calls to action and a simple enquiry flow.',
-            stack: ['Live website', 'Hungarian / English', 'Enquiry flow'],
+            lead: 'A Hungarian and English website for a structural engineer, with a page for each service line and a simple way to get in touch.',
+            chapters: [
+                ['The brief', `<p>FLEV Magyarország offers property condition surveys, pergola construction and post-build cleaning.</p><p>The old website was a single page with everything squeezed onto it. It was slow to load, looked dated and relied on large images.</p>`],
+                ['What I built', `<ul><li>A bilingual site, in Hungarian and English.</li><li>A dedicated page for every service line.</li><li>Clear calls to action on every page.</li><li>A short enquiry flow, so a visitor can get in touch in a few clicks.</li></ul>`],
+                ['The difference', `<p>Measured with Google Lighthouse on mobile, October 2026:</p><ul><li>Content appears twice as fast: 6.0 s → 3.0 s.</li><li>28 files load instead of 81.</li><li>Accessibility score 93 → 100.</li><li>SEO score 92 → 100.</li></ul>`],
+                ['What the client says', `<p><em>“Amethyst Nexalune built my website and web app, and it turned out stunningly beautiful. Fast, precise and professional work. I got exactly what I wanted, at the agreed price!”</em></p><p>Lajos Fórizs, FLEV Magyarország (Google review, translated from Hungarian)</p>`]
+            ],
+            stack: ['HTML', 'CSS', 'JavaScript', 'Firebase Hosting', 'Hungarian / English'],
             live: 'https://flev.hu',
             caseLink: 'https://www.amethyst-nexalune.co.uk/case-studies/flev-magyarorszag'
         },
         {
-            short: true,
             title: 'LaunchTrack LMS',
-            type: 'Staff training app',
+            type: 'Staff training platform',
             style: 'plain',
             color: '#3b3f6b',
             width: 74,
             height: 338,
             bands: [12, 20, 80, 88],
             image: 'lms-thumb.webp',
-            lead: 'Staff training with 11 modules that unlock in order, quizzes with a 90% pass mark and PDF certificates.',
-            stack: ['Web app', 'Quizzes', 'PDF certificates'],
-            live: 'https://lms-demo-w8lj.onrender.com'
+            lead: 'A training platform for new staff: modules that unlock in order, quizzes, automatic PDF certificates and a dashboard of who has finished.',
+            chapters: [
+                ['The problem', `<p>Company onboarding often lives in PDFs, slide decks and email threads.</p><p>Clicking through is easy, so nobody can tell who has really finished the training, or whether they took it in. Managers cannot see who is properly trained.</p>`],
+                ['What I built', `<ul><li>Four courses split into eleven short modules that unlock in order.</li><li>A quiz at the end of each module that needs 90% to pass.</li><li>A PDF certificate created automatically when a course is finished.</li><li>The interface in English and Hungarian.</li></ul>`],
+                ['The dashboard', `<p>Managers see the real completion status of each staff member, not just who started.</p><p>The certificates document the training without any manual admin.</p>`],
+                ['About the demo', `<p>The live demo uses sample data. For a real business I would set it up around its own courses, roles and certificate design.</p>`]
+            ],
+            stack: ['Full-stack web app', 'User roles', 'PDF generation', 'Database', 'Bootstrap'],
+            live: 'https://lms-demo-w8lj.onrender.com',
+            caseLink: 'https://www.amethyst-nexalune.co.uk/case-studies/launchtrack-lms'
         },
         {
-            short: true,
             title: 'Quote Tracker',
-            type: 'Small business tool',
+            type: 'Quote follow-up tool',
             tag: 'Quotes',
             style: 'plain',
             color: '#2f4a5c',
@@ -265,51 +275,74 @@
             height: 276,
             bands: [10, 18, 82, 90],
             image: 'quote-thumb.webp',
-            lead: 'Keeps every quote, follow-up date and status in one place, with reminders and one-click acceptance.',
-            stack: ['Web app', 'Reminders', 'Status tracking'],
-            live: 'https://quote-demo.onrender.com'
+            lead: 'A quote-tracking web app that reminds customers automatically when they go quiet and lets them accept a quote with one click.',
+            chapters: [
+                ['The problem', `<p>A small business sends a quote and then has to remember to follow it up.</p><p>Follow-ups are tracked by hand in emails, notes or spreadsheets, so it is easy to forget who to chase and when. Quotes go unanswered and work is lost.</p>`],
+                ['What I built', `<ul><li>Every quote in one place, with its amount, follow-up date and status.</li><li>The open pipeline value and acceptance rate at the top.</li><li>A view of which customers have opened their quote.</li></ul>`],
+                ['Reminders and one click', `<p>If a customer stays silent for a few days, a reminder email goes out on its own.</p><p>The customer can accept the quote with one click, without creating an account.</p>`],
+                ['About the demo', `<p>The live demo uses sample data. For a real business I would build the statuses, reminder timing and emails around how it works.</p>`]
+            ],
+            stack: ['Full-stack web app', 'Automated emails', 'Database', 'Bootstrap'],
+            live: 'https://quote-demo.onrender.com',
+            caseLink: 'https://www.amethyst-nexalune.co.uk/case-studies/quote-tracker'
         },
         {
-            short: true,
             title: 'Rental Tracker',
-            type: 'Equipment rentals',
+            type: 'Equipment rental tracker',
             style: 'crimson',
             color: '#5c1f24',
             width: 64,
             height: 294,
             bands: [],
             image: 'rental-thumb.webp',
-            lead: 'Shows which equipment is out and when it is due back, calculates fees and deposits, and records handovers with a signature.',
-            stack: ['Web app', 'Fees and deposits', 'Signatures'],
-            live: 'https://rental-demo.onrender.com'
+            lead: 'A rental tracking tool that shows what is out, who has it and when it is due back, with the fee and deposit worked out automatically.',
+            chapters: [
+                ['The problem', `<p>Most hire shops track their kit in a spreadsheet.</p><p>Miss one update, type a wrong date or get the deposit wrong, and nobody knows where a machine is or what the customer owes.</p>`],
+                ['What I built', `<ul><li>A live list of every rented item, who has it and when it is due back.</li><li>Rentals flagged as due today, expiring soon or overdue.</li><li>Rental fee and deposit calculated from the rental period.</li></ul>`],
+                ['The handover', `<p>At handover the shop records the machine's condition and accessories, and the customer signs on screen.</p><p>There is no dispute later about what went out, and in what condition.</p>`],
+                ['About the demo', `<p>The live demo uses sample data. For a real hire shop I would adapt the items, prices and deposit rules to the way it runs.</p>`]
+            ],
+            stack: ['Full-stack web app', 'Digital signatures', 'Database', 'Bootstrap'],
+            live: 'https://rental-demo.onrender.com',
+            caseLink: 'https://www.amethyst-nexalune.co.uk/case-studies/rental-tracker'
         },
         {
-            short: true,
             title: 'Fishing Logbook',
-            type: 'Offline-first app',
+            type: 'Catch log web app',
             style: 'cracked',
             color: '#3d4f5c',
             width: 80,
             height: 326,
             bands: [],
             image: 'fishing-logbook.webp',
-            lead: 'A catch log with photos that works offline and syncs to Supabase, with accounts and password reset.',
-            stack: ['JavaScript', 'Supabase', 'Offline sync'],
+            lead: 'A logbook for anglers: record each fishing session with the place, fish, photos and notes, then browse and filter everything you caught.',
+            chapters: [
+                ['Why I built it', `<p>Anglers want to note a catch quickly, at the water, often on a phone and with a poor signal.</p><p>The goal was a fast entry form that works well outdoors, on desktop and mobile, in English and Hungarian.</p>`],
+                ['Logging a catch', `<ul><li>Date, place and a Google Maps link.</li><li>Weather, water temperature and baits.</li><li>Several fish, each with type and weight.</li><li>Photo upload with file-type checks.</li></ul>`],
+                ['Finding it again', `<ul><li>Filters by date, place, fish type, count and weight.</li><li>A details view with the largest fish, photos and notes.</li><li>A places page for spots you fished and a wishlist.</li><li>Weights in kg or lb.</li></ul>`],
+                ['Technical details', `<ul><li>Multi-page app in HTML, CSS and plain JavaScript.</li><li>Supabase for login, password reset and the catches table.</li><li>Row-level security, so each user sees only their own catches.</li><li>Falls back to localStorage if the cloud is not reachable.</li></ul>`]
+            ],
+            stack: ['HTML', 'CSS', 'JavaScript', 'Supabase', 'PostgreSQL'],
             live: 'https://fishing-logbook.amethyst-nexalune.co.uk/',
             code: 'https://github.com/Anasztazia12/fishing-logbook'
         },
         {
-            short: true,
             title: 'Maths Challenge',
-            type: 'Game for children',
+            type: 'Maths practice for children',
             style: 'velvet',
             color: '#5b2d5e',
             width: 68,
             height: 284,
             bands: [],
             image: 'maths-thumb.webp',
-            lead: 'A timed maths game for children aged 8–9, with progress tracking and avatars.',
-            stack: ['JavaScript', 'Progress tracking', 'Avatars'],
+            lead: 'A child-friendly app for practising addition, subtraction, multiplication and division, with timed modes, a weekly challenge and an arcade game.',
+            chapters: [
+                ['Why I built it', `<p>I first made it for my own child, to prepare for the Year 4 multiplication tables check.</p><p>Classmates started using it too, so I improved it and published it.</p>`],
+                ['What it does', `<ul><li>Practice pages for the four operations, plus mixed practice in three levels.</li><li>Timed multiplication and division, like the real test.</li><li>A weekly challenge: two tasks a day, and a trophy for finishing the week.</li></ul>`],
+                ['Making it fun', `<ul><li>Math Runner, an arcade game where you collect the right answers, with points, lives and combos.</li><li>Instant feedback on every question.</li><li>A certificate at the end that can be saved.</li></ul>`],
+                ['Technical details', `<ul><li>HTML, CSS and plain JavaScript, no framework.</li><li>Progress saved in the browser with localStorage.</li><li>A service worker caches the app, so it loads fast and works offline.</li></ul>`]
+            ],
+            stack: ['HTML', 'CSS', 'JavaScript', 'Service worker', 'localStorage'],
             live: 'https://maths-challenge.amethyst-nexalune.co.uk/',
             code: 'https://github.com/Anasztazia12/Maths-Challenge'
         }
@@ -368,7 +401,7 @@
             const links = [
                 link(b.live, 'Live demo'),
                 b.code ? `<a class="ghost" href="${b.code}" target="_blank" rel="noopener">Code on GitHub</a>` : '',
-                `<a class="ghost case" href="${b.page}">Full case study →</a>`
+                b.page ? `<a class="ghost case" href="${b.page}">Full case study →</a>` : (b.caseLink ? `<a class="ghost case" href="${b.caseLink}" target="_blank" rel="noopener">Full case study ↗</a>` : '')
             ].join('');
             const back = { cover: true, html: `<span class="cover-frame"></span><p class="type">Built with</p><ul class="shelf-chips">${b.stack.map(s => `<li>${s}</li>`).join('')}</ul><div class="shelf-links">${links}</div>` };
             return [cover, intro, ...chapters, back];
