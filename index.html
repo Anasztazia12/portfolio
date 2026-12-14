@@ -740,9 +740,51 @@
                 </div>
             </div>
 
-            <!-- Kapcsolatfelvételi űrlap (Jotform „Contact Us” widget) -->
+            <!-- Kapcsolatfelvételi űrlap: saját űrlap, a Web3Forms szolgáltatás küldi tovább e-mailben -->
             <div class="contact-form" id="contact">
-                <div id="JFWebsiteWidget-01a2299e2dd07000819beb7ed0487bbea051"></div>
+                <div class="cf-intro">
+                    <p class="case-type">Contact me</p>
+                    <h2>Let's talk</h2>
+                    <p>A role, a project or a quick question: send me a message and I'll get back to you.</p>
+                </div>
+                <form class="cf" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+                    <input type="hidden" name="access_key" value="e9df00ef-f840-4424-8bd8-d00dc907d426">
+                    <input type="hidden" name="subject" value="New message from your portfolio">
+                    <input type="hidden" name="from_name" value="Portfolio contact form">
+                    <input type="checkbox" name="botcheck" class="cf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                    <div class="cf-field">
+                        <label for="cf-name">Name <span aria-hidden="true">*</span></label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="cf-name-error">
+                        <p class="cf-error" id="cf-name-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="cf-field">
+                        <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="cf-email-error">
+                        <p class="cf-error" id="cf-email-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="cf-field">
+                        <label for="cf-phone">Phone <span class="cf-optional">(optional)</span></label>
+                        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="cf-phone-error">
+                        <p class="cf-error" id="cf-phone-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="cf-field cf-wide">
+                        <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+                        <textarea id="cf-message" name="message" rows="6" maxlength="2000" required aria-describedby="cf-message-error cf-count"></textarea>
+                        <div class="cf-row">
+                            <p class="cf-error" id="cf-message-error" aria-live="polite"></p>
+                            <span class="cf-count" id="cf-count">0 / 2000</span>
+                        </div>
+                    </div>
+
+                    <div class="cf-actions cf-wide">
+                        <button type="submit" class="btn btn-primary" id="cf-submit">Send message</button>
+                        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
             </div>
         </section>
 
@@ -757,6 +799,7 @@
 <script type="module" src="assets/js/orbit.js"></script>
 <div id="JFWebsiteWidget-01a22993bdf07000837ccf33c889279aa8b0"></div>
 <script src="https://eu.jotform.com/website-widgets/embed/01a22993bdf07000837ccf33c889279aa8b0" defer></script>
-<script src="https://eu.jotform.com/website-widgets/embed/01a2299e2dd07000819beb7ed0487bbea051" defer></script>
+<div id="JFWebsiteWidget-01a1cb593aa87000820931024e115933719e"></div>
+<script src="https://www.jotform.com/website-widgets/embed/01a1cb593aa87000820931024e115933719e" defer></script>
 </body>
 </html>

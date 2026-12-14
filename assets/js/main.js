@@ -311,3 +311,113 @@ document.querySelectorAll('.accordion').forEach(function (acc) {
     });
     activate(panels[0]);
 });
+
+// Kapcsolatfelvételi űrlap: ellenőrzés gépelés közben, küldés oldalfrissítés nélkül
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+    const fields = {
+        name: document.getElementById('cf-name'),
+        email: document.getElementById('cf-email'),
+        phone: document.getElementById('cf-phone'),
+        message: document.getElementById('cf-message')
+    };
+    const counter = document.getElementById('cf-count');
+    const status = document.getElementById('cf-status');
+    const submitBtn = document.getElementById('cf-submit');
+
+    // Szabályok mezőnként: üres szöveg = rendben, egyébként a hibaüzenet
+    const rules = {
+        name: function (v) {
+            if (!v) return 'Please enter your name.';
+            if (v.length < 2) return 'Your name looks too short.';
+            if (!/^[\p{L}][\p{L}\s'.-]*$/u.test(v)) return 'Please use letters only.';
+            return '';
+        },
+        email: function (v) {
+            if (!v) return 'Please enter your email address.';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Please enter a valid email address, for example name@example.com.';
+            return '';
+        },
+        phone: function (v) {
+            if (!v) return '';
+            const digits = v.replace(/\D/g, '');
+            if (!/^\+?[\d\s()-]+$/.test(v) || digits.length < 7 || digits.length > 15) return 'Please enter a valid phone number, or leave it empty.';
+            return '';
+        },
+        message: function (v) {
+            if (!v) return 'Please write a message.';
+            if (v.length < 10) return 'Please write a little more (at least 10 characters).';
+            return '';
+        }
+    };
+
+    function check(key) {
+        const input = fields[key];
+        const error = rules[key](input.value.trim());
+        document.getElementById('cf-' + key + '-error').textContent = error;
+        input.setAttribute('aria-invalid', error ? 'true' : 'false');
+        input.classList.toggle('is-valid', !error && input.value.trim() !== '');
+        return !error;
+    }
+
+    // A telefonszámba csak számjegy, szóköz, +, kötőjel és zárójel írható
+    fields.phone.addEventListener('input', function () {
+        const clean = fields.phone.value.replace(/[^\d\s+()-]/g, '');
+        if (clean !== fields.phone.value) fields.phone.value = clean;
+    });
+
+    // Karakterszámláló az üzenethez
+    fields.message.addEventListener('input', function () {
+        counter.textContent = fields.message.value.length + ' / 2000';
+    });
+
+    // Elhagyáskor ellenőriz; ha már volt hiba, gépelés közben is
+    Object.keys(fields).forEach(function (key) {
+        fields[key].addEventListener('blur', function () { check(key); });
+        fields[key].addEventListener('input', function () {
+            if (fields[key].getAttribute('aria-invalid') === 'true') check(key);
+        });
+    });
+
+    contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const results = Object.keys(fields).map(check);
+        if (results.includes(false)) {
+            const firstBad = Object.keys(fields).find(function (k) { return fields[k].getAttribute('aria-invalid') === 'true'; });
+            fields[firstBad].focus();
+            status.textContent = '';
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+        status.className = 'cf-status';
+        status.textContent = '';
+
+        fetch(contactForm.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(contactForm)
+        })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                if (!data.success) throw new Error(data.message || 'send failed');
+                // Sikeres küldés után a köszönő oldalra visz; a keresztnevet átadja a megszólításhoz
+                try { sessionStorage.setItem('contactName', fields.name.value.trim().split(/\s+/)[0]); } catch (e) { }
+                window.location.href = 'thank-you.html';
+                contactForm.reset();
+                counter.textContent = '0 / 2000';
+                Object.keys(fields).forEach(function (k) { fields[k].classList.remove('is-valid'); });
+                status.className = 'cf-status is-ok';
+                status.textContent = 'Thank you! Your message has been sent. I will get back to you soon.';
+            })
+            .catch(function () {
+                status.className = 'cf-status is-error';
+                status.textContent = 'Sorry, the message could not be sent. Please check your connection and try again, or email me at kecskes.anasztazia@gmail.com.';
+            })
+            .finally(function () {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send message';
+            });
+    });
+}

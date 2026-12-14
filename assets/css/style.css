@@ -6116,12 +6116,7 @@ body.night::before {
     scroll-margin-top: 90px;
 }
 
-.night .contact-form:not(:empty) {
-    padding: 8px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--glass);
-}
+
 
 /* Kék kapcsolat-sávban a világos gombok fehér szöveggel, hogy olvashatók legyenek */
 .night .closing-cta .btn-light {
@@ -6695,5 +6690,307 @@ html:has(body.night) {
     .gh-all:hover,
     .gh-all:focus-visible {
         transform: none;
+    }
+}
+
+/* ===== Saját kapcsolatfelvételi űrlap ===== */
+
+/* Doboz: balra a bevezető, jobbra az űrlap */
+.night .contact-form {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: 32px;
+    margin-top: 18px;
+    padding: 36px 40px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--glass);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 18px 40px -28px rgba(20, 50, 40, 0.35);
+}
+
+.night .cf-intro h2 {
+    margin: 4px 0 10px;
+    font-size: 1.9rem;
+}
+
+.night .cf-intro p:last-child {
+    color: var(--muted);
+}
+
+/* Űrlap: két oszlop, a széles mezők a teljes sort kitöltik */
+.cf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 18px;
+}
+
+.cf .cf-wide,
+.cf .cf-field:nth-of-type(1) {
+    grid-column: 1 / -1;
+}
+
+/* Mezőcímke */
+.cf label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--heading, #142222);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Kötelező jelölő csillag és „optional” felirat */
+.cf label span {
+    color: #1f5fae;
+}
+
+.cf .cf-optional {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+/* Beviteli mezők */
+.cf input,
+.cf textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(20, 34, 34, 0.18);
+    border-radius: 10px;
+    background: #fff;
+    color: #1d2b2b;
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+/* Fókuszban kék keret */
+.cf input:focus,
+.cf textarea:focus {
+    outline: none;
+    border-color: #1f5fae;
+    box-shadow: 0 0 0 3px rgba(31, 95, 174, 0.18);
+}
+
+/* Hibás mező piros kerettel */
+.cf [aria-invalid="true"] {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+
+/* Helyes, kitöltött mező zöld kerettel */
+.cf .is-valid {
+    border-color: #2fa36b;
+}
+
+/* Hibaüzenet a mező alatt */
+.cf-error {
+    min-height: 1.3em;
+    margin: 4px 0 6px;
+    color: #c0392b;
+    font-size: 0.82rem;
+}
+
+/* Hibaüzenet és karakterszámláló egy sorban */
+.cf-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cf-count {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* Spam-csapda mező: embernek láthatatlan */
+.cf-honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Küldés gomb és visszajelzés */
+.cf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.cf-actions .btn[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.cf-status {
+    margin: 0;
+    font-size: 0.92rem;
+}
+
+.cf-status.is-ok {
+    color: #1f7a4d;
+    font-weight: 600;
+}
+
+.cf-status.is-error {
+    color: #c0392b;
+}
+
+/* Kisebb kijelzőn (800 px alatt): minden egymás alatt */
+@media (max-width: 800px) {
+    .night .contact-form {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 24px 20px;
+    }
+
+    .cf {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* A „vissza a tetejére” gomb az akadálymentesítő (Jotform) gomb fölé kerül, hogy ne takarják egymást */
+.to-top {
+    bottom: 96px;
+}
+
+@media (max-width: 600px) {
+    .to-top {
+        bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ===== Köszönő oldal (thank-you.html) ===== */
+/* Az oldal közepén egy felragasztott képeslap */
+.thanks-page {
+    min-height: 100vh;
+    margin: 0;
+}
+
+.thanks {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 40px 16px;
+    box-sizing: border-box;
+}
+
+/* A képeslap: fehér lap, enyhén ferde, árnyékkal; lassan „leszáll” a helyére */
+.thanks-card {
+    position: relative;
+    width: min(620px, 100%);
+    padding: 54px 48px 44px;
+    border-radius: 6px;
+    background: #fffdf8;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.15), 0 30px 60px -30px rgba(20, 50, 40, 0.55);
+    transform: rotate(-1.2deg);
+    animation: thanks-land 1.4s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+/* Két ragasztócsík a lap felső sarkain */
+.thanks-card::before,
+.thanks-card::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 96px;
+    height: 26px;
+    background: rgba(146, 196, 160, 0.75);
+    box-shadow: 0 1px 2px rgba(20, 50, 40, 0.18);
+    -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+    mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent calc(100% - 2px)), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px);
+}
+
+.thanks-card::before {
+    left: -22px;
+    transform: rotate(-32deg);
+}
+
+.thanks-card::after {
+    right: -22px;
+    background: rgba(160, 196, 226, 0.78);
+    transform: rotate(30deg);
+}
+
+/* Kézírásos „Thank you” */
+.thanks-hand {
+    margin: 0 0 6px;
+    color: #1f5fae;
+    font-family: 'Caveat', cursive;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1;
+    transform: rotate(-2deg);
+}
+
+.thanks-card h1 {
+    margin: 0 0 14px;
+    color: #142222;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.thanks-text {
+    max-width: 440px;
+    margin: 0 auto 10px;
+    color: var(--muted);
+}
+
+/* Kézírásos aláírás */
+.thanks-sign {
+    margin: 0 0 30px;
+    color: #1d2b2b;
+    font-family: 'Caveat', cursive;
+    font-size: 1.7rem;
+}
+
+.thanks-sign::before {
+    content: "— ";
+}
+
+/* Gombok egymás mellett, keskeny kijelzőn egymás alatt */
+.thanks-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Animáció: a lap felülről, forogva érkezik, és ferdén megáll */
+@keyframes thanks-land {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) rotate(6deg) scale(1.04);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(-1.2deg);
+    }
+}
+
+/* Kisebb kijelzőn (600 px alatt) */
+@media (max-width: 600px) {
+    .thanks-card {
+        padding: 44px 22px 32px;
+    }
+
+    .thanks-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Ha a látogató kikapcsolta az animációkat */
+@media (prefers-reduced-motion: reduce) {
+    .thanks-card {
+        animation: none;
     }
 }

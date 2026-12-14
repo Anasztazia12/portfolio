@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank you | Anasztázia Karalyos-Kecskés</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="assets/images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="night thanks-page">
+
+<main class="thanks">
+    <!-- Képeslap: felragasztott lap a köszönő szöveggel -->
+    <article class="thanks-card">
+        <p class="thanks-hand">Thank you<span id="thanksName"></span>!</p>
+        <h1>Your message is on its way</h1>
+        <p class="thanks-text">I have received your message and will get back to you soon, usually within one or two working days.</p>
+        <p class="thanks-sign">Anasztázia</p>
+
+        <div class="thanks-actions">
+            <a class="btn btn-primary" href="index.html">Back to the portfolio</a>
+            <a class="btn" href="index.html#projects">See my case studies</a>
+            <a class="btn" href="bookshelf.html">Browse the bookshelf</a>
+        </div>
+    </article>
+</main>
+
+<script>
+    // Ha az űrlap elmentette a látogató keresztnevét, megszólítjuk vele
+    try {
+        const name = sessionStorage.getItem('contactName');
+        if (name) {
+            document.getElementById('thanksName').textContent = ', ' + name;
+            sessionStorage.removeItem('contactName');
+        }
+    } catch (e) { }
+</script>
+</body>
+</html>
