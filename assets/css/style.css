@@ -6497,35 +6497,33 @@ html:has(body.night) {
 
 .gh-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin: 22px 0 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0 0;
     padding: 0;
     list-style: none;
 }
 
+.gh-list li:first-child {
+    grid-column: 1 / -1;
+}
+
 .gh-repo {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
     height: 100%;
-    padding: 18px 20px 16px 22px;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--paper);
     color: var(--text);
     text-decoration: none;
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.gh-repo::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 4px;
-    background: var(--lang);
+.gh-list li:first-child .gh-repo {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
 }
 
 .gh-repo:hover,
@@ -6535,31 +6533,71 @@ html:has(body.night) {
     box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
 }
 
-.gh-repo-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.gh-repo-icon {
+.gh-cover {
     display: grid;
     place-items: center;
-    flex: none;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--lang) 14%, transparent);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-bottom: 3px solid var(--lang);
+    background: color-mix(in srgb, var(--lang) 16%, var(--paper));
     color: var(--lang);
 }
 
-.gh-repo-icon svg {
-    width: 16px;
-    height: 16px;
+.gh-list li:first-child .gh-cover {
+    border-right: 3px solid var(--lang);
+    border-bottom: 0;
+}
+
+.gh-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.gh-repo:hover .gh-cover img,
+.gh-repo:focus-visible .gh-cover img {
+    transform: scale(1.05);
+}
+
+.gh-cover svg {
+    width: 44px;
+    height: 44px;
+}
+
+.gh-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+}
+
+.gh-list li:first-child .gh-body {
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 28px;
+}
+
+.gh-repo-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
 }
 
 .gh-name {
+    font-family: Fraunces, Georgia, serif;
     font-weight: 700;
-    font-size: 1.02rem;
+    font-size: 1.12rem;
+    line-height: 1.25;
+}
+
+.gh-list li:first-child .gh-name {
+    font-size: 1.6rem;
+}
+
+.gh-list li:first-child .gh-meta {
+    margin-top: 0;
 }
 
 .gh-arrow {
@@ -6673,13 +6711,28 @@ html:has(body.night) {
         font-size: 1rem;
     }
 
-    .gh-list {
+    .gh-list,
+    .gh-list li:first-child .gh-repo {
         grid-template-columns: 1fr;
+    }
+
+    .gh-list li:first-child .gh-cover {
+        border-right: 0;
+        border-bottom: 3px solid var(--lang);
+    }
+
+    .gh-list li:first-child .gh-body {
+        padding: 18px;
+    }
+
+    .gh-list li:first-child .gh-name {
+        font-size: 1.35rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .gh-repo,
+    .gh-cover img,
     .gh-arrow,
     .gh-all {
         transition: none;
@@ -6687,6 +6740,8 @@ html:has(body.night) {
 
     .gh-repo:hover,
     .gh-repo:focus-visible,
+    .gh-repo:hover .gh-cover img,
+    .gh-repo:focus-visible .gh-cover img,
     .gh-all:hover,
     .gh-all:focus-visible {
         transform: none;
@@ -7000,4 +7055,57 @@ html:has(body.night) {
     font-family: var(--serif);
     font-weight: 700;
     line-height: 1.25;
+}
+
+.night #experience .entry.entry-break {
+    --break: #b3622e;
+    padding-right: 64px;
+    border: 1.5px dashed rgba(179, 98, 46, 0.45);
+    border-radius: 14px;
+    background: #fbf1e6;
+}
+
+.night #experience > .entry.entry-break {
+    margin: 4px 0 8px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.night #experience .entry.entry-break::before {
+    content: none;
+}
+
+.night #experience > .entry.entry-break::after {
+    top: 20px;
+    left: -1px;
+    background: var(--break);
+    box-shadow: 0 0 0 4px rgba(179, 98, 46, 0.18);
+}
+
+.night #experience .entry.entry-break .when {
+    color: var(--break);
+}
+
+.break-mark {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #f6dcc3;
+    color: var(--break);
+    transform: rotate(-6deg);
+}
+
+.break-mark svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }

@@ -44,26 +44,14 @@ A portfolio and CV for web developer roles. The home page covers my profile and 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/images/client-portal-responsive-devices-mockup.webp" alt="Client Portal on desktop, tablet and phone">
-      <h3><a href="case-studies/client-portal.html">Client Portal</a></h3>
-      Python · Django · SQLite · Render
-    </td>
-    <td width="50%" valign="top">
-      <img src="assets/images/workcafe-responsive-devices-mockup.webp" alt="WorkCafe on desktop, tablet and phone">
-      <h3><a href="case-studies/workcafe.html">WorkCafe</a></h3>
-      Python · Django · PostgreSQL · Leaflet · Heroku
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
       <img src="assets/images/pergola-responsive-devices-mockup.webp" alt="Pergola Calculator on desktop, tablet and phone">
       <h3><a href="case-studies/pergola-calculator.html">Pergola Calculator</a></h3>
       JavaScript · Babylon.js · Firebase Cloud Functions <em>(client project)</em>
     </td>
     <td width="50%" valign="top">
-      <img src="assets/images/budgeting-app.webp" alt="Budgeting App dashboard">
-      <h3><a href="case-studies/budgeting-app.html">Budgeting App</a></h3>
-      JavaScript · Firebase · Chart.js · Jest
+      <img src="assets/images/ferryman-responsive-mockup.webp" alt="The Old Ferryman on desktop, tablet and phone">
+      <h3><a href="case-studies/old-ferryman.html">The Old Ferryman</a></h3>
+      Python · Django · PostgreSQL · Stripe (test mode), with a demo video
     </td>
   </tr>
   <tr>
@@ -72,6 +60,25 @@ A portfolio and CV for web developer roles. The home page covers my profile and 
       <h3><a href="case-studies/northline-automation.html">Northline Gas &amp; Heating</a></h3>
       Website + Make &amp; AI automation for quote requests
     </td>
+    <td width="50%" valign="top">
+      <img src="assets/images/client-portal-responsive-devices-mockup.webp" alt="Client Portal on desktop, tablet and phone">
+      <h3><a href="case-studies/client-portal.html">Client Portal</a></h3>
+      Python · Django · SQLite · Render
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/images/workcafe-responsive-devices-mockup.webp" alt="WorkCafe on desktop, tablet and phone">
+      <h3><a href="case-studies/workcafe.html">WorkCafe</a></h3>
+      Python · Django · PostgreSQL · Leaflet · Heroku
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/images/budgeting-app.webp" alt="Budgeting App dashboard">
+      <h3><a href="case-studies/budgeting-app.html">Budgeting App</a></h3>
+      JavaScript · Firebase · Chart.js · Jest
+    </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <img src="assets/images/hair-responsive-devices-mockup.webp" alt="Anne Hair Studio website on desktop, tablet and phone">
       <h3><a href="case-studies/anne-hair-studio.html">Anne Hair Studio</a></h3>
@@ -112,6 +119,7 @@ portfolio-website/
 │   ├── client-portal.html
 │   ├── workcafe.html
 │   ├── pergola-calculator.html
+│   ├── old-ferryman.html
 │   ├── budgeting-app.html
 │   ├── northline-automation.html
 │   └── anne-hair-studio.html

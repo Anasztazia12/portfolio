@@ -7,11 +7,14 @@
     const CACHE_MS = 60 * 60 * 1000;
     const SHOW = 4;
     const LANG_COLOURS = { HTML: '#e34c26', CSS: '#663399', JavaScript: '#e8b500', Python: '#3572A5', 'C#': '#178600', TypeScript: '#3178c6', Shell: '#89e051' };
+    const COVERS = ['milestone-4', 'milestone3', 'cv-project', 'mentorix-coaching', 'wedding', 'pt-client-manager', 'budgeting', 'fishing-logbook', 'Maths-Challenge'];
+    const THIS_SITE = 'portfolio';
     const FALLBACK = {
-        'milestone-4': ['The Old Ferryman', 'Pub food ordering: menu, collection times and a screen for the kitchen.'],
+        'milestone-4': ['The Old Ferryman', 'Food ordering for a pub: menu with allergens, collection times and card payment in test mode.'],
         milestone3: ['WorkCafe', 'Café finder for remote workers with a map, accounts and automated tests.'],
         'pt-client-manager': ['PT Client Manager', 'Client manager for personal trainers.'],
-        portfolio: ['Portfolio', 'This site: my CV, case studies and a 3D project orbit.'],
+        'mentorix-coaching': ['Mentorix Coaching', 'Website for a coaching business.'],
+        wedding: ['Wedding', 'Wedding website for phone, tablet and desktop.'],
         'cv-project': ['CV project', 'My first milestone project: a responsive CV website.'],
         budgeting: ['Budgeting App', 'Budgeting with debt tracking, forecasts and unit tests.'],
         'fishing-logbook': ['Fishing Logbook', 'Offline-first catch log with photos, synced to Supabase.'],
@@ -33,7 +36,7 @@
 
     const render = ({ repos, total }) => {
         const own = repos.filter((r) => !r.fork && !r.archived);
-        const list = own.slice(0, SHOW);
+        const list = own.filter((r) => r.name !== THIS_SITE).slice(0, SHOW);
         if (!list.length) return;
 
         const counts = {};
@@ -49,12 +52,15 @@
 
         const cards = list.map((r) => {
             const [title, fallback] = FALLBACK[r.name] || [pretty(r.name), ''];
-            const desc = r.description || fallback;
+            const desc = fallback || r.description;
             const c = r.language ? colour(r.language) : '#8b95a7';
             return `<li><a class="gh-repo" style="--lang:${c}" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-                <span class="gh-repo-top"><span class="gh-repo-icon">${REPO_ICON}</span><span class="gh-name">${esc(title)}</span><span class="gh-arrow" aria-hidden="true">↗</span></span>
+                <span class="gh-cover">${COVERS.includes(r.name) ? `<img src="assets/images/repos/${r.name}.webp" alt="" width="800" height="500" loading="lazy">` : REPO_ICON}</span>
+                <span class="gh-body">
+                <span class="gh-repo-top"><span class="gh-name">${esc(title)}</span><span class="gh-arrow" aria-hidden="true">↗</span></span>
                 ${desc ? `<span class="gh-desc">${esc(desc)}</span>` : ''}
                 <span class="gh-meta">${r.language ? `<span class="gh-chip"><span class="gh-dot"></span>${esc(r.language)}</span>` : ''}<span class="gh-time">Updated ${esc(ago(r.pushed_at))}</span></span>
+                </span>
             </a></li>`;
         }).join('');
 
@@ -69,7 +75,7 @@
                 </div>
                 <ul class="gh-stats">
                     <li><strong>${total}</strong><span>public repos</span></li>
-                    <li><strong>${esc(ago(list[0].pushed_at).replace(/^in /, ''))}</strong><span>last push</span></li>
+                    <li><strong>${esc(ago(own[0].pushed_at).replace(/^in /, ''))}</strong><span>last push</span></li>
                     <li><strong>${esc(langs.length ? langs[0][0] : '-')}</strong><span>top language</span></li>
                 </ul>
             </div>
