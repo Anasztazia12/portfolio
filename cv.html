@@ -24,6 +24,16 @@
         table { border-collapse: collapse; }
         th { width: 82px; padding: 1px 10px 1px 0; text-align: left; vertical-align: top; }
         td { padding: 1px 0; }
+        .other { margin-top: 6px; }
+        .other summary { cursor: pointer; font-weight: 600; }
+        .other summary:hover { color: #1f5c4a; }
+        .print-only { display: none; font-weight: 400; color: #555; }
+        @media print {
+            .other summary { list-style: none; }
+            .other summary::-webkit-details-marker { display: none; }
+            .other ul { display: none; }
+            .print-only { display: inline; }
+        }
     </style>
 </head>
 <body>
@@ -31,24 +41,27 @@
 <h1>Anasztázia Karalyos-Kecskés</h1>
 <p class="role">Web Application Developer</p>
 <p class="contact">
-    kecskes.anasztazia@gmail.com · +44 7564 040783 ·
+    Great Yarmouth, UK · kecskes.anasztazia@gmail.com · +44 7564 040783 ·
+    <a href="https://www.linkedin.com/in/anasztazia-k-096679420/">LinkedIn</a>
+</p>
+<p class="contact">
+    Portfolio: <a href="https://anasztazia12.github.io/portfolio/">anasztazia12.github.io/portfolio</a> ·
     <a href="https://github.com/Anasztazia12">github.com/Anasztazia12</a> ·
-    <a href="https://www.linkedin.com/in/anasztazia-k-096679420/">LinkedIn</a> ·
     <a href="https://www.amethyst-nexalune.co.uk">amethyst-nexalune.co.uk</a>
 </p>
 
 <h2>Profile</h2>
-<p>Web application developer working with Python, Django and JavaScript, from database models to tested, deployed apps. Studying for a Level 5 Diploma in Web Application Development (February 2026 to February 2027) and working as a freelance developer since August 2026. Nine years as a pharmacy assistant and several years in education and care gave me a careful, detail-focused way of working and a strong sense for the people who use the software. Open to remote roles in the UK.</p>
+<p>Freelance web developer building Python, Django and JavaScript apps for clients in the UK and Hungary, from database models to tested, deployed apps. Working as Amethyst Nexalune since August 2026 and finishing a Level 5 Diploma in Web Application Development (February 2027). Nine years as a pharmacy assistant and several years in education and care gave me a careful, detail-focused way of working and a strong sense for the people who use the software. Open to remote or hybrid roles in the UK.</p>
 
 <h2>Skills</h2>
 <table>
-    <tr><th>Backend</th><td>Python, Django, Node.js, REST APIs, C#, .NET</td></tr>
+    <tr><th>Backend</th><td>Python, Django, Node.js, REST APIs</td></tr>
     <tr><th>Frontend</th><td>JavaScript (ES6+), HTML5, CSS3, responsive design, npm, Bootstrap, Chart.js, Leaflet, Babylon.js</td></tr>
-    <tr><th>Data</th><td>PostgreSQL, SQLite, MySQL, Firebase (Auth, Firestore, Cloud Functions), Supabase</td></tr>
+    <tr><th>Data</th><td>PostgreSQL, SQLite, Firebase (Auth, Firestore, Cloud Functions), Supabase</td></tr>
     <tr><th>Testing</th><td>Django TestCase, Jest, Playwright, manual testing</td></tr>
     <tr><th>Quality</th><td>Accessibility (WCAG), performance (Lighthouse, PageSpeed), cross-browser testing, technical SEO</td></tr>
     <tr><th>Tools</th><td>Git, GitHub, Docker, GitHub Actions CI, automatic Vercel deploys, Heroku, Render, Make, n8n, Agile / Kanban</td></tr>
-    <tr><th>AI tools</th><td>Claude Code, ChatGPT, GitHub Copilot (daily use for building, debugging and testing)</td></tr>
+    <tr><th>AI tools</th><td>AI-assisted development (Claude Code, GitHub Copilot)</td></tr>
     <tr><th>Languages</th><td>English (C1), Hungarian (native)</td></tr>
 </table>
 
@@ -62,7 +75,7 @@
     </ul>
 </div>
 <div class="item">
-    <div class="head"><h3>WorkCafe: Python, Django, PostgreSQL, Leaflet, Heroku</h3><a href="https://anasztazia12.github.io/milestone3/">live demo</a></div>
+    <div class="head"><h3>WorkCafe: Python, Django, PostgreSQL, Leaflet, Heroku</h3><span><a href="https://anasztazia12.github.io/milestone3/">live demo</a> · <a href="https://github.com/Anasztazia12/milestone3">code</a></span></div>
     <ul>
         <li>Café finder with search, map, accounts, favourites and full CRUD with ownership checks.</li>
         <li>8 automated tests with Django TestCase; OpenWeatherMap API; user stories on a GitHub Project board.</li>
@@ -76,7 +89,7 @@
     </ul>
 </div>
 <div class="item">
-    <div class="head"><h3>Budgeting App: JavaScript, Firebase, Chart.js, Jest</h3><a href="https://anasztazia12.github.io/budgeting">live demo</a></div>
+    <div class="head"><h3>Budgeting App: JavaScript, Firebase, Chart.js, Jest</h3><span><a href="https://anasztazia12.github.io/budgeting">live demo</a> · <a href="https://github.com/Anasztazia12/budgeting">code</a></span></div>
     <ul>
         <li>Budgeting with debt tracking and what-if forecasts; per-user data in Firestore; 24 Jest unit tests.</li>
     </ul>
@@ -93,9 +106,11 @@
 <div class="item">
     <div class="head"><h3>Freelance Web Developer, Amethyst Nexalune</h3><span class="when">Aug 2026 – present</span></div>
     <ul>
-        <li>Build websites, web apps and small business systems for clients in the UK and Hungary, from first meeting to deployment.</li>
-        <li>Built a Django client portal, a staff training system, quote and rental trackers, and a 3D calculator for a construction company.</li>
-        <li>Deliver bilingual (English/Hungarian) sites; automate client workflows with Make.</li>
+        <li>Run my own web development business for clients in the UK and Hungary, handling every stage myself: first meeting, planning, design, build, testing, deployment and support.</li>
+        <li>Rebuilt the bilingual (English/Hungarian) website of FLEV Magyarország: content now appears twice as fast on mobile (6.0 s &rarr; 3.0 s), 81 &rarr; 28 files per page load, Lighthouse accessibility 93 &rarr; 100 and SEO 92 &rarr; 100. The client's Google review: &ldquo;Fast, precise and professional work.&rdquo;</li>
+        <li>Delivered a paid 3D pergola configurator for a construction company: moved the backend from PHP to Firebase and secured the price formulas on the server.</li>
+        <li>Built business systems for small companies: a staff training system (11 modules, quizzes with a 90% pass mark, automatic PDF certificates), quote and rental trackers, and a Django client portal.</li>
+        <li>Automate client workflows with Make.</li>
     </ul>
 </div>
 <div class="item">
@@ -138,11 +153,22 @@
     <li>Advanced n8n AI Workflows: Error Handling, Approvals and Agents, FreeAcademy.ai (Nov 2026)</li>
     <li>Responsive Web Design, freeCodeCamp (Apr 2026)</li>
     <li>Technical SEO and AI Search Essentials, Semrush Academy (2026)</li>
-    <li>Digital Marketing, HubSpot Academy (2026)</li>
     <li>Level 2 Certificate in Principles of Cyber Security, NCFE (2024)</li>
     <li>EF SET English Certificate, C1 (2025) · Level 2 Functional Skills, Maths (2024)</li>
-    <li>Earlier: Personal Trainer (Level 3), Pharmacy Assistant Certificate, Legal Assistant Qualification, Child and Youth Care Worker</li>
 </ul>
+<details id="other" class="other">
+    <summary>Other qualifications<span class="print-only"> (full list in the online CV: <a href="https://anasztazia12.github.io/portfolio/cv.html#other">anasztazia12.github.io/portfolio/cv.html</a>)</span></summary>
+    <ul>
+        <li>Digital Marketing, HubSpot Academy (2026)</li>
+        <li>Personal Trainer (Level 3)</li>
+        <li>Pharmacy Assistant Certificate</li>
+        <li>Legal Assistant Qualification</li>
+        <li>Child and Youth Care Worker</li>
+    </ul>
+</details>
+<script>
+    if (location.hash === '#other') document.getElementById('other').open = true;
+</script>
 
 </body>
 </html>
