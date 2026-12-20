@@ -1,174 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>CV - Anasztázia Karalyos-Kecskés</title>
-    <!-- Printable CV. The PDF in assets/pdf is made from this page (see README). -->
-    <style>
-        @page { size: A4; margin: 16mm 16mm 14mm; }
-        body { margin: 0; color: #232323; font: 10pt/1.45 'Segoe UI', Arial, sans-serif; }
-        h1, h2, h3 { font-family: Georgia, serif; margin: 0; }
-        h1 { font-size: 22pt; }
-        h2 { margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1.5px solid #232323; font-size: 12.5pt; }
-        h3 { font-size: 10.5pt; }
-        h2 { break-after: avoid; page-break-after: avoid; }
-        p, ul { margin: 2px 0; }
-        ul { padding-left: 16px; }
-        a { color: #1f5c4a; text-decoration: none; }
-        .role { margin: 2px 0 4px; color: #1f5c4a; font-size: 12pt; }
-        .contact { color: #555; }
-        .item { margin-bottom: 8px; break-inside: avoid; }
-        .head { display: flex; justify-content: space-between; gap: 12px; }
-        .when { color: #555; white-space: nowrap; }
-        .muted { color: #555; }
-        table { border-collapse: collapse; }
-        th { width: 82px; padding: 1px 10px 1px 0; text-align: left; vertical-align: top; }
-        td { padding: 1px 0; }
-        .other { margin-top: 6px; }
-        .other summary { cursor: pointer; font-weight: 600; }
-        .other summary:hover { color: #1f5c4a; }
-        .print-only { display: none; font-weight: 400; color: #555; }
-        @media print {
-            .other summary { list-style: none; }
-            .other summary::-webkit-details-marker { display: none; }
-            .other ul { display: none; }
-            .print-only { display: inline; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV - Anasztázia Karalyos-Kecskés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+@page {
+  size: A4;
+  margin: 14mm 0 14mm 0;
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: "Source Sans 3", Arial, sans-serif; font-size: 9pt; color: #8a94a3; vertical-align: top; padding-top: 4mm; padding-right: 18mm; }
+}
+@page :first { margin-top: 0; }
+:root { --header-bg: #e4edf7; --name: #1f3552; --accent: #2f6fe0; --accent-dark: #2563d9; --ink: #223e63; --line: #c6d5e8; --soft: #6f6a64; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Source Sans 3", Arial, sans-serif; font-size: 10.5pt; line-height: 1.42; color: #26231f; font-variant-ligatures: none; padding: 0 18mm; max-width: 210mm; margin: 0 auto; }
+a { color: inherit; text-decoration: none; }
+header { margin: 0 -18mm 16pt; padding: 13mm 18mm 10mm; background: var(--header-bg); color: #2a3647; border-bottom: 3pt solid var(--accent); }
+h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 29pt; line-height: 1.05; color: var(--name); letter-spacing: 0.2pt; }
+.role { font-size: 13.5pt; font-weight: 600; color: var(--accent-dark); margin-top: 4pt; }
+.contact { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2pt 30pt; margin-top: 10pt; padding-top: 9pt; border-top: 0.75pt solid var(--line); font-size: 10pt; }
+.contact b { font-weight: 600; color: var(--accent-dark); }
+.contact a, .links a, .org a, .print-only a { border-bottom: 0.6pt solid var(--line); }
+.org a, .print-only a { color: var(--accent-dark); font-weight: 400; }
+section { margin-bottom: 13pt; }
+h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 15pt; color: var(--ink); margin-bottom: 7pt; padding-bottom: 5pt; break-after: avoid; break-inside: avoid; background: linear-gradient(var(--accent), var(--accent)) left bottom / 34pt 2.2pt no-repeat; }
+.profile p { max-width: 100%; }
+.skills { display: grid; grid-template-columns: 70pt 1fr; gap: 2.5pt 10pt; }
+.skills dt { font-weight: 600; color: var(--ink); }
+.job { break-inside: avoid; margin-bottom: 10pt; }
+.thumb { float: right; width: 118pt; height: 74pt; object-fit: cover; margin: 2pt 0 6pt 14pt; border-radius: 4pt; border: 0.75pt solid var(--line); }
+.job::after { content: ""; display: block; clear: both; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+.job h3 { font-size: 11.5pt; font-weight: 700; color: var(--ink); }
+.dates { font-size: 10pt; color: var(--soft); white-space: nowrap; }
+.org { font-weight: 600; color: #5a554f; font-size: 10pt; }
+.links { font-size: 9.5pt; color: var(--accent-dark); margin-top: 1pt; }
+.links b { font-weight: 600; color: #5a554f; }
+.job ul { margin-top: 3pt; padding-left: 15pt; }
+.job li { margin-bottom: 1.5pt; padding-left: 2pt; }
+li::marker { color: var(--accent); }
+.earlier .job { margin-bottom: 6pt; }
+.timeline { list-style: none; }
+.timeline li { display: grid; grid-template-columns: 92pt 1fr; gap: 8pt; margin-bottom: 2.5pt; break-inside: avoid; }
+.timeline .year { font-weight: 600; color: var(--accent); }
+.keep { break-inside: avoid; }
+.other { margin-top: 6pt; }
+.other summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.other summary:hover { color: var(--accent); }
+.other .timeline { margin-top: 4pt; }
+.print-only { display: none; font-weight: 400; color: var(--soft); }
+.gallery-note { color: var(--soft); font-size: 10pt; margin-bottom: 4pt; }
+.gallery-note a { color: var(--accent-dark); border-bottom: 0.6pt solid var(--line); }
+.gallery { position: relative; aspect-ratio: 493 / 215; margin-top: 4pt; }
+.gallery a { position: absolute; width: 23%; padding: 3pt; background: #fff; border-radius: 3pt; box-shadow: 0 2pt 7pt rgba(31, 53, 82, .22); transform: rotate(var(--r)); left: var(--x); top: var(--y); }
+.gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2pt; }
+@media screen { body { padding-bottom: 18mm; } }
+@media print {
+  .other summary { list-style: none; }
+  .other summary::-webkit-details-marker { display: none; }
+  .other .timeline { display: none; }
+  .print-only { display: inline; }
+}
+@media (max-width: 640px) {
+  body { padding: 0 16px; }
+  header { margin: 0 -16px 16px; padding: 24px 16px 18px; }
+  .contact, .skills { grid-template-columns: 1fr; }
+  .job-head { flex-direction: column; gap: 0; }
+  .timeline li { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
 </head>
 <body>
+<header>
+  <h1>Anasztázia Karalyos-Kecskés</h1>
+  <p class="role">Web Application Developer</p>
+  <p class="contact">
+    <span><b>Location:</b> Great Yarmouth, UK</span>
+    <span><b>Portfolio:</b> <a href="https://anasztazia12.github.io/portfolio/">anasztazia12.github.io/portfolio</a></span>
+    <span><b>Email:</b> <a href="mailto:kecskes.anasztazia@gmail.com">kecskes.anasztazia@gmail.com</a></span>
+    <span><b>GitHub:</b> <a href="https://github.com/Anasztazia12">github.com/Anasztazia12</a></span>
+    <span><b>Phone:</b> <a href="tel:+447564040783">+44 7564 040783</a></span>
+    <span><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/anasztazia-k-096679420/">linkedin.com/in/anasztazia-k-096679420</a></span>
+    <span></span>
+    <span><b>Freelance site:</b> <a href="https://www.amethyst-nexalune.co.uk">amethyst-nexalune.co.uk</a></span>
+  </p>
+</header>
 
-<h1>Anasztázia Karalyos-Kecskés</h1>
-<p class="role">Web Application Developer</p>
-<p class="contact">
-    Great Yarmouth, UK · kecskes.anasztazia@gmail.com · +44 7564 040783 ·
-    <a href="https://www.linkedin.com/in/anasztazia-k-096679420/">LinkedIn</a>
-</p>
-<p class="contact">
-    Portfolio: <a href="https://anasztazia12.github.io/portfolio/">anasztazia12.github.io/portfolio</a> ·
-    <a href="https://github.com/Anasztazia12">github.com/Anasztazia12</a> ·
-    <a href="https://www.amethyst-nexalune.co.uk">amethyst-nexalune.co.uk</a>
-</p>
+<section class="profile">
+  <h2>Profile</h2>
+  <p>Freelance web developer building Python, Django and JavaScript apps for clients in the UK and Hungary, from database models to tested, deployed apps. Working as Amethyst Nexalune since August 2026 and finishing a Level 5 Diploma in Web Application Development (February 2027). Nine years as a pharmacy assistant and several years in education and care gave me a careful, detail-focused way of working and a strong sense for the people who use the software. Open to remote or hybrid roles in the UK.</p>
+</section>
 
-<h2>Profile</h2>
-<p>Freelance web developer building Python, Django and JavaScript apps for clients in the UK and Hungary, from database models to tested, deployed apps. Working as Amethyst Nexalune since August 2026 and finishing a Level 5 Diploma in Web Application Development (February 2027). Nine years as a pharmacy assistant and several years in education and care gave me a careful, detail-focused way of working and a strong sense for the people who use the software. Open to remote or hybrid roles in the UK.</p>
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Backend</dt><dd>Python, Django, Node.js, REST APIs</dd>
+    <dt>Frontend</dt><dd>JavaScript (ES6+), HTML5, CSS3, responsive design, npm, Bootstrap, Chart.js, Leaflet, Babylon.js</dd>
+    <dt>Data</dt><dd>PostgreSQL, SQLite, Firebase (Auth, Firestore, Cloud Functions), Supabase</dd>
+    <dt>Testing</dt><dd>Django TestCase, Jest, Playwright, manual testing</dd>
+    <dt>Quality</dt><dd>Accessibility (WCAG), performance (Lighthouse, PageSpeed), cross-browser testing, technical SEO</dd>
+    <dt>Tools</dt><dd>Git, GitHub, Docker, GitHub Actions CI, Vercel, Heroku, Render, Make, n8n, Agile / Kanban</dd>
+    <dt>AI tools</dt><dd>AI-assisted development (Claude Code, GitHub Copilot)</dd>
+    <dt>Languages</dt><dd>English (C1), Hungarian (native)</dd>
+  </dl>
+</section>
 
-<h2>Skills</h2>
-<table>
-    <tr><th>Backend</th><td>Python, Django, Node.js, REST APIs</td></tr>
-    <tr><th>Frontend</th><td>JavaScript (ES6+), HTML5, CSS3, responsive design, npm, Bootstrap, Chart.js, Leaflet, Babylon.js</td></tr>
-    <tr><th>Data</th><td>PostgreSQL, SQLite, Firebase (Auth, Firestore, Cloud Functions), Supabase</td></tr>
-    <tr><th>Testing</th><td>Django TestCase, Jest, Playwright, manual testing</td></tr>
-    <tr><th>Quality</th><td>Accessibility (WCAG), performance (Lighthouse, PageSpeed), cross-browser testing, technical SEO</td></tr>
-    <tr><th>Tools</th><td>Git, GitHub, Docker, GitHub Actions CI, automatic Vercel deploys, Heroku, Render, Make, n8n, Agile / Kanban</td></tr>
-    <tr><th>AI tools</th><td>AI-assisted development (Claude Code, GitHub Copilot)</td></tr>
-    <tr><th>Languages</th><td>English (C1), Hungarian (native)</td></tr>
-</table>
-
-<h2>Projects</h2>
-<div class="item">
-    <div class="head"><h3>Client Portal: Python, Django, SQLite, Docker, Render</h3><a href="https://client-portal-demo-1.onrender.com">live demo</a></div>
+<section>
+  <h2>Projects</h2>
+  <div class="job">
+    <img class="thumb" src="assets/images/cv/client-portal-responsive-devices-mockup.jpg" alt="Client Portal on desktop, laptop, tablet and phone">
+    <div class="job-head"><h3>Client Portal</h3></div>
+    <p class="org">Python, Django, SQLite, Docker, Render</p>
+    <p class="links"><b>Live:</b> <a href="https://client-portal-demo-1.onrender.com">client-portal-demo-1.onrender.com</a></p>
     <ul>
-        <li>Document collection portal with two user roles: clients upload files, staff approve or reject them in a custom console.</li>
-        <li>Three related models with versioned uploads; custom management commands for reminder emails and demo data.</li>
-        <li>12 automated tests; GitHub Actions CI runs the tests, builds the Docker image and smoke tests the container on every push.</li>
+      <li>Document collection portal with two user roles: clients upload files, staff approve or reject them in a custom console.</li>
+      <li>Three related models with versioned uploads; custom management commands for reminder emails and demo data.</li>
+      <li>12 automated tests; GitHub Actions CI runs the tests, builds the Docker image and smoke tests the container on every push.</li>
     </ul>
-</div>
-<div class="item">
-    <div class="head"><h3>WorkCafe: Python, Django, PostgreSQL, Leaflet, Heroku</h3><span><a href="https://anasztazia12.github.io/milestone3/">live demo</a> · <a href="https://github.com/Anasztazia12/milestone3">code</a></span></div>
+  </div>
+  <div class="job">
+    <img class="thumb" src="assets/images/cv/ferryman-responsive-mockup.jpg" alt="The Old Ferryman on desktop, laptop, tablet and phone">
+    <div class="job-head"><h3>The Old Ferryman</h3></div>
+    <p class="org">Python, Django, PostgreSQL, Stripe</p>
+    <p class="links"><b>Case study:</b> <a href="https://anasztazia12.github.io/portfolio/case-studies/old-ferryman.html">anasztazia12.github.io/portfolio/case-studies/old-ferryman.html</a> · <b>Code:</b> <a href="https://github.com/Anasztazia12/milestone-4">github.com/Anasztazia12/milestone-4</a></p>
     <ul>
-        <li>Café finder with search, map, accounts, favourites and full CRUD with ownership checks.</li>
-        <li>8 automated tests with Django TestCase; OpenWeatherMap API; user stories on a GitHub Project board.</li>
+      <li>Online food ordering for a pub: menu with the 14 UK allergens, a session-based bag, collection times and card payments with Stripe (test mode).</li>
+      <li>Five related models; the server calculates the amount and confirms the payment with Stripe before saving the order, and each payment can only be used once.</li>
+      <li>50 automated tests with Django's test framework; planned with user stories, MoSCoW priorities, wireframes and a Kanban board.</li>
     </ul>
-</div>
-<div class="item">
-    <div class="head"><h3>Pergola Calculator (client project): JavaScript, Babylon.js, Firebase</h3><a href="https://pergolakalkulator.com/calculator">live site</a></div>
+  </div>
+  <div class="job">
+    <img class="thumb" src="assets/images/cv/workcafe-responsive-devices-mockup.jpg" alt="WorkCafe on desktop, laptop, tablet and phone">
+    <div class="job-head"><h3>WorkCafe</h3></div>
+    <p class="org">Python, Django, PostgreSQL, Leaflet, Heroku</p>
+    <p class="links"><b>Live:</b> <a href="https://anasztazia12.github.io/milestone3/">anasztazia12.github.io/milestone3</a> · <b>Code:</b> <a href="https://github.com/Anasztazia12/milestone3">github.com/Anasztazia12/milestone3</a></p>
     <ul>
-        <li>3D configurator that calculates materials and price as the customer changes the design.</li>
-        <li>Price formulas kept server-side in Cloud Functions with origin checks, rate limiting and signed responses; moved the backend from PHP to Firebase.</li>
+      <li>Café finder with search, map, accounts, favourites and full CRUD with ownership checks.</li>
+      <li>8 automated tests with Django TestCase; OpenWeatherMap API; user stories on a GitHub Project board.</li>
     </ul>
-</div>
-<div class="item">
-    <div class="head"><h3>Budgeting App: JavaScript, Firebase, Chart.js, Jest</h3><span><a href="https://anasztazia12.github.io/budgeting">live demo</a> · <a href="https://github.com/Anasztazia12/budgeting">code</a></span></div>
+  </div>
+  <div class="job">
+    <img class="thumb" src="assets/images/cv/pergola-responsive-devices-mockup.jpg" alt="Pergola Calculator on desktop, laptop, tablet and phone">
+    <div class="job-head"><h3>Pergola Calculator (client project)</h3></div>
+    <p class="org">JavaScript, Babylon.js, Firebase</p>
+    <p class="links"><b>Live:</b> <a href="https://pergolakalkulator.com/calculator">pergolakalkulator.com/calculator</a></p>
     <ul>
-        <li>Budgeting with debt tracking and what-if forecasts; per-user data in Firestore; 24 Jest unit tests.</li>
+      <li>3D configurator that calculates materials and price as the customer changes the design.</li>
+      <li>Price formulas kept server-side in Cloud Functions with origin checks, rate limiting and signed responses; moved the backend from PHP to Firebase.</li>
     </ul>
-</div>
+  </div>
+  <div class="job">
+    <img class="thumb" src="assets/images/cv/budgeting-app.jpg" alt="Budgeting App on desktop, laptop, tablet and phone">
+    <div class="job-head"><h3>Budgeting App</h3></div>
+    <p class="org">JavaScript, Firebase, Chart.js, Jest</p>
+    <p class="links"><b>Live:</b> <a href="https://anasztazia12.github.io/budgeting">anasztazia12.github.io/budgeting</a> · <b>Code:</b> <a href="https://github.com/Anasztazia12/budgeting">github.com/Anasztazia12/budgeting</a></p>
+    <ul>
+      <li>Budgeting with debt tracking and what-if forecasts; per-user data in Firestore; 24 Jest unit tests.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <img class="thumb" src="assets/images/cv/plumber-responsive-devices-mockup.jpg" alt="Northline website on desktop, laptop, tablet and phone">
+    <div class="job-head"><h3>Northline Gas &amp; Heating</h3></div>
+    <p class="org">Website and Make automation</p>
+    <p class="links"><b>Live:</b> <a href="https://northline-gas.web.app/">northline-gas.web.app</a></p>
+    <ul>
+      <li>Quote form connected to a Make scenario: AI (OpenAI GPT-5 nano) sorts each request by job type and urgency, saves it to Google Sheets and alerts the engineer about emergencies; a keyword filter and error handling make sure nothing urgent is missed.</li>
+    </ul>
+  </div>
+</section>
 
-<div class="item">
-    <div class="head"><h3>Northline Gas &amp; Heating: website and Make automation</h3><a href="https://northline-gas.web.app/">live site</a></div>
+<section>
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="job-head"><h3>Freelance Web Developer</h3><span class="dates">Aug 2026 – present</span></div>
+    <p class="org">Amethyst Nexalune · <a href="https://www.amethyst-nexalune.co.uk">amethyst-nexalune.co.uk</a></p>
     <ul>
-        <li>Quote form connected to a Make scenario: AI (OpenAI GPT-5 nano) sorts each request by job type and urgency, saves it to Google Sheets and alerts the engineer about emergencies; a keyword filter and error handling make sure nothing urgent is missed.</li>
+      <li>Run my own web development business for clients in the UK and Hungary, handling every stage myself: first meeting, planning, design, build, testing, deployment and support.</li>
+      <li>Rebuilt the bilingual (English/Hungarian) website of FLEV Magyarország: content now appears twice as fast on mobile (6.0 s &rarr; 3.0 s), 81 &rarr; 28 files per page load, Lighthouse accessibility 93 &rarr; 100 and SEO 92 &rarr; 100. The client's Google review: &ldquo;Fast, precise and professional work.&rdquo;</li>
+      <li>Delivered a paid 3D pergola configurator for a construction company: moved the backend from PHP to Firebase and secured the price formulas on the server.</li>
+      <li>Built business systems for small companies: a staff training system (11 modules, quizzes with a 90% pass mark, automatic PDF certificates), quote and rental trackers, and a Django client portal.</li>
+      <li>Automate client workflows with Make.</li>
     </ul>
-</div>
+  </div>
+  <div class="earlier">
+    <div class="job">
+      <div class="job-head"><h3>Career break and retraining</h3><span class="dates">Feb 2022 – Aug 2026</span></div>
+      <p>Full-time parent, then retrained as a developer: Level 5 Web Application Development, 20+ web projects and certifications in C# and Make.</p>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Teaching Assistant</h3><span class="dates">Jan 2020 – Feb 2022</span></div>
+      <p class="org">Kompanik Zsofia Ovoda (Nursery)</p>
+      <p>Prepared learning materials and supported children individually and in small groups, following safeguarding policies.</p>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Career break, maternity leave</h3><span class="dates">Nov 2016 – Jan 2020</span></div>
+      <p>Full-time parent.</p>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Administrator / Document Preparer</h3><span class="dates">Sep 2015 – Nov 2016</span></div>
+      <p class="org">Bottomline</p>
+      <p>Sorted, filed and digitised client records accurately.</p>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Personal Assistant</h3><span class="dates">Jun 2014 – Aug 2015</span></div>
+      <p class="org">Independent Living Alternatives</p>
+      <p>Personal and practical support for clients with a range of disabilities.</p>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Stock Audit Assistant / Warehouse Operative</h3><span class="dates">Sep 2012 – May 2014</span></div>
+      <p class="org">Findel Education Ltd</p>
+      <p>Stock checks, quality control and daily reporting with the audit team.</p>
+    </div>
+    <div class="job">
+      <div class="job-head"><h3>Pharmacy Assistant</h3><span class="dates">Sep 2003 – Aug 2012</span></div>
+      <p class="org">Pharmacy of Saint Mate, Budapest</p>
+      <p>Prepared prescriptions, checked dosages, entered patient data and compounded medicines.</p>
+    </div>
+  </div>
+</section>
 
-<h2>Experience</h2>
-<div class="item">
-    <div class="head"><h3>Freelance Web Developer, Amethyst Nexalune</h3><span class="when">Aug 2026 – present</span></div>
-    <ul>
-        <li>Run my own web development business for clients in the UK and Hungary, handling every stage myself: first meeting, planning, design, build, testing, deployment and support.</li>
-        <li>Rebuilt the bilingual (English/Hungarian) website of FLEV Magyarország: content now appears twice as fast on mobile (6.0 s &rarr; 3.0 s), 81 &rarr; 28 files per page load, Lighthouse accessibility 93 &rarr; 100 and SEO 92 &rarr; 100. The client's Google review: &ldquo;Fast, precise and professional work.&rdquo;</li>
-        <li>Delivered a paid 3D pergola configurator for a construction company: moved the backend from PHP to Firebase and secured the price formulas on the server.</li>
-        <li>Built business systems for small companies: a staff training system (11 modules, quizzes with a 90% pass mark, automatic PDF certificates), quote and rental trackers, and a Django client portal.</li>
-        <li>Automate client workflows with Make.</li>
-    </ul>
-</div>
-<div class="item">
-    <div class="head"><h3>Career break and retraining</h3><span class="when">Feb 2022 – Aug 2026</span></div>
-    <p>Full-time parent, then retrained as a developer: Level 5 Web Application Development, 20+ web projects and certifications in C# and Make.</p>
-</div>
-<div class="item">
-    <div class="head"><h3>Teaching Assistant, Kompanik Zsofia Ovoda (Nursery)</h3><span class="when">Jan 2020 – Feb 2022</span></div>
-    <p>Prepared learning materials and supported children individually and in small groups, following safeguarding policies.</p>
-</div>
-<div class="item">
-    <div class="head"><h3>Career break, maternity leave</h3><span class="when">Nov 2016 – Jan 2020</span></div>
-    <p>Full-time parent.</p>
-</div>
-<div class="item">
-    <div class="head"><h3>Administrator / Document Preparer, Bottomline</h3><span class="when">Sep 2015 – Nov 2016</span></div>
-    <p>Sorted, filed and digitised client records accurately.</p>
-</div>
-<div class="item">
-    <div class="head"><h3>Personal Assistant, Independent Living Alternatives</h3><span class="when">Jun 2014 – Aug 2015</span></div>
-    <p>Personal and practical support for clients with a range of disabilities.</p>
-</div>
-<div class="item">
-    <div class="head"><h3>Stock Audit Assistant / Warehouse Operative, Findel Education Ltd</h3><span class="when">Sep 2012 – May 2014</span></div>
-    <p>Stock checks, quality control and daily reporting with the audit team.</p>
-</div>
-<div class="item">
-    <div class="head"><h3>Pharmacy Assistant, Pharmacy of Saint Mate, Budapest</h3><span class="when">Sep 2003 – Aug 2012</span></div>
-    <p>Prepared prescriptions, checked dosages, entered patient data and compounded medicines.</p>
-</div>
-
-<h2>Education and certifications</h2>
-<div class="item">
-    <div class="head"><h3>Level 5 Diploma in Web Application Development</h3><span class="when">Feb 2026 – Feb 2027 (expected)</span></div>
-    <p class="muted">South Staffordshire College and Code Institute</p>
-</div>
-<ul>
-    <li>Foundational C# with Microsoft, freeCodeCamp and Microsoft (Oct 2026)</li>
-    <li>Make Certified: Level 3 Intermediate, Make Academy (2026)</li>
-    <li>Advanced n8n AI Workflows: Error Handling, Approvals and Agents, FreeAcademy.ai (Nov 2026)</li>
-    <li>Responsive Web Design, freeCodeCamp (Apr 2026)</li>
-    <li>Technical SEO and AI Search Essentials, Semrush Academy (2026)</li>
-    <li>Level 2 Certificate in Principles of Cyber Security, NCFE (2024)</li>
-    <li>EF SET English Certificate, C1 (2025) · Level 2 Functional Skills, Maths (2024)</li>
-</ul>
-<details id="other" class="other">
+<section class="keep">
+  <h2>Education and certifications</h2>
+  <ul class="timeline">
+    <li><span class="year">Feb 2027 (exp.)</span><span>Level 5 Diploma in Web Application Development – South Staffordshire College and Code Institute</span></li>
+    <li><span class="year">Nov 2026</span><span>Advanced n8n AI Workflows: Error Handling, Approvals and Agents – FreeAcademy.ai</span></li>
+    <li><span class="year">Oct 2026</span><span>Foundational C# with Microsoft – freeCodeCamp and Microsoft</span></li>
+    <li><span class="year">2026</span><span>Make Certified: Level 3 Intermediate – Make Academy</span></li>
+    <li><span class="year">2026</span><span>Technical SEO and AI Search Essentials – Semrush Academy</span></li>
+    <li><span class="year">Apr 2026</span><span>Responsive Web Design – freeCodeCamp</span></li>
+    <li><span class="year">2025</span><span>EF SET English Certificate, C1</span></li>
+    <li><span class="year">2024</span><span>Level 2 Certificate in Principles of Cyber Security – NCFE</span></li>
+    <li><span class="year">2024</span><span>Level 2 Functional Skills, Maths</span></li>
+  </ul>
+  <details id="other" class="other">
     <summary>Other qualifications<span class="print-only"> (full list in the online CV: <a href="https://anasztazia12.github.io/portfolio/cv.html#other">anasztazia12.github.io/portfolio/cv.html</a>)</span></summary>
-    <ul>
-        <li>Digital Marketing, HubSpot Academy (2026)</li>
-        <li>Personal Trainer (Level 3)</li>
-        <li>Pharmacy Assistant Certificate</li>
-        <li>Legal Assistant Qualification</li>
-        <li>Child and Youth Care Worker</li>
+    <ul class="timeline">
+      <li><span class="year">2026</span><span>Digital Marketing – HubSpot Academy</span></li>
+      <li><span class="year">2025</span><span>Level 3, Personal Trainer</span></li>
+      <li><span class="year">2009 – 2011</span><span>Legal Assistant Qualification</span></li>
+      <li><span class="year">2003 – 2005</span><span>Pharmacy Assistant Certificate</span></li>
+      <li><span class="year">2003</span><span>Child and Youth Care Worker</span></li>
     </ul>
-</details>
-<script>
-    if (location.hash === '#other') document.getElementById('other').open = true;
-</script>
+  </details>
+</section>
 
+<section class="keep">
+  <h2>More of my work</h2>
+  <p class="gallery-note">Websites and web apps I have built. More on my portfolio (<a href="https://anasztazia12.github.io/portfolio/">anasztazia12.github.io/portfolio</a>) and my freelance site (<a href="https://www.amethyst-nexalune.co.uk/project">amethyst-nexalune.co.uk/project</a>).</p>
+  <div class="gallery">
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:0%;--y:5%;--r:-6deg"><img src="assets/images/cv/hair-responsive-devices-mockup.jpg" alt="Anne Hair Studio website"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:19%;--y:0%;--r:4deg"><img src="assets/images/cv/workcafe-map.jpg" alt="WorkCafe map on a tablet"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:38.5%;--y:7%;--r:-3deg"><img src="assets/images/cv/flev-thumb.jpg" alt="FLEV Magyarország website"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:57.5%;--y:1%;--r:5deg"><img src="assets/images/cv/lms-thumb.jpg" alt="LaunchTrack LMS"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:76.5%;--y:8%;--r:-4deg"><img src="assets/images/cv/quote-thumb.jpg" alt="Quote Tracker"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:3%;--y:54%;--r:5deg"><img src="assets/images/cv/rental-thumb.jpg" alt="Rental Tracker"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:22%;--y:58%;--r:-5deg"><img src="assets/images/cv/fishing-logbook.jpg" alt="Fishing Logbook"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:41%;--y:51%;--r:3deg"><img src="assets/images/cv/maths-thumb.jpg" alt="Maths Challenge"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:59%;--y:57%;--r:-6deg"><img src="assets/images/cv/pergola-mockup2.jpg" alt="Pergola Calculator on tablet and phone"></a>
+    <a href="https://anasztazia12.github.io/portfolio/" style="--x:76%;--y:52%;--r:4deg"><img src="assets/images/cv/pergola2-mockup.jpg" alt="Pergola Calculator 3D view on a tablet"></a>
+  </div>
+  <div class="gallery">
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:1%;--y:4%;--r:4deg"><img src="assets/images/cv/booking-responsive-mockup.jpg" alt="Booking website"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:20%;--y:9%;--r:-5deg"><img src="assets/images/cv/car-responsive-devices-mockup.jpg" alt="Car dealer website"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:39%;--y:0%;--r:3deg"><img src="assets/images/cv/fitness-responsive-devices-mockup.jpg" alt="Fitness studio website"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:58%;--y:8%;--r:-4deg"><img src="assets/images/cv/fitpulse-responsive-mockup.jpg" alt="FitPulse app"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:76.5%;--y:2%;--r:6deg"><img src="assets/images/cv/lumiere-responsive-mockup.jpg" alt="Lumière website"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:2%;--y:55%;--r:-4deg"><img src="assets/images/cv/mentorix-responsive-devices-mockup.jpg" alt="Mentorix coaching website"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:21%;--y:51%;--r:5deg"><img src="assets/images/cv/mossgrove-responsive-mockup.jpg" alt="Mossgrove website"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:40%;--y:58%;--r:-3deg"><img src="assets/images/cv/pt-manager-overview-devices.jpg" alt="PT client manager app"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:58.5%;--y:52%;--r:4deg"><img src="assets/images/cv/quayside-coffee-responsive.jpg" alt="Quayside Coffee website"></a>
+    <a href="https://www.amethyst-nexalune.co.uk/project" style="--x:76.5%;--y:57%;--r:-5deg"><img src="assets/images/cv/zyntera-responsive-mockup.jpg" alt="Zyntera website"></a>
+  </div>
+</section>
+<script>
+  if (location.hash === '#other') document.getElementById('other').open = true;
+</script>
 </body>
 </html>
