@@ -58,6 +58,7 @@ li::marker { color: var(--accent); }
 .gallery { position: relative; aspect-ratio: 493 / 215; margin-top: 4pt; }
 .gallery a { position: absolute; width: 23%; padding: 3pt; background: #fff; border-radius: 3pt; box-shadow: 0 2pt 7pt rgba(31, 53, 82, .22); transform: rotate(var(--r)); left: var(--x); top: var(--y); }
 .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2pt; }
+.plain .thumb, .plain .work-gallery { display: none; }
 @media screen { body { padding-bottom: 18mm; } }
 @media print {
   .other summary { list-style: none; }
@@ -248,7 +249,7 @@ li::marker { color: var(--accent); }
   </details>
 </section>
 
-<section class="keep">
+<section class="keep work-gallery">
   <h2>More of my work</h2>
   <p class="gallery-note">Websites and web apps I have built. More on my portfolio (<a href="https://anasztazia12.github.io/portfolio/">anasztazia12.github.io/portfolio</a>) and my freelance site (<a href="https://www.amethyst-nexalune.co.uk/project">amethyst-nexalune.co.uk/project</a>).</p>
   <div class="gallery">
@@ -278,6 +279,7 @@ li::marker { color: var(--accent); }
 </section>
 <script>
   if (location.hash === '#other') document.getElementById('other').open = true;
+  if (location.hash === '#plain') document.documentElement.classList.add('plain');
 </script>
 </body>
 </html>
