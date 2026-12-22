@@ -295,7 +295,15 @@ topButton.addEventListener('click', function () {
 document.querySelectorAll('.accordion').forEach(function (acc) {
     const panels = acc.querySelectorAll(':scope > li');
     function activate(panel) {
-        panels.forEach(function (p) { p.classList.toggle('is-active', p === panel); });
+        panels.forEach(function (p) {
+            const active = p === panel;
+            p.classList.toggle('is-active', active);
+            const video = p.querySelector(':scope > video');
+            if (video) {
+                video.controls = active;
+                if (!active) video.pause();
+            }
+        });
     }
     panels.forEach(function (panel, i) {
         const title = panel.querySelector('h4');
@@ -421,3 +429,10 @@ if (contactForm) {
             });
     });
 }
+
+document.querySelectorAll('.accordion video').forEach(function (video) {
+    const panel = video.closest('li');
+    video.addEventListener('play', function () { panel.classList.add('is-playing'); });
+    video.addEventListener('pause', function () { panel.classList.remove('is-playing'); });
+    video.addEventListener('ended', function () { panel.classList.remove('is-playing'); });
+});

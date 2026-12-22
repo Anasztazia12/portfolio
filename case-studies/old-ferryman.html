@@ -69,10 +69,10 @@
         </ul>
 
         <figure class="demo-video">
-            <video src="../assets/videos/old-ferryman-demo.mp4" poster="../assets/images/old-ferryman-poster.webp" width="854" height="480" autoplay muted loop playsinline aria-label="Screen recording without sound: browsing the homepage, sorting the menu, adding dishes to the bag and changing a quantity"></video>
+            <p class="video-title">▶ Short video demo · press play to watch</p>
+            <video src="../assets/videos/old-ferryman-demo.mp4" poster="../assets/images/old-ferryman-poster.webp" width="854" height="480" controls muted playsinline preload="metadata" aria-label="Screen recording without sound: browsing the homepage, sorting the menu, adding dishes to the bag and changing a quantity"></video>
             <figcaption>The demo: homepage, menu, sorting by price and changing the bag.</figcaption>
         </figure>
-        <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const v = document.querySelector(".demo-video video"); v.removeAttribute("autoplay"); v.pause(); v.controls = true; }</script>
 
         <div class="slider">
             <img src="../assets/images/ferryman-responsive-mockup.webp" alt="The Old Ferryman homepage on desktop, laptop, tablet and phone" class="show">

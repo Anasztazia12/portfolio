@@ -73,10 +73,10 @@
         </div>
 
         <figure class="demo-video">
-            <video src="../assets/videos/pergola-3d-demo.mp4" poster="../assets/images/pergola-3d-poster.webp" width="960" height="516" autoplay muted loop playsinline aria-label="Screen recording of the live calculator: the 3D pergola rotates while the size, roof angle and lath spacing change"></video>
+            <p class="video-title">▶ Short video demo · press play to watch</p>
+            <video src="../assets/videos/pergola-3d-demo.mp4" poster="../assets/images/pergola-3d-poster.webp" width="960" height="516" controls muted playsinline preload="metadata" aria-label="Screen recording of the live calculator: the 3D pergola rotates while the size, roof angle and lath spacing change"></video>
             <figcaption>The live calculator: the 3D model updates as the size, roof angle and lath spacing change.</figcaption>
         </figure>
-        <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const v = document.querySelector(".demo-video video"); v.removeAttribute("autoplay"); v.pause(); v.controls = true; }</script>
         <div class="slider">
             <img src="../assets/images/pergola-responsive-devices-mockup.webp" alt="Pergola Calculator on several devices" class="show">
             <img src="../assets/images/pergola-mockup2.webp" alt="3D pergola configurator" loading="lazy">
