@@ -7292,6 +7292,11 @@ html:has(body.night) {
     cursor: zoom-in;
 }
 
+/* Esettanulmány: álló (telefonos) videó */
+.demo-video.figure-portrait {
+    max-width: 380px;
+}
+
 /* Projects accordion: videós panelek */
 .night .other.mini-rows.accordion > .mini-row:has(> video) > div {
     top: 0;
@@ -7398,6 +7403,7 @@ html:has(body.night) {
 .night .sidebar .role {
     font-weight: 700;
     letter-spacing: 0.01em;
+    animation-direction: reverse;
 }
 
 @media (min-width: 901px) {
