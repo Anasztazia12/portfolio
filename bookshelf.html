@@ -72,12 +72,10 @@
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Open book">
     <div class="stage">
+        <button type="button" class="book-close" id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close book</button>
+        <button type="button" class="book-turn book-prev" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Previous<i> page</i></span></button>
         <div class="book" id="book"></div>
-    </div>
-    <div class="controls">
-        <button type="button" id="prev">← Previous</button>
-        <button type="button" id="next">Next →</button>
-        <button type="button" class="close" id="close">Put it back</button>
+        <button type="button" class="book-turn book-next" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span id="nextLabel">Next<i> page</i></span></button>
     </div>
 </div>
 
@@ -187,11 +185,11 @@
             width: 96,
             height: 318,
             bands: [8, 18, 82, 92],
-            image: 'plumber-responsive-devices-mockup.webp',
+            image: 'northline-devices.webp',
             lead: 'A website for a heating engineer, with a quote form that sorts every request in seconds and flags emergencies straight away.',
             chapters: [
-                ['The problem', `<p>A one-person heating engineer cannot read emails while working on a boiler.</p><p>Urgent jobs, like no heating or a smell of gas, sit unread between routine requests, and the customer rings someone else. The requests are also spread across an inbox, with no single list of jobs.</p>`, 'northline-quote-form.webp'],
-                ['What I built', `<p><strong>The website:</strong> opening hours, emergency call-outs, phone and the area covered on the first screen, then a "Request a quote" button, trust points and services.</p><p><strong>The automation:</strong> each request goes to a Make scenario. AI sorts it by job type and urgency, it is saved to the job list, urgent jobs reach the engineer straight away, and the customer gets a reply in seconds.</p>`],
+                ['The problem', `<p>A one-person heating engineer cannot read emails while working on a boiler.</p><p>Urgent jobs, like no heating or a smell of gas, sit unread between routine requests, and the customer rings someone else. The requests are also spread across an inbox, with no single list of jobs.</p>`, 'northline-booking-form.webp'],
+                ['What I built', `<p><strong>The website:</strong> phone, opening hours and the area covered on the first screen, then a boiler code checker, a "Book a visit" form and fixed prices.</p><p><strong>The automation:</strong> each request goes to a Make scenario. AI sorts it by job type and urgency, it is saved to the job list, urgent jobs reach the engineer straight away, and the customer gets a reply in seconds.</p>`],
                 ['How the automation works', `<ol><li><strong>Webhook:</strong> the form sends the request to Make.</li><li><strong>AI step:</strong> the message becomes JSON with job type, urgency and a summary.</li><li><strong>Safety net:</strong> words like gas, leak or no heating always mean urgent.</li><li><strong>Job list:</strong> a new row in Google Sheets.</li><li><strong>Router:</strong> urgent jobs email the engineer at once.</li><li><strong>Instant reply</strong> to the customer.</li></ol>`],
                 ['When AI gets it wrong', `<p><strong>Keyword safety net.</strong> A rule, not the AI, makes sure gas or a leak is always urgent.</p><p><strong>When unsure, choose urgent.</strong> One extra alert costs less than a missed emergency.</p><p><strong>Nothing gets lost.</strong> If the AI fails, the request is still saved and marked "Check".</p><p><strong>The engineer decides.</strong> The original message is always kept.</p>`],
                 ['Testing', `<p>Before going live I ran a set of test requests through the scenario, including several emergencies. Where a request was sorted wrongly, I fixed the AI instruction and ran the tests again.</p>`, 'make-sheet.webp']
@@ -356,6 +354,17 @@
     const prevBtn = document.getElementById('prev');
     const nextBtn = document.getElementById('next');
     const closeBtn = document.getElementById('close');
+    const nextLabel = document.getElementById('nextLabel');
+
+    function setPosition(position) {
+        reader.dataset.position = position;
+        nextLabel.innerHTML = position === 'cover' ? 'Open the book' : 'Next<i> page</i>';
+        prevBtn.disabled = position === 'cover';
+        nextBtn.disabled = position === 'end';
+        if (position === 'end' && document.activeElement === document.body) {
+            closeBtn.focus();
+        }
+    }
     const phone = window.matchMedia('(max-width: 700px)');
 
     let leaves = [];
@@ -451,8 +460,12 @@
 
         bookEl.classList.toggle('mid', current > 0 && current < leaves.length);
         bookEl.classList.toggle('end', current === leaves.length);
-        prevBtn.disabled = current === 0;
-        nextBtn.disabled = current === leaves.length - (phone.matches ? 1 : 0);
+        setPosition(positionOf(current));
+    }
+
+    function positionOf(index) {
+        if (index === 0) return 'cover';
+        return index === leaves.length - (phone.matches ? 1 : 0) ? 'end' : 'middle';
     }
 
     function turn(step) {
@@ -467,8 +480,7 @@
         current = target;
         setTimeout(update, 450);
         leaf.classList.toggle('flipped', step > 0);
-        prevBtn.disabled = current === 0;
-        nextBtn.disabled = current === last;
+        setPosition(positionOf(current));
     }
 
     // Valódi lapozás a page-flip könyvtárral: a lap a sarkánál fogva hajlik, húzással is lapozható
@@ -503,11 +515,17 @@
 
         const sync = () => {
             const i = flip.getCurrentPageIndex();
-            prevBtn.disabled = i === 0;
-            nextBtn.disabled = i >= flip.getPageCount() - (flip.getOrientation() === 'portrait' ? 1 : 2);
+            const portrait = flip.getOrientation() === 'portrait';
+            reader.classList.toggle('single', portrait);
+            const last = flip.getPageCount() - 1;
+            setPosition(i === 0 ? 'cover' : i >= last ? 'end' : 'middle');
         };
         flip.on('flip', sync);
         flip.on('changeOrientation', sync);
+        flip.on('changeState', e => {
+            if (e.data === 'flipping') setPosition('middle');
+            if (e.data === 'read') sync();
+        });
         sync();
     }
 

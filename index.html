@@ -19,8 +19,45 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Caveat:wght@500;600&display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/intro.css">
+    <script>
+        (function () {
+            try {
+                var seen = sessionStorage.getItem('intro-seen');
+                var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!seen && !calm && !location.hash) document.documentElement.classList.add('intro-on');
+                sessionStorage.setItem('intro-seen', '1');
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body class="night">
+<div class="intro-splash" id="introSplash" aria-hidden="true">
+    <div class="s-sky">
+        <img class="s-chart" src="assets/images/intro-chart.svg" alt="">
+        <img class="s-moon" src="assets/images/intro-moon.webp" alt="">
+    </div>
+    <div class="s-collage">
+        <figure class="s-shot s-shot-1"><img src="assets/images/pergola-responsive-devices-mockup.webp" alt=""><figcaption><b>01</b> Pergola Calculator</figcaption></figure>
+        <figure class="s-shot s-shot-2"><img src="assets/images/ferryman-responsive-mockup.webp" alt=""><figcaption><b>02</b> The Old Ferryman</figcaption></figure>
+        <figure class="s-shot s-shot-3"><img src="assets/images/client-portal-responsive-devices-mockup.webp" alt=""><figcaption><b>03</b> Client Portal</figcaption></figure>
+        <figure class="s-shot s-shot-4"><img src="assets/images/maths-app.webp" alt=""><figcaption><b>04</b> Maths Challenge</figcaption></figure>
+    </div>
+    <img class="s-person" src="assets/images/profile-cutout.webp" alt="">
+    <div class="s-text">
+        <p class="s-kicker">Anasztázia Karalyos-Kecskés</p>
+        <p class="s-title">
+            <span class="s-line"><span>Web</span></span>
+            <span class="s-line"><span class="s-split">Application</span></span>
+            <span class="s-line"><span>Developer</span></span>
+        </p>
+        <p class="s-meta"><span>Websites</span><span>Web apps</span><span>Software</span><span>Automation</span></p>
+    </div>
+    <button type="button" class="s-skip" tabindex="-1">Skip intro</button>
+    <span class="s-count">Portfolio · 2026</span>
+    <span class="s-bar"></span>
+</div>
+<script src="assets/js/intro.js"></script>
 
 <div class="layout">
 
@@ -61,8 +98,8 @@
         <!-- Intro -->
         <section class="intro">
             <div class="intro-text">
-                <h2 class="intro-title">Web application developer</h2>
-                <p class="intro-sub">I build websites, web apps and the automations behind them: a client portal with staff and client logins, a 3D pergola calculator, and a quote form that sorts requests with AI.</p>
+                <h2 class="intro-title">Web Application Developer</h2>
+                <p class="intro-sub">I build websites and web apps with Python, Django and JavaScript, and automate the work behind them with Make, n8n and AI. Based in the UK, open to remote roles.</p>
                 <div class="intro-actions">
                     <a class="btn btn-primary" href="#projects">View case studies<svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     <a class="btn btn-soft" href="assets/pdf/CV_Anasztazia_Karalyos-Kecskes.pdf" download><svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
@@ -297,7 +334,7 @@
                 </a>
                 <g class="lenses" aria-hidden="true">
                 <g class="lens lens-0"><image href="assets/images/client-portal-responsive-devices-mockup.webp" x="100" y="122" width="300" height="256" preserveAspectRatio="xMidYMid slice" clip-path="url(#lensClip)"/><circle cx="250" cy="250" r="122" class="lens-rim"/></g>
-                <g class="lens lens-1"><image href="assets/images/plumber-tablet.webp" x="100" y="122" width="300" height="256" preserveAspectRatio="xMidYMid slice" clip-path="url(#lensClip)"/><circle cx="250" cy="250" r="122" class="lens-rim"/></g>
+                <g class="lens lens-1"><image href="assets/images/northline-tablet.webp" x="100" y="122" width="300" height="256" preserveAspectRatio="xMidYMid slice" clip-path="url(#lensClip)"/><circle cx="250" cy="250" r="122" class="lens-rim"/></g>
                 <g class="lens lens-2"><image href="assets/images/pergola-mockup2.webp" x="100" y="122" width="300" height="256" preserveAspectRatio="xMidYMid slice" clip-path="url(#lensClip)"/><circle cx="250" cy="250" r="122" class="lens-rim"/></g>
                 <g class="lens lens-3"><image href="assets/images/workcafe-responsive-devices-mockup.webp" x="100" y="122" width="300" height="256" preserveAspectRatio="xMidYMid slice" clip-path="url(#lensClip)"/><circle cx="250" cy="250" r="122" class="lens-rim"/></g>
                 <g class="lens lens-4"><image href="assets/images/budgeting-app.webp" x="100" y="122" width="300" height="256" preserveAspectRatio="xMidYMid slice" clip-path="url(#lensClip)"/><circle cx="250" cy="250" r="122" class="lens-rim"/></g>
@@ -309,20 +346,33 @@
             </div>
             <ul class="intro-stats">
                 <li><strong>20+</strong><span>projects built</span></li>
-                <li><strong>7</strong><span>case studies</span></li>
+                <li><strong>8</strong><span>case studies</span></li>
                 <li><strong>Make + n8n</strong><span>automation certified (Make Level 3, n8n Advanced)</span></li>
                 <li><strong>Level 5</strong><span>Web App Dev Diploma, <span class="nowrap">Feb 2027</span></span></li>
             </ul>
         </section>
 
         <!-- Projects: accordion slider, a Profile előtt -->
+        <section class="proof" aria-label="Client reviews">
+            <div class="quotes">
+                <figure class="quote">
+                    <blockquote>“Truly impressive development skills. They built a custom web app with smooth functionality and zero fluff. Every technical solution was tailored perfectly to our workflow.”</blockquote>
+                    <figcaption>András Kiss · Google review</figcaption>
+                </figure>
+                <figure class="quote">
+                    <blockquote>“Amethyst Nexalune built my website and web app, and it turned out stunningly beautiful. Fast, precise and professional work. I got exactly what I wanted, at the agreed price.”</blockquote>
+                    <figcaption>Lajos Fórizs · Google review, translated from Hungarian</figcaption>
+                </figure>
+            </div>
+        </section>
+
         <section class="showcase" aria-labelledby="other-projects">
             <h3 class="sub-title" id="other-projects">Selected projects</h3>
             <ul class="other mini-rows accordion">
                 <li class="mini-row">
-                    <img src="assets/images/plumber-responsive-devices-mockup.webp" alt="" loading="lazy">
+                    <img src="assets/images/northline-devices.webp" alt="" loading="lazy">
                     <div>
-                        <h4>Northline Quote Automation</h4>
+                        <h4>Northline Gas &amp; Heating</h4>
                         <p>Live quote form wired to Make: AI sorts every request, gas leaks and no-heating calls are flagged as urgent, and the customer gets an instant reply.</p>
                         <p class="mini-links"><a href="https://northline-gas.web.app" target="_blank" rel="noopener">Live form</a> · <a href="case-studies/northline-automation.html">Case study</a></p>
                     </div>
@@ -398,11 +448,8 @@
                     <ul class="chips">
                         <li><svg class="sk-logo" style="color:#3776AB" aria-hidden="true"><use href="assets/images/tech-logos.svg#python"></use></svg><span>Python</span></li>
                         <li><svg class="sk-logo" style="color:#0C4B33" aria-hidden="true"><use href="assets/images/tech-logos.svg#django"></use></svg><span>Django</span></li>
-                        <li><svg class="sk-logo" style="color:#3C873A" aria-hidden="true"><use href="assets/images/tech-logos.svg#nodejs"></use></svg><span>Node.js</span></li>
                         <li><span class="sk-mark" style="background:#4b5563" aria-hidden="true">API</span><span>REST APIs</span></li>
                         <li><span class="sk-mark" style="background:#635BFF" aria-hidden="true">⇄</span><span>API integration (Stripe, OpenAI)</span></li>
-                        <li><span class="sk-mark" style="background:#68217A" aria-hidden="true">C#</span><span>C#</span></li>
-                        <li><span class="sk-mark" style="background:#512BD4" aria-hidden="true">.NET</span><span>.NET</span></li>
                     </ul>
                 </div>
                 <div class="skill-group">
@@ -412,49 +459,30 @@
                         <li><svg class="sk-logo" style="color:#E34F26" aria-hidden="true"><use href="assets/images/tech-logos.svg#html5"></use></svg><span>HTML (HTML5)</span></li>
                         <li><svg class="sk-logo" style="color:#1572B6" aria-hidden="true"><use href="assets/images/tech-logos.svg#css3"></use></svg><span>CSS (CSS3)</span></li>
                         <li><span class="sk-mark" style="background:#0d9488" aria-hidden="true">▣</span><span>Responsive design</span></li>
-                        <li><span class="sk-mark" style="background:#CB3837" aria-hidden="true">npm</span><span>npm</span></li>
-                        <li><svg class="sk-logo" style="color:#7952B3" aria-hidden="true"><use href="assets/images/tech-logos.svg#bootstrap"></use></svg><span>Bootstrap</span></li>
-                        <li><span class="sk-mark" style="background:#FF6384" aria-hidden="true">Ch</span><span>Chart.js</span></li>
-                        <li><svg class="sk-logo" style="color:#199900" aria-hidden="true"><use href="assets/images/tech-logos.svg#leaflet"></use></svg><span>Leaflet</span></li>
-                        <li><svg class="sk-logo" style="color:#BB464B" aria-hidden="true"><use href="assets/images/tech-logos.svg#babylondotjs"></use></svg><span>Babylon.js</span></li>
                     </ul>
                 </div>
                 <div class="skill-group">
                     <h3>Data</h3>
                     <ul class="chips">
-                        <li><span class="sk-mark" style="background:#336791" aria-hidden="true">SQL</span><span>SQL</span></li>
                         <li><svg class="sk-logo" style="color:#336791" aria-hidden="true"><use href="assets/images/tech-logos.svg#postgresql"></use></svg><span>PostgreSQL</span></li>
-                        <li><span class="sk-mark" style="background:#0F80CC" aria-hidden="true">SQL</span><span>SQLite</span></li>
-                        <li><svg class="sk-logo" style="color:#00758F" aria-hidden="true"><use href="assets/images/tech-logos.svg#mysql"></use></svg><span>MySQL</span></li>
+                        <li><span class="sk-mark" style="background:#336791" aria-hidden="true">SQL</span><span>SQL</span></li>
                         <li><svg class="sk-logo" style="color:#F5A000" aria-hidden="true"><use href="assets/images/tech-logos.svg#firebase"></use></svg><span>Firebase (Auth, Firestore, Cloud Functions)</span></li>
-                        <li><span class="sk-mark" style="background:#3ECF8E" aria-hidden="true">S</span><span>Supabase</span></li>
                     </ul>
                 </div>
                 <div class="skill-group skill-group-make">
                     <h3>Automation</h3>
                     <ul class="chips">
-                        <li><svg class="sk-logo" style="color:#6D00CC" aria-hidden="true"><use href="assets/images/tech-logos.svg#make"></use></svg><span>Make</span></li>
+                        <li><svg class="sk-logo" style="color:#6D00CC" aria-hidden="true"><use href="assets/images/tech-logos.svg#make"></use></svg><span>Make (certified, Level 3)</span></li>
+                        <li><span class="sk-mark" style="background:#EA4B71" aria-hidden="true">n8n</span><span>n8n (certified, Advanced)</span></li>
                         <li><svg class="sk-logo" style="color:#10A37F" aria-hidden="true"><use href="assets/images/tech-logos.svg#openai"></use></svg><span>AI (OpenAI)</span></li>
-                        <li><span class="sk-mark" style="background:#EA4B71" aria-hidden="true">n8n</span><span>n8n</span></li>
-                        <li><span class="sk-mark" style="background:#0F9D58" aria-hidden="true">▦</span><span>Google Sheets</span></li>
-                        <li><span class="sk-mark" style="background:#4b5563" aria-hidden="true">↯</span><span>Webhooks</span></li>
-                        <li class="chip-cert"><span class="sk-mark" style="background:#6D00CC" aria-hidden="true">✓</span><span>Make Certified, Level 3</span></li>
-                        <li class="chip-cert chip-cert-n8n"><span class="sk-mark" style="background:#EA4B71" aria-hidden="true">✓</span><span>n8n Certified, Advanced</span></li>
                     </ul>
                 </div>
                 <div class="skill-group">
                     <h3>Testing &amp; quality</h3>
                     <ul class="chips">
                         <li><span class="sk-mark" style="background:#16a34a" aria-hidden="true">✓</span><span>Unit &amp; automated testing</span></li>
-                        <li><svg class="sk-logo" style="color:#0C4B33" aria-hidden="true"><use href="assets/images/tech-logos.svg#django"></use></svg><span>Django TestCase</span></li>
-                        <li><span class="sk-mark" style="background:#C21325" aria-hidden="true">J</span><span>Jest</span></li>
                         <li><img class="sk-logo" src="assets/images/playwright-logo.png" alt="" width="20" height="20"><span>Playwright</span></li>
-                        <li><span class="sk-mark" style="background:#2563eb" aria-hidden="true">✓</span><span>Manual testing</span></li>
-                        <li><span class="sk-mark" style="background:#005A9C" aria-hidden="true">W3C</span><span>W3C validation</span></li>
                         <li><span class="sk-mark" style="background:#1d4ed8" aria-hidden="true">♿</span><span>Accessibility (WCAG)</span></li>
-                        <li><span class="sk-mark" style="background:#F44B21" aria-hidden="true">⚡</span><span>Lighthouse / PageSpeed</span></li>
-                        <li><span class="sk-mark" style="background:#4b5563" aria-hidden="true">⧉</span><span>Cross-browser testing</span></li>
-                        <li><span class="sk-mark" style="background:#FF642D" aria-hidden="true">SEO</span><span>Technical SEO</span></li>
                     </ul>
                 </div>
                 <div class="skill-group">
@@ -464,16 +492,20 @@
                         <li><svg class="sk-logo" style="color:#181717" aria-hidden="true"><use href="assets/images/tech-logos.svg#github"></use></svg><span>GitHub</span></li>
                         <li><span class="sk-mark" style="background:#2088FF" aria-hidden="true">⟳</span><span>CI/CD (GitHub Actions)</span></li>
                         <li><span class="sk-mark" style="background:#1D63ED" aria-hidden="true">🐳</span><span>Docker</span></li>
-                        <li><svg class="sk-logo" style="color:#430098" aria-hidden="true"><use href="assets/images/tech-logos.svg#heroku"></use></svg><span>Heroku</span></li>
-                        <li><svg class="sk-logo" style="color:#000000" aria-hidden="true"><use href="assets/images/tech-logos.svg#render"></use></svg><span>Render</span></li>
-                        <li><svg class="sk-logo" style="color:#000000" aria-hidden="true"><use href="assets/images/tech-logos.svg#vercel"></use></svg><span>Vercel</span></li>
-                        <li><span class="sk-mark" style="background:#0891b2" aria-hidden="true">▤</span><span>Agile / Kanban</span></li>
-                        <li><svg class="sk-logo" style="color:#D97757" aria-hidden="true"><use href="assets/images/tech-logos.svg#claude"></use></svg><span>Claude Code</span></li>
-                        <li><svg class="sk-logo" style="color:#10A37F" aria-hidden="true"><use href="assets/images/tech-logos.svg#openai"></use></svg><span>ChatGPT</span></li>
-                        <li><svg class="sk-logo" style="color:#000000" aria-hidden="true"><use href="assets/images/tech-logos.svg#githubcopilot"></use></svg><span>GitHub Copilot</span></li>
                     </ul>
                 </div>
             </div>
+            <details class="more-skills">
+                <summary>More skills and tools</summary>
+                <dl>
+                    <div><dt>Backend</dt><dd>Node.js, C#, .NET</dd></div>
+                    <div><dt>Frontend</dt><dd>npm, Bootstrap, Chart.js, Leaflet, Babylon.js</dd></div>
+                    <div><dt>Data</dt><dd>SQLite, MySQL, Supabase</dd></div>
+                    <div><dt>Automation</dt><dd>Google Sheets, Webhooks</dd></div>
+                    <div><dt>Testing &amp; quality</dt><dd>Django TestCase, Jest, Manual testing, W3C validation, Lighthouse / PageSpeed, Cross-browser testing, Technical SEO</dd></div>
+                    <div><dt>Tools</dt><dd>Heroku, Render, Vercel, Agile / Kanban, Claude Code</dd></div>
+                </dl>
+            </details>
             <p class="skill-langs"><strong>Languages</strong> English (C1, EF SET) · Hungarian (native)</p>
         </section>
 
@@ -510,8 +542,8 @@
                 </a>
                 <a class="project-card featured" href="case-studies/northline-automation.html">
                     <div class="featured-media">
-                        <img src="assets/images/plumber-responsive-devices-mockup.webp" alt="Northline website on desktop, laptop, tablet and phone">
-                        <img class="featured-inset" src="assets/images/plumber-services-laptop.webp" alt="" loading="lazy">
+                        <img src="assets/images/northline-devices.webp" alt="Northline website on desktop, laptop, tablet and phone">
+                        <img class="featured-inset" src="assets/images/northline-boiler-codes.webp" alt="" loading="lazy">
                     </div>
                     <div class="project-card-text">
                         <p class="case-type"><span class="badge">Featured</span><span class="project-category">AI-assisted automation</span></p>
@@ -558,6 +590,19 @@
                         <h3>Anne Hair Studio</h3>
                         <p>Salon website with a booking calendar written in plain JavaScript.</p>
                         <p class="stack">HTML · CSS · JavaScript · Firebase Hosting</p>
+                        <span class="read">Read case study →</span>
+                    </div>
+                </a>
+                <a class="project-card featured featured-alt" href="case-studies/maths-challenge.html">
+                    <div class="featured-media">
+                        <img src="assets/images/maths-app.webp" alt="Maths Challenge on several devices" loading="lazy">
+                        <img class="featured-inset" src="assets/images/maths-tablet-keypad.webp" alt="" loading="lazy">
+                    </div>
+                    <div class="project-card-text">
+                        <p class="case-type"><span class="project-category">Learning game</span></p>
+                        <h3>Maths Challenge</h3>
+                        <p>A maths practice game for children, with timed rounds, a weekly challenge and an avatar shop. It also works offline.</p>
+                        <p class="stack">HTML · CSS · JavaScript · Service worker</p>
                         <span class="read">Read case study →</span>
                     </div>
                 </a>
@@ -752,20 +797,10 @@
             </details>
         </section>
 
-        <!-- Reviews and contact -->
+        <!-- Contact -->
         <section class="closing">
-            <div class="quotes">
-                <figure class="quote">
-                    <blockquote>“Truly impressive development skills. They built a custom web app with smooth functionality and zero fluff. Every technical solution was tailored perfectly to our workflow.”</blockquote>
-                    <figcaption>András Kiss · Google review</figcaption>
-                </figure>
-                <figure class="quote">
-                    <blockquote>“Amethyst Nexalune built my website and web app, and it turned out stunningly beautiful. Fast, precise and professional work. I got exactly what I wanted, at the agreed price.”</blockquote>
-                    <figcaption>Lajos Fórizs · Google review, translated from Hungarian</figcaption>
-                </figure>
-            </div>
             <div class="closing-cta">
-                <h2>Open to remote web developer roles in the UK</h2>
+                <h2>Open to remote web developer and automation roles</h2>
                 <p>Happy to talk about a role, a project or any of the work above.</p>
                 <div class="intro-actions">
                     <a class="btn btn-primary" href="#contact">Send a message</a>

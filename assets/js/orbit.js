@@ -7,7 +7,7 @@ const stage = document.getElementById('orbit');
 // A keringő projektek: név, típus, link, kép
 const projects = [
     { name: 'Client Portal', type: 'Client workflow', url: 'case-studies/client-portal.html', img: 'assets/images/client-portal-responsive-devices-mockup.webp' },
-    { name: 'Northline', type: 'AI automation', url: 'case-studies/northline-automation.html', img: 'assets/images/plumber-tablet.webp' },
+    { name: 'Northline', type: 'AI automation', url: 'case-studies/northline-automation.html', img: 'assets/images/northline-tablet.webp' },
     { name: 'Pergola Calculator', type: '3D configurator', url: 'case-studies/pergola-calculator.html', img: 'assets/images/pergola-mockup2.webp' },
     { name: 'WorkCafe', type: 'Location web app', url: 'case-studies/workcafe.html', img: 'assets/images/workcafe-responsive-devices-mockup.webp' },
     { name: 'Budgeting App', type: 'Personal finance', url: 'case-studies/budgeting-app.html', img: 'assets/images/budgeting-app.webp' },

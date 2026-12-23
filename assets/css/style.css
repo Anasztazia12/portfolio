@@ -3011,35 +3011,145 @@ h1, h2, h3 {
     color: var(--sh-ink-muted);
 }
 
-/* Controls */
-.shelf-page .controls {
+.shelf-page .stage {
+    --edge: 0px;
+    position: relative;
+}
+
+.shelf-page .reader[data-position="cover"]:not(.single) .stage,
+.shelf-page .reader[data-position="end"]:not(.single) .stage {
+    --edge: 25%;
+}
+
+.shelf-page .book-close,
+.shelf-page .book-turn {
+    position: absolute;
+    z-index: 5;
     display: flex;
-    gap: 10px;
-}
-
-/* Könyvespolc oldal → gomb */
-.shelf-page .controls button {
-    padding: 8px 18px;
-    border: 1px solid var(--sh-gold);
-    border-radius: 2px;
-    background: transparent;
+    align-items: center;
+    border: 0;
     color: var(--sh-gold-light);
-    font-family: var(--sh-title-sc);
-    font-size: 1rem;
-    letter-spacing: 0.06em;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
+    transition: left 0.6s ease, right 0.6s ease, opacity 0.25s ease, background 0.2s ease;
 }
 
-/* Könyvespolc oldal → gomb */
-.shelf-page .controls button:disabled {
-    opacity: 0.35;
-    cursor: default;
+.shelf-page .book-close svg,
+.shelf-page .book-turn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-/* Könyvespolc oldal */
-.shelf-page .controls .close {
+.shelf-page .book-close {
+    right: var(--edge);
+    bottom: calc(100% + 10px);
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px 0 14px;
+    border-radius: 999px;
     background: var(--sh-gold);
     color: #2a1a0c;
+    font-size: 0.95rem;
+}
+
+.shelf-page .book-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.shelf-page .book-close:hover {
+    background: #fff3cf;
+}
+
+.shelf-page .book-turn {
+    top: 50%;
+    flex-direction: column;
+    gap: 8px;
+    width: 104px;
+    padding: 0;
+    background: none;
+    font-size: 0.82rem;
+    transform: translateY(-50%);
+}
+
+.shelf-page .book-turn svg {
+    box-sizing: border-box;
+    width: 60px;
+    height: 60px;
+    padding: 14px;
+    border: 2px solid var(--sh-gold);
+    border-radius: 50%;
+    background: rgba(20, 16, 12, 0.7);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.shelf-page .book-turn:hover svg {
+    background: var(--sh-gold);
+    color: #2a1a0c;
+}
+
+.shelf-page .book-close:focus-visible,
+.shelf-page .book-turn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+    border-radius: 14px;
+}
+
+.shelf-page .book-prev {
+    left: calc(var(--edge) - 116px);
+}
+
+.shelf-page .book-next {
+    right: calc(var(--edge) - 116px);
+}
+
+.shelf-page .book-turn i {
+    font-style: normal;
+    white-space: pre;
+}
+
+.shelf-page .book-turn:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .shelf-page .book-turn,
+    .shelf-page .reader .book-turn {
+        top: calc(100% + 12px);
+        flex-direction: row;
+        width: auto;
+        min-height: 48px;
+        padding: 0 16px;
+        border: 2px solid var(--sh-gold);
+        border-radius: 999px;
+        background: rgba(20, 16, 12, 0.85);
+        font-size: 0.9rem;
+        transform: none;
+    }
+
+    .shelf-page .book-turn svg,
+    .shelf-page .book-turn:hover svg {
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+    }
+
+    .shelf-page .book-prev {
+        left: var(--edge);
+    }
+
+    .shelf-page .book-next {
+        right: var(--edge);
+    }
 }
 
 /* ===== Phones: one page at a time ===== */
@@ -3074,18 +3184,6 @@ h1, h2, h3 {
     /* Könyvespolc oldal */
     .shelf-page .style-cracked .vertical {
         padding: 8px 3px;
-    }
-
-    /* Könyvespolc oldal */
-    .shelf-page .controls {
-        gap: 6px;
-    }
-
-    /* Könyvespolc oldal → gomb */
-    .shelf-page .controls button {
-        padding: 8px 10px;
-        font-size: 0.88rem;
-        white-space: nowrap;
     }
 
     /* Könyvespolc oldal */
@@ -3171,8 +3269,7 @@ h1, h2, h3 {
 
 /* Bookshelf: hover on the buttons and links inside the books */
 .shelf-page .shelf-links a,
-.shelf-page .page-links a,
-.shelf-page .controls button {
+.shelf-page .page-links a {
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -3222,17 +3319,6 @@ h1, h2, h3 {
 .shelf-page .page-links a:focus-visible {
     color: #4a2808;
     border-bottom-width: 2px;
-}
-
-/* Könyvespolc oldal → gomb, hoverre */
-.shelf-page .controls button:hover:not(:disabled) {
-    background: rgba(235, 201, 112, 0.16);
-    transform: translateY(-1px);
-}
-
-/* Könyvespolc oldal */
-.shelf-page .controls .close:hover {
-    background: var(--sh-gold-light);
 }
 
 /* n8n certificate chip: n8n pink, not the Make purple */
@@ -5765,9 +5851,43 @@ body.night::before {
 
 /* Lapozó könyv: a régi méretezés és eltolás kikapcsolva, a könyvtár méretezi */
 .shelf-page .book.is-flip {
-    width: min(900px, 94vw);
+    width: min(900px, 100vw - 260px, (100vh - 150px) * 1.48);
     height: auto;
     transform: none !important;
+}
+
+.shelf-page .reader[data-position="cover"]:not(.single) .book.is-flip {
+    transform: translateX(-25%) !important;
+}
+
+.shelf-page .reader[data-position="end"]:not(.single) .book.is-flip {
+    transform: translateX(25%) !important;
+}
+
+@media (max-width: 900px) {
+    .shelf-page .book.is-flip {
+        width: min(94vw, (100vh - 190px) * 1.48);
+    }
+}
+
+@media (max-width: 560px) {
+    .shelf-page .book.is-flip {
+        width: min(90vw, (100vh - 190px) * 0.74);
+    }
+}
+
+@media (max-width: 560px) and (max-height: 660px) {
+    .shelf-page .reader {
+        padding-bottom: 76px;
+    }
+
+    .shelf-page .book.is-flip {
+        width: min(90vw, (100vh - 220px) * 0.74);
+    }
+
+    .shelf-page .book-turn i {
+        display: none;
+    }
 }
 
 /* Egy lap: a tartalom kitölti, a könyvtár rajzolja az árnyékot */
@@ -7415,5 +7535,48 @@ html:has(body.night) {
 @media (max-width: 900px) {
     .night .sidebar .role {
         font-size: 0.9rem;
+    }
+}
+
+body:has(.reader.open) .to-top {
+    display: none;
+}
+
+.proof {
+    margin: 0 0 28px;
+}
+
+.proof .quotes {
+    margin-bottom: 0;
+}
+
+.more-skills {
+    margin-top: 16px;
+}
+
+.more-skills dl {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+}
+
+.more-skills dl div {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
+}
+
+.more-skills dt {
+    font-weight: 600;
+}
+
+.more-skills dd {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .more-skills dl div {
+        grid-template-columns: 1fr;
+        gap: 2px;
     }
 }
