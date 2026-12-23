@@ -235,6 +235,62 @@ statNumbers.forEach(function (el) {
     }
 });
 
+const caseLink = document.querySelector('.menu a[href$="#projects"]');
+if (caseLink) {
+    const folder = caseLink.getAttribute('href').startsWith('../') ? '' : 'case-studies/';
+    const caseStudies = [
+        ['Anne Hair Studio', 'anne-hair-studio'],
+        ['Budgeting App', 'budgeting-app'],
+        ['Client Portal', 'client-portal'],
+        ['Maths Challenge', 'maths-challenge'],
+        ['Northline Gas & Heating', 'northline-automation'],
+        ['Pergola Calculator', 'pergola-calculator'],
+        ['Sales report with SQL', 'sales-report'],
+        ['The Old Ferryman', 'old-ferryman'],
+        ['WorkCafe', 'workcafe']
+    ];
+    const submenu = document.createElement('div');
+    submenu.className = 'submenu';
+    submenu.id = 'case-submenu';
+    const list = document.createElement('ul');
+    const addLink = function (text, href, isCurrent) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = text;
+        if (isCurrent) link.setAttribute('aria-current', 'page');
+        item.append(link);
+        list.append(item);
+    };
+    addLink('All case studies', caseLink.getAttribute('href'), false);
+    caseStudies.forEach(function (study) {
+        const current = new RegExp('/case-studies/' + study[1] + '(\\.html)?$').test(location.pathname);
+        addLink(study[0], folder + study[1] + '.html', current);
+    });
+    submenu.append(list);
+    caseLink.after(submenu);
+    caseLink.classList.add('has-submenu');
+    caseLink.setAttribute('role', 'button');
+    caseLink.setAttribute('aria-controls', submenu.id);
+    caseLink.setAttribute('aria-expanded', 'false');
+
+    const toggleCases = function () {
+        const open = caseLink.getAttribute('aria-expanded') !== 'true';
+        caseLink.setAttribute('aria-expanded', String(open));
+        submenu.classList.toggle('is-open', open);
+    };
+    caseLink.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        toggleCases();
+    });
+    caseLink.addEventListener('keydown', function (event) {
+        if (event.key !== ' ') return;
+        event.preventDefault();
+        toggleCases();
+    });
+}
+
 // Telefonon hamburger menü: a menü, a kapcsolat és a CV gomb egy lenyíló panelbe kerül
 const sideBar = document.querySelector('.sidebar');
 if (sideBar) {
@@ -256,7 +312,7 @@ if (sideBar) {
         setMenu(!sideBar.classList.contains('is-open'));
     });
 
-    sideBar.querySelectorAll('.menu a').forEach(function (link) {
+    sideBar.querySelectorAll('.menu a:not(.has-submenu)').forEach(function (link) {
         link.addEventListener('click', function () { setMenu(false); });
     });
 

@@ -1,3 +1,38 @@
+.sr-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 28px;
+}
+
+.sr-hero .lead {
+    margin: 0;
+}
+
+.night .sr-hero-photo {
+    --tilt: 1.2deg;
+    --tape: rgba(150, 190, 225, 0.7);
+    --tape-alt: rgba(146, 196, 160, 0.7);
+    min-height: 0;
+}
+
+.night .sr-hero-photo > img:first-child {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+}
+
+@media (max-width: 1100px) {
+    .sr-hero {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .sr-hero-photo {
+        max-width: 640px;
+    }
+}
+
 .sales-report {
     --sr-blue: #1f5fae;
     --sr-ink: #1d2b2b;
