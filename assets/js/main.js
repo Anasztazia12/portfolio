@@ -436,3 +436,16 @@ document.querySelectorAll('.accordion video').forEach(function (video) {
     video.addEventListener('pause', function () { panel.classList.remove('is-playing'); });
     video.addEventListener('ended', function () { panel.classList.remove('is-playing'); });
 });
+
+const skillToggle = document.getElementById('skill-toggle');
+if (skillToggle) {
+    const skillGrid = document.querySelector('.skill-groups');
+    const skillLabel = skillToggle.querySelector('span');
+    skillGrid.classList.add('is-short');
+    skillToggle.hidden = false;
+    skillToggle.addEventListener('click', function () {
+        const short = skillGrid.classList.toggle('is-short');
+        skillToggle.setAttribute('aria-expanded', String(!short));
+        skillLabel.textContent = short ? 'Show all skills' : 'Show fewer';
+    });
+}

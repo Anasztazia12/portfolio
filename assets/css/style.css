@@ -7550,33 +7550,108 @@ body:has(.reader.open) .to-top {
     margin-bottom: 0;
 }
 
-.more-skills {
-    margin-top: 16px;
+.skill-groups.is-short .extra {
+    display: none;
 }
 
-.more-skills dl {
-    display: grid;
-    gap: 10px;
-    margin: 14px 0 0;
+.skill-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
 }
 
-.more-skills dl div {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 12px;
-}
-
-.more-skills dt {
-    font-weight: 600;
-}
-
-.more-skills dd {
+.skill-foot .skill-langs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
     margin: 0;
 }
 
+.skill-foot .skill-langs span {
+    padding: 7px 14px;
+    border: 1px solid rgba(31, 95, 174, 0.22);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.skill-foot .skill-langs small {
+    margin-left: 4px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.skill-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid #1f5fae;
+    border-radius: 999px;
+    background: transparent;
+    color: #1f5fae;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.skill-toggle[hidden] {
+    display: none;
+}
+
+.skill-toggle:hover {
+    background: #1f5fae;
+    color: #fff;
+}
+
+.skill-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease;
+}
+
+.skill-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
 @media (max-width: 600px) {
-    .more-skills dl div {
-        grid-template-columns: 1fr;
-        gap: 2px;
+    .skill-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 701px) {
+    .night #profile > p {
+        max-width: none;
+        text-align: justify;
+        hyphens: none;
+    }
+}
+
+@media (min-width: 1001px) {
+    .night .study > p:not([class]),
+    .night .study > .lead,
+    .night .study > ul:not(.facts) li,
+    .night .study > ol li,
+    .night .study .fix p,
+    .night .entry-current li {
+        max-width: none;
+        text-align: justify;
+        hyphens: none;
     }
 }
