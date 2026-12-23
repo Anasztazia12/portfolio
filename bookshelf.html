@@ -199,6 +199,27 @@
             page: 'case-studies/northline-automation.html'
         },
         {
+            title: 'Sales Report',
+            type: 'Data analysis with SQL',
+            tag: 'SQL',
+            style: 'velvet',
+            color: '#1f4f5c',
+            width: 70,
+            height: 300,
+            bands: [],
+            image: 'sales-report-devices.webp',
+            lead: 'Six questions a pub owner would ask about three months of orders, each answered by a PostgreSQL query.',
+            chapters: [
+                ['The problem', `<p>An ordering system collects a lot of data, but a list of orders does not tell the owner much.</p><p>To plan the menu and the staff rota they need answers: which dishes earn the most, when the kitchen is busiest and whether customers come back.</p>`],
+                ['What I built', `<p>An interactive report with a chart, a short answer and the SQL query behind it for every question. Visitors can edit each query and run it on the page.</p><p>The pub is made up and a script creates the sample data: 128 customer accounts, 18 dishes and 682 orders.</p>`],
+                ['The queries', `<ul><li>Best sellers: JOIN, SUM and GROUP BY.</li><li>Busy hours: PostgreSQL date functions.</li><li>Returning customers: LEFT JOIN and a subquery.</li><li>Order sizes: CASE and a CTE.</li><li>Top 3 per category: a window function.</li><li>Duplicate accounts: data cleaning.</li></ul>`],
+                ['Technical details', `<ul><li>A real PostgreSQL database runs in the browser with PGlite, so no server is needed.</li><li>It is only downloaded when a query is run, about 6 MB.</li><li>The queries run in a web worker and stop after 10 seconds.</li><li>The database is read-only.</li></ul>`],
+                ['What I would do next', `<ul><li>Add a date filter, so two months can be compared.</li><li>Merge the duplicate accounts and show how the customer numbers change.</li></ul>`]
+            ],
+            stack: ['SQL', 'PostgreSQL', 'JavaScript', 'PGlite'],
+            page: 'case-studies/sales-report.html'
+        },
+        {
             title: 'Anne Hair Studio',
             type: 'Website with booking',
             tag: 'JavaScript',
