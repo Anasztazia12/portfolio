@@ -25,10 +25,12 @@
     <script>
         (function () {
             try {
-                var seen = sessionStorage.getItem('intro-seen');
+                var nav = performance.getEntriesByType('navigation')[0];
+                var reload = nav && nav.type === 'reload';
+                var inside = !reload && document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname;
+                var back = nav && nav.type === 'back_forward';
                 var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (!seen && !calm && !location.hash) document.documentElement.classList.add('intro-on');
-                sessionStorage.setItem('intro-seen', '1');
+                if (!inside && !back && !calm && !location.hash) document.documentElement.classList.add('intro-on');
             } catch (e) {}
         })();
     </script>
