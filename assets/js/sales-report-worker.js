@@ -12,8 +12,12 @@ async function readFile(name) {
     return new Response(stream).arrayBuffer();
 }
 
+const SEEDS = ['pub', 'portfolio'];
+const requested = new URL(self.location.href).searchParams.get('seed');
+const seedName = SEEDS.includes(requested) ? requested : 'pub';
+
 async function readSeed() {
-    const response = await fetch(new URL('sql/pub.sql', assets));
+    const response = await fetch(new URL(`sql/${seedName}.sql`, assets));
     if (!response.ok) throw new Error('The sample data could not be downloaded');
     return response.text();
 }

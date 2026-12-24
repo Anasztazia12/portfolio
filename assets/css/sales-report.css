@@ -11,8 +11,6 @@
 
 .night .sr-hero-photo {
     --tilt: 1.2deg;
-    --tape: rgba(150, 190, 225, 0.7);
-    --tape-alt: rgba(146, 196, 160, 0.7);
     min-height: 0;
 }
 
